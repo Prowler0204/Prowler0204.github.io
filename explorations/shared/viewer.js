@@ -5,6 +5,11 @@
  * Handles: DPR cap, resize, pause when off-screen or tab hidden, reduced motion (render on demand),
  * drag-to-rotate that leaves vertical page scrolling alone, optional click-to-activate orbit controls,
  * keyboard rotation, WebGL context loss and full GPU disposal.
+ *
+ * Scheduler invariant: at most ONE pending requestAnimationFrame per viewer. Breaking it (scheduling a second rAF
+ * while one is pending) doubles the renders every frame and ends in a GPU watchdog reset that loses every context
+ * on the page; this happened on 2026-11-28 (see DEVELOPMENT_LOG.md). Context loss: preventDefault, pause,
+ * restore via three.js + onRestore; no restore in restoreTimeout or more than maxLosses → onFail (static fallback).
  */
 (function (global) {
   'use strict';
@@ -99,6 +104,11 @@
         maxPitch: 0.9,
         label: '3D figure',
         onRotate: null, // (dx, dy) in px: redirect drag/keys to rotate objects instead of the camera
+        onFail: null, // (state) 3D gave up: show a static fallback
+        onRestore: null, // context came back: re-apply anything not held by three.js (e.g. Spark state)
+        maxFps: 60, // cap continuous animation; interaction still feels immediate
+        maxLosses: 2, // more losses than this on one canvas: stop trying
+        restoreTimeout: 4000, // ms to wait for the browser to restore a lost context
       },
       options
     );
@@ -109,9 +119,12 @@
 
     let renderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: 'high-performance' });
+      // 'default' rather than 'high-performance': on dual-GPU laptops it avoids waking the discrete GPU
+      // (and a GPU switch can itself lose the context); point clouds of this size do not need it.
+      renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: 'default' });
     } catch (err) {
       host.dataset.state = 'no-webgl';
+      if (o.onFail) o.onFail('no-webgl');
       return null;
     }
     const mobile = global.matchMedia('(max-width: 720px)').matches;
@@ -157,16 +170,20 @@
       controls.addEventListener('change', () => invalidate());
     }
 
-    let raf = 0, visible = false, idle = 0, lastT = 0, active = false;
+    let raf = 0, visible = false, idle = 0, lastT = 0, lastDraw = 0, active = false, lost = false;
+    const stats = { frames: 0, losses: 0, restores: 0 };
     const frameFns = [];
     // Demand-driven rendering: a frame is drawn only when something changed or is animating.
     const invalidate = () => {
-      if (!raf) raf = requestAnimationFrame(tick);
+      if (!raf && !lost) raf = requestAnimationFrame(tick);
     };
 
     function tick(now) {
       raf = 0;
       if (!visible || document.hidden) return;
+      // Frame cap: on 120/144 Hz screens an idle auto-rotating preview would otherwise draw 2–2.5× more than needed.
+      if (lastDraw && now - lastDraw < 1000 / o.maxFps - 2) { raf = requestAnimationFrame(tick); return; }
+      lastDraw = now;
       const t = now / 1000;
       const dt = Math.min(0.05, lastT && t - lastT < 1 ? t - lastT : 0.016);
       lastT = t;
@@ -189,12 +206,17 @@
         root.rotation.y += spin * 0.5 * dt;
         animating = true;
       }
+      if (lost) return;
       renderer.render(scene, camera);
-      if (animating || continuous) raf = requestAnimationFrame(tick);
-      else lastT = 0;
+      stats.frames++;
+      // A frame callback may already have scheduled the next tick (via invalidate). Never schedule a second one:
+      // an orphaned extra rAF doubles the tick count every frame (2^n renders per frame), which stalls the GPU
+      // until the driver's watchdog resets the device and every WebGL context on the page is lost.
+      if (animating || continuous) { if (!raf) raf = requestAnimationFrame(tick); }
+      else { lastT = 0; lastDraw = 0; }
     }
     const start = () => {
-      if (!raf) raf = requestAnimationFrame(tick);
+      if (!raf && !lost) raf = requestAnimationFrame(tick);
     };
 
     const resize = () => {
@@ -287,12 +309,33 @@
     document.addEventListener('pointerdown', onDocDown);
     document.addEventListener('keydown', onEsc);
 
+    // Context loss: stop drawing, ask the browser to restore (preventDefault), and let three.js rebuild its GPU
+    // state on restore (it re-uploads buffers and recompiles programs). If the context does not come back within
+    // a few seconds, or is lost repeatedly, give up on 3D for this page and show the static fallback, so the
+    // browser does not escalate to blocking WebGL for the whole page.
+    let giveUpTimer = 0;
+    const fail = (state) => {
+      host.dataset.state = state;
+      if (o.onFail) o.onFail(state);
+    };
     canvas.addEventListener('webglcontextlost', (e) => {
       e.preventDefault();
+      lost = true;
+      stats.losses++;
+      cancelAnimationFrame(raf);
+      raf = 0;
       host.dataset.state = 'context-lost';
+      clearTimeout(giveUpTimer);
+      if (stats.losses > o.maxLosses) fail('gave-up');
+      else giveUpTimer = setTimeout(() => lost && fail('gave-up'), o.restoreTimeout);
     });
     canvas.addEventListener('webglcontextrestored', () => {
+      clearTimeout(giveUpTimer);
+      if (host.dataset.state === 'gave-up') return;
+      lost = false;
+      stats.restores++;
       delete host.dataset.state;
+      if (o.onRestore) o.onRestore();
       invalidate();
       start();
     });
@@ -382,6 +425,8 @@
 
     function dispose() {
       cancelAnimationFrame(raf);
+      clearTimeout(giveUpTimer);
+      registry.delete(api);
       ro.disconnect();
       io.disconnect();
       document.removeEventListener('visibilitychange', onVis);
@@ -394,7 +439,9 @@
       canvas.remove();
     }
 
-    return {
+    const api = {
+      name: o.label.split(':')[0],
+      report: () => ({ visible, lost, state: host.dataset.state || 'ok', ...stats, ...renderer.info.memory, calls: renderer.info.render.calls, programs: renderer.info.programs ? renderer.info.programs.length : 0 }),
       THREE, scene, camera, root, renderer, canvas, controls, still, view, target,
       material, points, setVec, setRamp, setPal, hex,
       onFrame: (fn) => { frameFns.push(fn); invalidate(); },
@@ -407,7 +454,15 @@
       setActive, resetView, dispose, clearScene, configure,
       isActive: () => active,
     };
+    registry.add(api);
+    return api;
   }
 
-  global.ProtoViewer = { create, hex, prefersReducedMotion };
+  // Live viewers, for QA (?qa=1 exposes window.__qa.report()) and for checking how many contexts exist.
+  const registry = new Set();
+  if (/[?&]qa=1/.test(global.location.search)) {
+    global.__qa = { report: () => [...registry].map((v) => Object.assign({ name: v.name }, v.report())) };
+  }
+
+  global.ProtoViewer = { create, hex, prefersReducedMotion, live: () => registry.size };
 })(window);

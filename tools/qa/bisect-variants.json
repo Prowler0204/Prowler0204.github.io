@@ -1,0 +1,7 @@
+[
+  { "name": "full page", "url": "http://127.0.0.1:8765/d-depth-of-field.html", "rounds": 2 },
+  { "name": "no webgl sections", "url": "http://127.0.0.1:8765/d-depth-of-field.html?only=about,work,research,capabilities,education,beyond,contact", "rounds": 2 },
+  { "name": "full, no backdrop blur", "url": "http://127.0.0.1:8765/d-depth-of-field.html", "css": ".mast{backdrop-filter:none!important}", "rounds": 2 },
+  { "name": "full, hero canvas hidden", "url": "http://127.0.0.1:8765/d-depth-of-field.html", "css": "#heroView canvas{display:none!important}", "rounds": 2 },
+  { "name": "prototype A (reference)", "url": "http://127.0.0.1:8765/a-field-notes.html", "rounds": 2 }
+]

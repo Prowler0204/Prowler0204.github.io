@@ -25,6 +25,7 @@ Exact versions are pinned in `package.json` and the lockfile once the Phase 3 sc
 ├─ explorations/        design prototypes (A–D). Not part of the build
 ├─ src/
 │  ├─ content/          Astro content collections (Markdown/JSON + Zod schemas)
+│  │  ├─ assets.json    THE asset manifest: every photo, figure, dataset, poster, résumé (§5a)
 │  │  ├─ profile.json   name, roles, links, portrait asset ids
 │  │  ├─ projects/      one file per project (metrics with status)
 │  │  ├─ research/      notebook entries
@@ -59,10 +60,22 @@ Exact versions are pinned in `package.json` and the lockfile once the Phase 3 sc
 
 ## 4. Rendering design
 
+- **Render scheduler invariant** (the root cause of the 2026-11-28 context losses): each viewer has **at most one** pending `requestAnimationFrame`. Every scheduling path (`invalidate`, `start`, the end of `tick`) checks for a pending frame first.
+  - A duplicate rAF that is never cancelled doubles the tick count every frame (2ⁿ renders per frame). We measured 131,071 renders in 7 s.
+  - The GPU then stalls for tens of seconds, the driver watchdog (Windows TDR) resets the device, and **every** context on the page is lost.
+  - Guards: a unit test asserts at most one render per frame using a fake rAF, and the Playwright suite asserts that renders per second never exceed the display refresh rate.
+  - Continuous animation is capped at 60 fps (`maxFps`). Without the cap, the idle auto-rotate preview ran at about 150 fps on a 144 Hz display.
 - **Two canvases at most**: the hero and the playground. Each owns **one persistent** `WebGLRenderer`. The playground swaps scenes inside its one context (`clearScene()` disposes geometries, materials and textures; Spark meshes are disposed by their adapter). **Never call `forceContextLoss()`**: QA showed that repeated forced losses make Chrome block WebGL for the page.
 - **Demand-driven rendering**: draw only while something animates (intro, sweep, auto-rotate, damping, Spark sorting). Pause when off-screen (`IntersectionObserver`) or the tab is hidden.
 - **Reduced motion**: final states, no camera glides, no auto-rotate; interaction still works.
-- **Context loss**: show the static poster with a message, and resume on `webglcontextrestored`.
+- **Context loss** (implemented and tested in the prototype viewer):
+  1. On `webglcontextlost`: call `preventDefault()` (which asks the browser to restore the context), stop scheduling frames, and show the poster or a message.
+  2. On `webglcontextrestored`: three.js re-creates its GL state and re-uploads buffers. The viewer calls `onRestore`, and the playground **re-mounts the current scene**, because Spark holds GPU state that three.js does not re-upload.
+  3. If there is no restore within 4 s, or a canvas loses its context more than twice, **give up** for that page. The hero keeps its static fallback, the playground shows a message, and nothing retries automatically, so Chrome does not escalate to blocking WebGL for the origin.
+- **GPU sharing**:
+  - The hero and the playground each pause when off-screen, so in practice at most one of them draws in any frame.
+  - Both use `powerPreference: 'default'`, so dual-GPU laptops do not switch GPUs, and the device pixel ratio is capped.
+  - Measured on the Intel UHD GPU (D3D11): the idle hero draws 0 frames; renderer memory stays flat across 48 scene switches (2 geometries, 3 textures, 2 programs); the JS heap returns to about 21 MB.
 - **Adapters** share one interface: `mount(viewer, entry, signal) → { controls, dispose }`.
   - *points*: a quantised binary (int16 positions + optional uint8 RGB / uint8 class / uint16 intensity) in a custom `ShaderMaterial`. Points are pre-shuffled, so density is just `setDrawRange`.
   - *splats*: Spark `SparkRenderer` + `SplatMesh({ url })`. Quality comes from `maxStdDev` and LoD settings; a "centres" view comes from `forEachSplat`.
@@ -75,6 +88,28 @@ Exact versions are pinned in `package.json` and the lockfile once the Phase 3 sc
 - `projects/*.md` front-matter: `title, kind (research | course-project | project), dates? , tags, summary, metrics[] {value, label, status: verified | pending}, links[], assets[] {id, status: approved | pending}, demo?`. **Only `verified` metrics and `approved` assets render.**
 - `skills.json` marks carry a `source` (`resume | repository`) so the matrix shows its evidence.
 - Missing optional content hides its section; no empty "blog" or "publications" headings.
+
+## 5a. Asset manifest (single place to replace assets)
+
+`src/content/assets.json` (validated with Zod) maps a stable **asset id** to a file and its publication state. Components never reference file paths, only ids (`portrait.primary`, `fig1.portrait-depth`, `lai.figure.pipeline`, `scene.lidar.lab-01`, `sport.roller-hockey.01`, `resume.public`, …).
+
+```jsonc
+"portrait.primary": {
+  "kind": "photo",                    // photo | figure | dataset | splat | poster | document | audio
+  "file": "/media/portrait.avif",     // web-ready derivative written by pipeline/ (never the original)
+  "status": "approved",               // approved renders; pending | missing render the labelled placeholder
+  "alt": "Chirayu Sakarkar, outdoors", "credit": "Own photo",
+  "source": "research-raw/photos/IMG_0412.jpg (not committed)",
+  "permission": "owner"               // owner | lab-data | lab-figure-approved | licence:<spdx>
+}
+```
+
+A build-time check fails the build if:
+- an `approved` asset's file is missing;
+- a `pending` asset is referenced without a placeholder;
+- a file in `public/media` or `public/data` is not in the manifest.
+
+To replace an asset, run the pipeline and change its `status`. No component needs editing.
 
 ## 6. Performance budgets (targets, to be measured in Phase 8)
 
@@ -103,4 +138,8 @@ No analytics or third-party requests at runtime (fonts, three.js and Spark are s
 1. Scaffold Astro 7 + TS and confirm whether `astro check` works with TS 7, else pin TS 5.x.
 2. Install three 0.187 + Spark 2.4; a smoke page renders a `SplatMesh` and a `Points` adapter in one context; Playwright asserts no console errors.
 3. Bundle-size check against section 6.
-4. Re-test the hero on a **real browser with a GPU** (headless Chrome on this machine's Intel GPU lost contexts; see DEVELOPMENT_LOG.md).
+4. Port the render-scheduler invariant and the context-loss recovery, with tests:
+   - unit: at most one render per frame;
+   - end-to-end: a forced `WEBGL_lose_context` loss, then restore, leaves the scene re-mounted;
+   - end-to-end: a third loss shows the fallback.
+5. Re-run the headed real-GPU stress harness against the production build: scrolling, 48 scene switches, theme and resize storms, then 6 minutes idle on the hero and 6 minutes idle on the playground.

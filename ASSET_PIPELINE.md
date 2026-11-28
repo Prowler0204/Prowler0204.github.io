@@ -12,6 +12,23 @@ How research data and media become web-ready files. **Originals are never modifi
 
 `.gitignore` blocks `*.las, *.laz, *.e57, *.fls, *.pcd, *.ply, *.splat, *.ksplat` everywhere except `public/data/`.
 
+## Intake: the one workflow for every asset
+
+1. **Drop the original** into the git-ignored folder for its kind:
+   - `research-raw/photos/`, `research-raw/sport/`
+   - `research-raw/lidar/`, `research-raw/splats/`
+   - `research-raw/figures/`, `research-raw/outputs/`
+   - `private/resume/`
+2. **Run** `python pipeline/ingest.py <kind> <original> --id <asset-id>`. The script:
+   - inspects the file (§1) and strips its metadata;
+   - converts it (§3–§6) and writes the result to `public/media/` or `public/data/<id>/`;
+   - adds or updates the entry in `src/content/assets.json` with `status: "pending"`.
+3. **Review** the generated preview against the sensitivity checklist (§2). For research figures and results, also confirm publication permission for that specific item (CONTENT_PENDING A10). The lab's data permission does not cover them automatically.
+4. **Approve** by setting `status: "approved"` and filling in `permission`. Every use of that asset id then shows the real file instead of the placeholder.
+5. **Check** with `npm run check:assets`. It verifies that the files exist, that they fit the size budgets, and that nothing outside the manifest is shipped.
+
+The sanitised public résumé goes through the same steps. The owner supplies a PDF with no phone number and no grades, `ingest.py document` strips its metadata, and the owner approves it as `resume.public`. The original résumé is never an input.
+
 ## 1. Inspection (always first)
 
 `pipeline/inspect.py <file>` reports format, size, point/Gaussian count, bounds, CRS/georeferencing, available attributes (RGB, intensity, classification, returns, normals, spherical harmonics) and extra headers. Its JSON report goes into `data/work/`.

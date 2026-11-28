@@ -13,7 +13,8 @@ How to update the site without touching layout or rendering code. Paths refer to
 | Change | Edit |
 |---|---|
 | Name, roles, short bio, links, email | `src/content/profile.json` |
-| Portrait (Fig. 1) | `public/media/portrait.webp` + `portrait-depth.png` (see ASSET_PIPELINE.md §5), referenced in `profile.json` |
+| **Any asset** (photo, figure, dataset, splat, poster, sport photo, résumé) | Run the intake step (ASSET_PIPELINE.md, "Intake"), then set the asset's entry in `src/content/assets.json` to `status: "approved"`. Components refer to asset ids only, so nothing else changes |
+| Portrait (Fig. 1) | Asset ids `portrait.primary` and `fig1.portrait-depth` (see ASSET_PIPELINE.md §5) |
 | A project | `src/content/projects/<slug>.md` |
 | A research position, publication, poster or talk | `src/content/research/<slug>.md` (`type: position | publication | poster | talk`) |
 | Skills matrix | `src/content/skills.json`: `{ skill, group, marks: { <projectSlug>: "resume" | "repository" } }` |

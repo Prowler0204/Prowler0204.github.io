@@ -73,7 +73,7 @@
   .theme span { padding: .12rem .45rem; }
   .theme span[data-on] { background: var(--ink); color: var(--bg); }
   .index-btn { display: none; font: 500 .78rem var(--mono); text-transform: uppercase; letter-spacing: .05em; background: var(--ink); color: var(--bg); border: 0; padding: .4rem .7rem; cursor: pointer; }
-  .gauge { position: relative; height: 9px; border-top: 1px solid var(--ink); background: repeating-linear-gradient(90deg, var(--rule-strong) 0 1px, transparent 1px 12px) top / 100% 4px no-repeat; }
+  .gauge { position: relative; overflow: hidden; height: 9px; border-top: 1px solid var(--ink); background: repeating-linear-gradient(90deg, var(--rule-strong) 0 1px, transparent 1px 12px) top / 100% 4px no-repeat; }
   .gauge .needle { position: absolute; top: -1px; left: 0; height: 3px; background: var(--accent); width: 0; }
   .gauge .tick { position: absolute; top: 0; width: 1px; height: 8px; background: var(--ink); }
 
@@ -106,6 +106,12 @@
   .stage3d[data-state]::after, .projection[data-state]::after { position: absolute; inset: 0; display: grid; place-content: center; padding: 2rem; text-align: center; font: 400 .8rem/1.5 var(--mono); color: var(--plate-muted); background: var(--plate); }
   .stage3d[data-state="context-lost"]::after, .projection[data-state="context-lost"]::after { content: "The 3D view paused because the graphics context was lost. It resumes if the browser restores it; reloading also works."; }
   .stage3d[data-state="no-webgl"]::after, .projection[data-state="no-webgl"]::after { content: "This browser could not start WebGL, so the 3D figure is unavailable here."; }
+  .stage3d[data-state="gave-up"]::after, .projection[data-state="gave-up"]::after { content: "3D is switched off on this page after repeated graphics errors. Everything else works; reloading retries."; }
+  /* Static fallback: when 3D fails, the hero shows its 2D source images instead of an empty plate. */
+  .stage3d .still { position: absolute; inset: 0; z-index: 1; display: flex; gap: 4%; align-items: center; justify-content: center; padding: 8% 6% 10%; background: var(--plate); }
+  .stage3d .still canvas { height: 100%; width: auto; max-width: 44%; object-fit: contain; }
+  .stage3d .still figcaption { display: block; position: absolute; left: 0; right: 0; bottom: 1.2rem; text-align: center; font: 400 .7rem var(--mono); color: var(--plate-muted); }
+  .stage3d:has(.still)::after { content: none; }
   .plate .stage3d[data-dragging] { cursor: grabbing; }
   .plate .tag { position: absolute; z-index: 2; font: 500 .7rem var(--mono); letter-spacing: .05em; color: var(--plate-muted); pointer-events: none; }
   .tag.tl { top: .8rem; left: .9rem; } .tag.tr { top: .8rem; right: .9rem; display: flex; gap: .5rem; align-items: center; transition: opacity var(--d2); }
@@ -475,7 +481,7 @@
       <figure class="fig1" aria-labelledby="fig1cap">
         <div class="plate">
           <div class="stage3d" id="heroView"></div>
-          <span class="tag tl">FIG. 1</span>
+          <span class="tag tl">FIG. 1 · ILLUSTRATIVE</span>
           <span class="tag tr" id="depthKey" style="opacity:0">near <i></i> far</span>
           <p class="subject a" aria-live="polite"><b data-a-title>(a) Portrait</b><span data-a-line>photograph · RGB pixels</span> · <span data-a-n>—</span> pts<br><span class="ph">placeholder bust, not a photograph</span></p>
           <p class="subject b" aria-live="polite"><b data-b-title>(b) Specimen</b><span data-b-line>scanner colour panorama</span> · <span data-b-n>—</span> pts<br><span class="ph">simulated scan until lab data is converted</span></p>
@@ -488,7 +494,7 @@
             </div>
           </div>
         </div>
-        <figcaption id="fig1cap"><b>Fig. 1</b><span>One pipeline, two subjects. Image → depth → points, applied to (a) a portrait, whose depth is <em>estimated</em> from a single photograph, and (b) a tree, whose range is <em>measured</em> by a terrestrial laser scanner. Both are single-viewpoint: drag to turn them and see what each sensor could not.</span></figcaption>
+        <figcaption id="fig1cap"><b>Fig. 1</b><span>One pipeline, two subjects. Image → depth → points, applied to (a) a portrait, whose depth is <em>estimated</em> from a single photograph, and (b) a tree, whose range is <em>measured</em> by a terrestrial laser scanner. Both are single-viewpoint: drag to turn them and see what each sensor could not. <em>Illustrative:</em> no reconstruction runs in the page; the portrait's depth is a hand-made stand-in and the tree is a simulated scan.</span></figcaption>
       </figure>
     </div>
   </section>
@@ -534,14 +540,14 @@
         </div>
         <svg class="plot" id="laiPlot" role="img" aria-labelledby="lai-title lai-desc"><title id="lai-title">Leaf area index by processing stage</title><desc id="lai-desc">For four plant specimens, LAI from the 3D Gaussian Splatting reconstruction at three stages compared with the terrestrial laser scanning reference. A full data table follows the chart.</desc></svg>
         <div class="tip" id="laiTip" role="status"></div>
-        <figcaption id="lai-cap">Per-specimen leaf area index from the reconstruction, unscaled, after metric alignment, and after floater removal, against the laser-scan reference. Post-processing brought two of four specimens closer to the reference. Source: <a href="https://github.com/Prowler0204/nir_feature-to-3dgs">nir_feature-to-3dgs</a> README, Oct 2026.</figcaption>
+        <figcaption id="lai-cap">Per-specimen leaf area index from the reconstruction, unscaled, after metric alignment, and after floater removal, against the laser-scan reference. Post-processing brought two of four specimens closer to the reference. Source: <a href="https://github.com/Prowler0204/nir_feature-to-3dgs">nir_feature-to-3dgs</a> README, Oct 2026. Per-specimen values; no overall figure is shown while it is being verified.</figcaption>
         <details><summary>Data table</summary><table id="laiTable"></table></details>
       </figure>
       <div class="side reveal">
         <div class="wall">
           <dl>
             <dt>Medium</dt><dd>RGB + near-infrared video, FARO TLS, COLMAP, 3D Gaussian Splatting, Open3D, PyTorch / CUDA</dd>
-            <dt>Scale</dt><dd>4 specimens · geometric F-score up to 99.75 % at 5 cm</dd>
+            <dt>Scale</dt><dd>4 specimens · geometric F-score up to 99.75 % at 5 cm <span class="pending">to confirm</span></dd>
             <dt>Team</dt><dd>with Raj Namdev <span class="pending">to confirm</span></dd>
             <dt>Code</dt><dd><a href="https://github.com/Prowler0204/nir_feature-to-3dgs">github.com/Prowler0204/nir_feature-to-3dgs</a></dd>
           </dl>
@@ -869,8 +875,21 @@
     mode: 'drag', autoRotate: 0, distance: 6.6, pitch: 0, target: [0, 0, 0],
     label: 'Figure 1: a portrait placeholder and a simulated tree scan shown as image, depth and point cloud. Drag or use the arrow keys to turn both.',
     onRotate: (dx, dy) => { touched = true; yaw += dx * 0.008; pitch = Math.max(-0.35, Math.min(0.35, pitch + dy * 0.004)); },
+    onFail: () => heroStill(),
   });
   const heroUniforms = { uLift: { value: 1 }, uTint: { value: 0 } };
+  // Static fallback (production: a pre-rendered poster image): the 2D image and depth the pipeline starts from.
+  function heroStill() {
+    const host = document.getElementById('heroView');
+    if (host.querySelector('.still')) return;
+    const f = document.createElement('figure'); f.className = 'still';
+    f.append(img, dep);
+    f.insertAdjacentHTML('beforeend', '<figcaption>3D unavailable · showing the 2D image and depth stand-in</figcaption>');
+    host.appendChild(f);
+    document.querySelector('.fig1 .rep').style.display = 'none';
+    document.querySelectorAll('.fig1 .subject').forEach((n) => (n.style.display = 'none'));
+  }
+  if (!hero) heroStill();
   if (hero) {
     hero.view.yaw = hero.view.yawT = 0;
     [[portrait, portrait.depth, 0.011], [specimen, specimen.range, 0.0125]].forEach(([d, depth, size]) => {
@@ -900,8 +919,8 @@
     const key = document.getElementById('depthKey');
     const texts = [
       ['(a) Portrait', 'photograph · RGB pixels', '(b) Specimen', 'scanner colour panorama'],
-      ['(a) Estimated depth', 'monocular model', '(b) Measured range', 'laser scanner'],
-      ['(a) Relief', '2.5D from one viewpoint', '(b) Point cloud', 'one scan position'],
+      ['(a) Depth', 'stand-in for a monocular estimate', '(b) Range', 'stand-in for a laser measurement'],
+      ['(a) Relief', '2.5D from one viewpoint', '(b) Point cloud', 'one simulated scan position'],
     ];
     const smooth = (x) => x * x * (3 - 2 * x);
     const setS = (v) => {
@@ -1179,9 +1198,14 @@
   // One renderer (one WebGL context) serves every scene; switching swaps contents and disposes GPU resources.
   let viewer = null, cleanup = null, token = 0;
   REGISTRY.forEach((r, i) => tabs.appendChild(el(`<li role="presentation"><button role="tab" type="button" id="tab-${r.id}" aria-selected="false" data-id="${r.id}"><span class="n">0${i + 1} · ${r.kind}</span><span class="t">${r.name}</span><span class="s">${r.status === 'awaiting-data' ? 'awaiting dataset' : r.status === 'test' ? 'renderer test' : 'ready'}</span></button></li>`)));
-  const ensureViewer = () => viewer || (viewer = V.create(THREE, proj, { mode: 'orbit', OrbitControls, target: [0, 0.3, 0], distance: 15.5, autoRotate: 0.06, label: 'Spatial playground: interactive 3D scene. Press Explore to orbit.' }));
+  let current = null;
+  const ensureViewer = () => viewer || (viewer = V.create(THREE, proj, { mode: 'orbit', OrbitControls, target: [0, 0.3, 0], distance: 15.5, autoRotate: 0.06, label: 'Spatial playground: interactive 3D scene. Press Explore to orbit.',
+    // Rebuild the scene after a restored context: Spark keeps GPU state that three.js does not re-upload.
+    onRestore: () => current && open(current),
+    onFail: () => { cleanup?.(); cleanup = null; ctl.innerHTML = '<p style="margin:0;color:var(--plate-muted)">3D is off after repeated graphics errors. Reload to retry.</p>'; } }));
   const open = async (id) => {
     const my = ++token;
+    current = id;
     try { cleanup?.(); } catch (e) { console.error(e); }
     cleanup = null;
     overlay.innerHTML = ''; ctl.innerHTML = '';

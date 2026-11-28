@@ -20,11 +20,12 @@ Read before doing anything: **DEVELOPMENT_LOG.md** (newest entry first), then DE
 ## Working on the prototypes (`explorations/`)
 
 - Serve with `python -m http.server 8765` in `explorations/` (pages also open from disk).
-- Test hooks in `d-depth-of-field.html`: `?theme=dark|light`, `?scene=lidar|splat|terrain|scan`, `?only=<section ids, comma-separated>`.
-- Visual QA: headless Chrome with `--use-angle=swiftshader --enable-unsafe-swiftshader --virtual-time-budget=…`. The window cannot go below ~500 px wide (use a ≥ 600 px window for mobile layouts), and screenshots taller than ~10,000 px tile/repeat (capture sections with `?only=`). Spark needs a real GPU or long real-time waits; `--use-angle=d3d11` headless caused context losses on this machine's Intel GPU.
+- Test hooks in `d-depth-of-field.html`: `?theme=dark|light`, `?scene=lidar|splat|terrain|scan`, `?only=<section ids, comma-separated>`, `?qa=1` (exposes `window.__qa.report()`: frames, losses, GPU memory per viewer). GPU harnesses: `tools/qa/` (see its README).
+- Visual QA: headless Chrome with `--use-angle=swiftshader --enable-unsafe-swiftshader --virtual-time-budget=…`. The window cannot go below ~500 px wide (use a ≥ 600 px window for mobile layouts), and screenshots taller than ~10,000 px tile/repeat (capture sections with `?only=`). Spark needs a real GPU or long real-time waits. For GPU behaviour use the headed real-GPU harnesses (stress, recovery, jank bisection; see DEVELOPMENT_LOG 2026-11-28 evening).
 
 ## Engineering rules learned the hard way
 
+- **One pending `requestAnimationFrame` per viewer, ever.** Check the pending id on every scheduling path. A second rAF doubles renders each frame and ends in a GPU watchdog reset that kills every context on the page (2026-11-28).
 - Never call `renderer.forceContextLoss()` on scene switches: Chrome blocks WebGL for the page after repeated losses. Reuse one context; dispose geometries and materials.
 - `flat` is a reserved word in GLSL ES 3.00; don't name attributes `flat`.
 - Spark colours are passed raw (no sRGB→linear conversion); add `SparkRenderer` to the scene; await `mesh.initialized`.
