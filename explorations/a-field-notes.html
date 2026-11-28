@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Notes · Direction A</title>
+<meta name="description" content="Design exploration A for Chirayu Sakarkar's research portfolio: the scientific editorial.">
+<script>
+  // Light by default regardless of OS setting; an explicit choice persists. ?theme= is for screenshots only.
+  (function () {
+    var t = 'light';
+    try { t = new URLSearchParams(location.search).get('theme') || localStorage.getItem('cs-theme') || 'light'; } catch (e) {}
+    document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F3EFE6; --surface: #FBF8F2; --plate: #ECE6DA; --ink: #1C1B19; --muted: #5E5A52;
+    --rule: #D9D2C3; --rule-strong: #8A8376; --accent: #1E6A5F; --accent-2: #9A5A07;
+    --pc-wood: #6B4F33; --pc-leaf: #1E6A5F; --pc-ground: #B3AA98; --pc-struct: #3B3833; --pc-other: #9A5A07;
+    --grain-opacity: .35;
+    --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+    --sans: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+    --fs-xs: .8125rem; --fs-sm: .9375rem; --fs-md: 1.0625rem; --fs-lg: clamp(1.25rem, 1.1rem + .6vw, 1.6rem);
+    --fs-xl: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); --fs-name: clamp(3.4rem, 1.6rem + 6vw, 7.4rem);
+    --gutter: clamp(1rem, 3.2vw, 2.75rem); --maxw: 1380px;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --bg: #151412; --surface: #1E1C19; --plate: #1A1916; --ink: #EDE7DA; --muted: #A59E90;
+    --rule: #34302A; --rule-strong: #7A7366; --accent: #6CC1B1; --accent-2: #E3A54A;
+    --pc-wood: #C9A27A; --pc-leaf: #6CC1B1; --pc-ground: #5E584E; --pc-struct: #D8D1C3; --pc-other: #E3A54A;
+    --grain-opacity: .18;
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 var(--fs-md)/1.6 var(--sans);
+    transition: background-color .4s var(--ease), color .4s var(--ease);
+  }
+  body::before { /* paper grain */
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .38 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  main, header, footer, .folio { position: relative; z-index: 1; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  a:hover { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .skip { position: absolute; left: -999px; top: .5rem; background: var(--ink); color: var(--bg); padding: .5rem .8rem; z-index: 50; }
+  .skip:focus { left: .5rem; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
+  .proto-flag { font: 500 var(--fs-xs)/1.4 var(--mono); color: var(--muted); text-align: center; padding: .45rem var(--gutter); border-bottom: 1px solid var(--rule); }
+
+  /* ---------- masthead ---------- */
+  .masthead { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--ink); }
+  .masthead .wrap { display: flex; align-items: baseline; gap: 2rem; padding-top: .9rem; padding-bottom: .8rem; }
+  .wordmark { font: italic 500 1.35rem/1 var(--serif); text-decoration: none; letter-spacing: -.01em; white-space: nowrap; }
+  .wordmark b { font-style: normal; font-weight: 600; }
+  .masthead nav { flex: 1; }
+  .masthead ol { list-style: none; display: flex; gap: clamp(1rem, 2.4vw, 2.2rem); margin: 0; padding: 0; }
+  .masthead nav a { text-decoration: none; font-size: var(--fs-sm); color: var(--muted); }
+  .masthead nav a span { font: 500 .72rem var(--mono); color: var(--accent); margin-right: .35em; vertical-align: .1em; }
+  .masthead nav a:hover, .masthead nav a[aria-current] { color: var(--ink); }
+  .tools { display: flex; align-items: center; gap: 1.25rem; }
+  .tools a { font-size: var(--fs-sm); }
+  .theme { font: 500 .78rem var(--mono); letter-spacing: .04em; text-transform: uppercase; background: none; color: var(--muted); border: 1px solid var(--rule-strong); padding: .3rem .2rem; cursor: pointer; display: inline-flex; }
+  .theme span { padding: .1rem .5rem; }
+  .theme [data-on] { background: var(--ink); color: var(--bg); }
+  .contents-btn { display: none; }
+  .folio { display: flex; justify-content: space-between; gap: 1rem; font: 400 var(--fs-xs) var(--mono); color: var(--muted); letter-spacing: .03em; padding-top: .55rem; padding-bottom: .55rem; border-bottom: 1px solid var(--rule); }
+
+  /* ---------- hero ---------- */
+  .hero { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-top: clamp(2.5rem, 6vw, 5.5rem); padding-bottom: clamp(3rem, 7vw, 6rem); align-items: start; }
+  .hero-text { grid-column: 1 / span 5; padding-top: .5rem; }
+  .kicker { font: 500 var(--fs-xs) var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 1.4rem; }
+  .name { font: 380 var(--fs-name)/.9 var(--serif); font-variation-settings: "opsz" 72; letter-spacing: -.025em; margin: 0 0 1.6rem; }
+  .name span { display: block; }
+  .name span:last-child { padding-left: .55em; font-style: italic; font-weight: 300; }
+  .deck { font: italic 340 var(--fs-xl)/1.18 var(--serif); margin: 0 0 1.4rem; max-width: 18ch; }
+  .standfirst { max-width: 44ch; margin: 0 0 1.6rem; }
+  .keywords { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: .7rem 0; margin: 0 0 1.8rem; font-size: var(--fs-sm); }
+  .keywords dt { font: 500 var(--fs-xs) var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: .15rem; }
+  .keywords dd { margin: 0; }
+  .cta { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .7rem 1.1rem; border: 1px solid var(--ink); text-decoration: none; font-weight: 500; font-size: var(--fs-sm); transition: background-color .2s, color .2s; }
+  .btn.primary { background: var(--ink); color: var(--bg); }
+  .btn:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+  .plate { grid-column: 6 / span 7; margin: 0; position: relative; }
+  .plate-frame { position: relative; aspect-ratio: 7 / 6; background-color: var(--plate);
+    background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+    background-size: 48px 48px; background-position: -1px -1px; border: 1px solid var(--ink); }
+  .plate-frame::before, .plate-frame::after { content: ""; position: absolute; width: 18px; height: 18px; border: 0 solid var(--ink); }
+  .plate-frame::before { top: -10px; left: -10px; border-top-width: 1px; border-left-width: 1px; }
+  .plate-frame::after { bottom: -10px; right: -10px; border-bottom-width: 1px; border-right-width: 1px; }
+  .viewer { position: absolute; inset: 0; cursor: grab; outline-offset: -4px; }
+  .viewer[data-dragging] { cursor: grabbing; }
+  .panel-label { position: absolute; font: 500 var(--fs-xs) var(--mono); color: var(--muted); z-index: 2; pointer-events: none; }
+  .panel-label.a { top: .8rem; left: .9rem; }
+  .panel-label.scale { bottom: .8rem; right: .9rem; display: flex; align-items: center; gap: .5rem; }
+  .panel-label.scale i { display: inline-block; width: 48px; height: 6px; border: 1px solid var(--muted); border-top: 0; }
+  .hint { position: absolute; top: .8rem; right: .9rem; font: 400 var(--fs-xs) var(--mono); color: var(--muted); z-index: 2; pointer-events: none; transition: opacity .6s; }
+  .viewer:focus-visible ~ .hint, .plate:hover .hint { opacity: 1; }
+
+  .portrait { position: absolute; left: -1.4rem; bottom: -2.4rem; width: 28%; aspect-ratio: 3 / 4; margin: 0; z-index: 3; background: var(--surface); border: 1px solid var(--ink); box-shadow: 10px 10px 0 -1px var(--bg), 10px 10px 0 0 var(--rule-strong); cursor: pointer; }
+  .portrait canvas { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .7s var(--ease); }
+  .portrait .tone { opacity: 0; }
+  .portrait:hover .tone, .portrait:focus-visible .tone, .portrait[data-developed] .tone { opacity: 1; }
+  .portrait:hover .dots, .portrait:focus-visible .dots, .portrait[data-developed] .dots { opacity: 0; }
+  .portrait .panel-label { top: .5rem; left: .6rem; color: var(--ink); background: var(--surface); padding: 0 .25rem; }
+  .ph-badge { position: absolute; right: .4rem; bottom: .4rem; z-index: 2; font: 500 .65rem var(--mono); letter-spacing: .06em; text-transform: uppercase; background: var(--accent-2); color: var(--surface); padding: .15rem .35rem; }
+  .plate figcaption { margin: 1.1rem 0 0 32%; font-size: var(--fs-sm); color: var(--muted); max-width: 60ch; }
+  .plate figcaption b { color: var(--ink); font-family: var(--serif); font-size: 1.05em; }
+
+  /* ---------- sections ---------- */
+  .section { padding-top: clamp(3.5rem, 8vw, 7rem); padding-bottom: clamp(2rem, 5vw, 4rem); }
+  .sec-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); border-top: 2px solid var(--ink); padding-top: 1rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); align-items: baseline; }
+  .sec-no { grid-column: span 1; font: 500 var(--fs-sm) var(--mono); color: var(--accent); }
+  .sec-head h2 { grid-column: 2 / span 6; font: 400 var(--fs-xl)/1.1 var(--serif); margin: 0; letter-spacing: -.01em; }
+  .sec-head p { grid-column: 9 / span 4; margin: 0; color: var(--muted); font-size: var(--fs-sm); }
+
+  .entry { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding: 2.2rem 0; border-bottom: 1px solid var(--rule); }
+  .entry-no { grid-column: span 1; font: italic 300 2.6rem/1 var(--serif); color: var(--accent); }
+  .entry-main { grid-column: 2 / span 7; }
+  .entry-meta { font: 500 var(--fs-xs) var(--mono); letter-spacing: .04em; color: var(--muted); margin: 0 0 .6rem; text-transform: uppercase; }
+  .entry h3 { font: 450 clamp(1.7rem, 1.2rem + 1.6vw, 2.6rem)/1.05 var(--serif); margin: 0 0 .25rem; letter-spacing: -.01em; }
+  .entry-sub { font: italic 400 var(--fs-lg) var(--serif); color: var(--muted); margin: 0 0 1rem; }
+  .entry .abstract { max-width: 60ch; margin: 0 0 1.3rem; }
+  .entry aside { grid-column: 9 / span 4; font-size: var(--fs-sm); color: var(--muted); border-left: 1px solid var(--rule); padding-left: 1rem; align-self: start; }
+  .entry aside .sn { font: 500 var(--fs-xs) var(--mono); color: var(--accent); display: block; margin-bottom: .3rem; }
+
+  table.callout { border-collapse: collapse; width: 100%; max-width: 560px; margin: 0 0 1.3rem; font-variant-numeric: tabular-nums; }
+  table.callout caption { text-align: left; font: 500 var(--fs-xs) var(--mono); color: var(--muted); padding-bottom: .4rem; letter-spacing: .03em; }
+  table.callout td { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); padding: .55rem .9rem .55rem 0; vertical-align: top; }
+  table.callout strong { display: block; font: 400 1.75rem/1.1 var(--serif); }
+  table.callout span { font-size: var(--fs-xs); color: var(--muted); }
+
+  .expander { font: 500 var(--fs-sm) var(--sans); background: none; border: 0; border-bottom: 1px solid currentColor; padding: .2rem 0; color: var(--ink); cursor: pointer; display: inline-flex; gap: .5rem; align-items: center; }
+  .expander:hover { color: var(--accent); }
+  .expander i { font-style: normal; display: inline-block; transition: transform .3s var(--ease); }
+  .expander[aria-expanded="true"] i { transform: rotate(90deg); }
+  .case { margin-top: 1.6rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 2rem; border-top: 1px dashed var(--rule-strong); padding-top: 1.4rem; }
+  .case[hidden] { display: none; }
+  .case h4 { font: 500 var(--fs-xs) var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin: 0 0 .3rem; }
+  .case p { margin: 0; font-size: var(--fs-sm); }
+  .case .pending { grid-column: 1 / -1; border: 1px dashed var(--rule-strong); padding: 1rem; font: 400 var(--fs-xs) var(--mono); color: var(--muted); }
+
+  .slope { width: 100%; max-width: 300px; height: auto; display: block; }
+  .slope text { font: 500 11px var(--mono); fill: var(--muted); }
+  .slope .v { font: 400 18px var(--serif); fill: var(--ink); }
+
+  /* research notebook */
+  .notebook { list-style: none; margin: 0; padding: 0; }
+  .notebook li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
+  .notebook time { grid-column: span 2; font: 400 var(--fs-xs)/1.6 var(--mono); color: var(--muted); }
+  .notebook .nb-body { grid-column: 3 / span 6; }
+  .notebook h3 { font: 450 var(--fs-lg)/1.2 var(--serif); margin: 0 0 .3rem; }
+  .notebook .where { font-size: var(--fs-sm); color: var(--muted); margin: 0 0 .5rem; }
+  .notebook p { margin: 0; }
+  .notebook .tags { grid-column: 9 / span 4; font: 400 var(--fs-xs)/1.8 var(--mono); color: var(--muted); }
+
+  /* ---------- plates (spatial playground) ---------- */
+  .plates-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .plate-tabs { grid-column: span 3; display: flex; flex-direction: column; border-top: 1px solid var(--ink); }
+  .plate-tabs button { text-align: left; background: none; border: 0; border-bottom: 1px solid var(--rule); padding: .9rem 0; color: var(--muted); cursor: pointer; font: inherit; display: grid; gap: .1rem; }
+  .plate-tabs button b { font: 500 var(--fs-xs) var(--mono); letter-spacing: .06em; text-transform: uppercase; color: inherit; }
+  .plate-tabs button span { font: 400 var(--fs-lg)/1.2 var(--serif); color: var(--ink); }
+  .plate-tabs button small { font-size: var(--fs-xs); }
+  .plate-tabs button[aria-selected="true"] { color: var(--accent); }
+  .plate-tabs button[aria-selected="true"] span { font-style: italic; }
+  .plate-tabs button[aria-selected="true"]::before { content: "→ "; position: absolute; margin-left: -1.4rem; color: var(--accent); }
+  .plate-stage { grid-column: 4 / span 9; }
+  .stage { position: relative; aspect-ratio: 16 / 8.5; background: var(--plate); border: 1px solid var(--ink); }
+  .stage[data-active="true"] canvas { cursor: grab; }
+  .stage[data-active="true"] { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .activate { position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 3; font: 500 var(--fs-sm) var(--sans); background: var(--ink); color: var(--bg); border: 0; padding: .55rem 1rem; cursor: pointer; }
+  .stage[data-active="true"] .activate { display: none; }
+  .await { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: .6rem; padding: 2rem; color: var(--muted); }
+  .await strong { font: italic 400 var(--fs-xl) var(--serif); color: var(--ink); }
+  .await p { margin: 0 auto; max-width: 46ch; font-size: var(--fs-sm); }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.6rem; padding: .8rem 0; border-bottom: 1px solid var(--rule); font-size: var(--fs-sm); }
+  .controls fieldset { border: 0; margin: 0; padding: 0; display: flex; gap: .3rem; align-items: center; }
+  .controls legend { float: left; font: 500 var(--fs-xs) var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-right: .5rem; }
+  .controls button, .controls label.seg { font: 500 var(--fs-xs) var(--sans); background: none; color: var(--ink); border: 1px solid var(--rule-strong); padding: .3rem .6rem; cursor: pointer; }
+  .controls button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .controls input[type="range"] { accent-color: var(--accent); width: 110px; }
+  .legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; list-style: none; margin: 0; padding: 0; font: 400 var(--fs-xs) var(--mono); color: var(--muted); }
+  .legend i { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .35rem; vertical-align: -.05rem; }
+  .stage-note { font-size: var(--fs-xs); color: var(--muted); margin: .6rem 0 0; }
+  .stage-note b { color: var(--accent-2); font-weight: 500; }
+
+  /* ---------- colophon ---------- */
+  .colophon { border-top: 2px solid var(--ink); margin-top: clamp(3rem, 6vw, 5rem); padding: 2rem 0 3rem; }
+  .colophon .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 1.5rem; }
+  .colophon .big { grid-column: 1 / span 7; font: 380 var(--fs-xl)/1.15 var(--serif); margin: 0; }
+  .colophon .big a { color: var(--accent); }
+  .colophon ul { grid-column: 9 / span 4; list-style: none; margin: 0; padding: 0; font-size: var(--fs-sm); }
+  .colophon li { border-bottom: 1px solid var(--rule); padding: .45rem 0; display: flex; justify-content: space-between; }
+  .colophon .fine { grid-column: 1 / -1; font: 400 var(--fs-xs) var(--mono); color: var(--muted); }
+
+  /* reveal on scroll (moderate, once) */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1080px) {
+    .hero-text { grid-column: 1 / span 6; }
+    .plate { grid-column: 7 / span 6; }
+    .portrait { left: -1.5rem; width: 40%; }
+  }
+  @media (max-width: 820px) {
+    .masthead nav { display: none; }
+    .contents-btn { display: inline-block; font: 500 .78rem var(--mono); text-transform: uppercase; background: none; border: 1px solid var(--rule-strong); color: var(--ink); padding: .3rem .6rem; }
+    .masthead .wrap { justify-content: space-between; }
+    .tools .resume { display: none; }
+    .tools { gap: .5rem; }
+    .theme span:not([data-on]) { display: none; }
+    .folio span:not(:first-child) { display: none; }
+    .entry-no { grid-column: 1 / -1; font-size: 1.9rem; margin-bottom: .5rem; }
+    .entry-main { grid-column: 1 / -1 !important; }
+    .entry aside { grid-column: 1 / -1 !important; }
+    .hero { display: block; }
+    .plate { margin-top: 2.5rem; }
+    .portrait { left: auto; right: .9rem; bottom: -1.8rem; width: 34%; }
+    .plate figcaption { margin: 2.6rem 0 0; }
+    .sec-head h2 { grid-column: 2 / -1; }
+    .sec-head p { grid-column: 2 / -1; margin-top: .6rem; }
+    .entry-main, .entry aside { grid-column: 2 / -1; }
+    .entry aside { margin-top: 1.2rem; }
+    .case { grid-template-columns: 1fr; }
+    .notebook time { grid-column: 1 / -1; }
+    .notebook .nb-body, .notebook .tags { grid-column: 1 / -1; }
+    .plate-tabs { grid-column: 1 / -1; flex-direction: row; overflow-x: auto; gap: 1rem; border-top: 0; }
+    .plate-tabs button { min-width: 9.5rem; border-bottom-width: 2px; }
+    .plate-tabs button[aria-selected="true"] { border-bottom-color: var(--accent); }
+    .plate-tabs button[aria-selected="true"]::before { content: none; }
+    .plate-stage { grid-column: 1 / -1; margin-top: 1rem; }
+    .stage { aspect-ratio: 4 / 5; }
+    .colophon .big, .colophon ul { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="proto-flag">Direction A · “Field Notes” — design exploration with draft copy · <a href="index.html">all directions</a></div>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="wordmark" href="#top"><b>Chirayu</b> Sakarkar</a>
+    <nav aria-label="Sections">
+      <ol>
+        <li><a href="#work"><span>01</span>Work</a></li>
+        <li><a href="#research"><span>02</span>Research</a></li>
+        <li><a href="#about"><span>03</span>About</a></li>
+        <li><a href="#plates"><span>A</span>Spatial plates</a></li>
+        <li><a href="#contact"><span>04</span>Contact</a></li>
+      </ol>
+    </nav>
+    <div class="tools">
+      <a class="resume" href="#" aria-disabled="true">Résumé ↗</a>
+      <button class="theme" type="button" aria-label="Dark theme" aria-pressed="false"><span>Paper</span><span>Darkroom</span></button>
+      <button class="contents-btn" type="button">Contents</button>
+    </div>
+  </div>
+</header>
+<div class="folio wrap" aria-hidden="true"><span>Research portfolio · Vol. 1</span><span>Data Science &amp; Engineering · IISER Bhopal</span><span>23.29° N, 77.27° E</span></div>
+
+<main id="main">
+  <section class="hero wrap" id="top" aria-labelledby="name">
+    <div class="hero-text">
+      <p class="kicker">BS-MS · Data Science &amp; Engineering · IISER Bhopal</p>
+      <h1 class="name" id="name"><span>Chirayu</span><span>Sakarkar</span></h1>
+      <p class="deck">Measuring the world in pixels, points and spectrograms.</p>
+      <p class="standfirst">I build models that see and listen under real constraints: a 36K-parameter bird-call classifier that runs on an ESP32, an object detector tuned for Indian streets, and Gaussian Splatting reconstructions of vegetation for estimating leaf area.</p>
+      <dl class="keywords">
+        <dt>Keywords</dt>
+        <dd>computer vision · 3D point clouds · Gaussian splatting · LiDAR · edge AI · bio-acoustics</dd>
+      </dl>
+      <div class="cta">
+        <a class="btn primary" href="#work">Selected work ↓</a>
+        <a class="btn" href="#" aria-disabled="true">Résumé (PDF)</a>
+      </div>
+    </div>
+
+    <figure class="plate" aria-labelledby="fig1cap">
+      <div class="plate-frame">
+        <span class="panel-label a">(a)</span>
+        <div class="viewer" id="specimen"></div>
+        <span class="hint">drag · ← → keys</span>
+        <span class="panel-label scale"><i></i>arbitrary units</span>
+        <figure class="portrait" tabindex="0" aria-label="Portrait placeholder in halftone. Hover or focus to develop it.">
+          <canvas class="tone" aria-hidden="true"></canvas>
+          <canvas class="dots" aria-hidden="true"></canvas>
+          <span class="panel-label">(b)</span>
+          <span class="ph-badge">Placeholder</span>
+        </figure>
+      </div>
+      <figcaption id="fig1cap"><b>Fig. 1</b> (a) Procedurally generated tree, <span data-count>—</span> points, rendered live. Drag or use the arrow keys to rotate. It stands in for a terrestrial laser scan from the LAI study, pending your approval. (b) Portrait in a 45° halftone screen; hover to develop. <em>Photograph not yet supplied.</em></figcaption>
+    </figure>
+  </section>
+
+  <section class="section wrap" id="work" aria-labelledby="work-h">
+    <header class="sec-head reveal"><span class="sec-no">01</span><h2 id="work-h">Selected work</h2><p>Each project reads as a short article. Open one for the full case study, with figures and demonstrations as assets arrive.</p></header>
+
+    <article class="entry reveal">
+      <div class="entry-no">i.</div>
+      <div class="entry-main">
+        <p class="entry-meta">Edge AI · Bio-acoustics — Python, PyTorch, TFLite, ESP32</p>
+        <h3>C.H.I.R.P.</h3>
+        <p class="entry-sub">Convolutional High-efficiency Inference &amp; Real-time Predictor</p>
+        <p class="abstract">An autonomous bio-acoustic monitor for the IISER Bhopal campus that classifies ten local bird species on a microcontroller. Log-Mel spectrograms are downsampled to 64 × 86 and passed through INT8-quantised separable convolutions.</p>
+        <table class="callout">
+          <caption>Table 1 — Deployed on ESP32-WROOM</caption>
+          <tr><td><strong>36K</strong><span>parameters</span></td><td><strong>&lt; 96 KB</strong><span>peak SRAM</span></td><td><strong>&lt; 250 ms</strong><span>inference latency</span></td></tr>
+        </table>
+        <button class="expander" type="button" aria-expanded="false" aria-controls="cs-chirp"><i>›</i> Read the case study</button>
+        <div class="case" id="cs-chirp" hidden>
+          <div><h4>Problem</h4><p>Classify bird calls continuously on hardware with a few hundred kilobytes of RAM and no network link.</p></div>
+          <div><h4>Approach</h4><p>Shrink the input before the model sees it (64 × 86 Log-Mel), then use separable convolutions quantised to INT8.</p></div>
+          <div><h4>Result</h4><p>A 36K-parameter model under 96 KB peak SRAM with sub-250 ms latency on ESP32-WROOM.</p></div>
+          <div><h4>Demonstration</h4><p>Planned: approved recordings with their spectrograms, plus an architecture diagram.</p></div>
+          <p class="pending">Figure slots: spectrogram · architecture · memory budget. Waiting for assets; nothing here is generated or simulated.</p>
+        </div>
+      </div>
+      <aside><span class="sn">Note 1</span>The 64 × 86 input is 5,504 values per clip, small enough that the whole pipeline lives in on-chip SRAM.</aside>
+    </article>
+
+    <article class="entry reveal">
+      <div class="entry-no">ii.</div>
+      <div class="entry-main">
+        <p class="entry-meta">Computer vision · Object detection — PyTorch, YOLOv8 · Sept – Dec 2025</p>
+        <h3>Robust object detection in Indian street scenes</h3>
+        <p class="abstract">Fine-tuning YOLOv8m on 740+ custom-annotated images with severe class imbalance. The custom PerformanceGuidedHybridLoss v9 combines Focal, Poly and Quality Focal Loss with a dynamic two-stage weighting, arrived at over 14+ experimental iterations. It improves detection of rare classes such as “Dog” and “Van”.</p>
+        <button class="expander" type="button" aria-expanded="false"><i>›</i> Read the case study</button>
+      </div>
+      <aside>
+        <span class="sn">Fig. 2</span>
+        <svg class="slope" viewBox="0 0 260 130" role="img" aria-labelledby="f2t f2d">
+          <title id="f2t">mAP50, baseline versus custom loss</title>
+          <desc id="f2d">Baseline 0.39; with PerformanceGuidedHybridLoss v9, 0.44.</desc>
+          <line x1="40" y1="20" x2="40" y2="115" stroke="currentColor" opacity=".35"/>
+          <line x1="210" y1="20" x2="210" y2="115" stroke="currentColor" opacity=".35"/>
+          <line x1="40" y1="70.5" x2="210" y2="45" stroke="var(--accent)" stroke-width="2"/>
+          <circle cx="40" cy="70.5" r="4" fill="var(--muted)"/>
+          <circle cx="210" cy="45" r="4.5" fill="var(--accent)"/>
+          <text class="v" x="0" y="76">0.39</text><text class="v" x="218" y="51">0.44</text>
+          <text x="22" y="128">baseline</text><text x="186" y="128">v9 loss</text>
+        </svg>
+        mAP50 rises from 0.39 to 0.44 (axis starts at 0.30). Recall is +10.9%, presented once its definition is confirmed.
+      </aside>
+    </article>
+
+    <article class="entry reveal">
+      <div class="entry-no">iii.</div>
+      <div class="entry-main">
+        <p class="entry-meta">GeoAI · 3D point clouds — Python, LiDAR · Dec 2024 – Jan 2025</p>
+        <h3>3D point cloud analysis &amp; annotation</h3>
+        <p class="abstract">Processing raw LiDAR point clouds captured by the GeoAI4Cities Lab and annotating them semantically to build training sets.</p>
+        <button class="expander" type="button" aria-expanded="false"><i>›</i> Read the case study</button>
+      </div>
+      <aside><span class="sn">Demonstration</span>An RGB ↔ class-colour toggle on an approved sample of the annotated scan, opened in Plate I below.</aside>
+    </article>
+  </section>
+
+  <section class="section wrap" id="research" aria-labelledby="res-h">
+    <header class="sec-head reveal"><span class="sec-no">02</span><h2 id="res-h">Research notebook</h2><p>Dated entries, newest first. Publications, posters and talks slot in here as they happen; empty categories stay hidden.</p></header>
+    <ol class="notebook">
+      <li class="reveal"><time>May – Jul 2026</time><div class="nb-body"><h3>Leaf Area Index from Gaussian Splatting and TLS</h3><p class="where">GeoAI4Cities Lab, DSE, IISER Bhopal · Advisor: Dr. Vaibhav Kumar</p><p>Field data collection with terrestrial laser scanners; statistical and learning-based vegetation models.</p></div><div class="tags">3D Gaussian Splatting<br>Terrestrial laser scanning<br>Vegetation structure</div></li>
+      <li class="reveal"><time>May – Jul 2025</time><div class="nb-body"><h3>Stop-codon-free regions in primate genomes</h3><p class="where">Dept. of Biological Sciences, IISER Bhopal · Advisor: Dr. Nagarjun Vijay</p><p>Computational analysis with the UCSC Genome Browser, BEDTools, R and Python, automated with Bash on Linux.</p></div><div class="tags">Computational genomics<br>Pipelines</div></li>
+      <li class="reveal"><time>Dec 2024 – Jan 2025</time><div class="nb-body"><h3>3D spatial point clouds</h3><p class="where">DSE, IISER Bhopal · Advisor: Dr. Vaibhav Kumar</p><p>Data preparation pipelines for large-scale spatial datasets; refined annotation standards for 3D LiDAR.</p></div><div class="tags">LiDAR<br>Semantic annotation</div></li>
+    </ol>
+  </section>
+
+  <section class="section wrap" id="plates" aria-labelledby="plates-h">
+    <header class="sec-head reveal"><span class="sec-no">A</span><h2 id="plates-h">Appendix — Spatial plates</h2><p>An interactive appendix. Each plate loads only when you open it.</p></header>
+    <div class="plates-grid">
+      <div class="plate-tabs" role="tablist" aria-label="Spatial scenes">
+        <button role="tab" type="button" aria-selected="false" data-scene="lidar"><b>Plate I</b><span>Terrestrial LiDAR</span><small>Measured · awaiting dataset</small></button>
+        <button role="tab" type="button" aria-selected="false" data-scene="splat"><b>Plate II</b><span>Gaussian splats</span><small>Measured · awaiting dataset</small></button>
+        <button role="tab" type="button" aria-selected="true" data-scene="terrain"><b>Plate III</b><span>Procedural terrain</span><small>Generated</small></button>
+        <button role="tab" type="button" aria-selected="false" data-scene="scan"><b>Plate IV</b><span>Virtual scanner</span><small>Illustrative simulation</small></button>
+      </div>
+      <div class="plate-stage" role="tabpanel" aria-live="polite">
+        <div class="stage" id="stage"></div>
+        <div class="controls" id="controls"></div>
+        <p class="stage-note" id="note"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="colophon" id="contact">
+  <div class="wrap">
+    <p class="big">Correspondence is welcome — about research, internships or anything spatial. <a href="mailto:chirayus23@iiserb.ac.in">chirayus23@iiserb.ac.in</a></p>
+    <ul>
+      <li><a href="https://github.com/Prowler0204" rel="noopener">GitHub</a><span>Prowler0204</span></li>
+      <li><a href="https://www.linkedin.com/in/chirayu-sakarkar-530a33335/" rel="noopener">LinkedIn</a><span>profile</span></li>
+      <li><a href="#" aria-disabled="true">Résumé</a><span>PDF · public version</span></li>
+    </ul>
+    <p class="fine">Colophon — set in Newsreader, Atkinson Hyperlegible Next and IBM Plex Mono. Built with three.js. No tracking.</p>
+  </div>
+</footer>
+
+<script src="shared/scenes.js"></script>
+<script src="shared/viewer.js"></script>
+<script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+                 "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/" } }
+</script>
+<script type="module">
+  import * as THREE from 'three';
+  import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  const { ProtoScenes: S, ProtoViewer: V } = window;
+  const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const themeHooks = [];
+
+  /* ---- theme toggle ---- */
+  const toggle = document.querySelector('.theme');
+  const syncToggle = () => {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    toggle.setAttribute('aria-pressed', String(dark));
+    toggle.children[0].toggleAttribute('data-on', !dark);
+    toggle.children[1].toggleAttribute('data-on', dark);
+  };
+  syncToggle();
+  toggle.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('cs-theme', next); } catch (e) {}
+    syncToggle();
+    themeHooks.forEach((fn) => fn());
+  });
+
+  /* ---- reveal on scroll ---- */
+  const ro = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), ro.unobserve(e.target))), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach((el) => ro.observe(el));
+
+  /* ---- case study expanders ---- */
+  document.querySelectorAll('.expander').forEach((b) => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(open));
+    const panel = b.getAttribute('aria-controls') && document.getElementById(b.getAttribute('aria-controls'));
+    if (panel) panel.hidden = !open;
+  }));
+
+  /* ---- Fig. 1a: specimen tree ---- */
+  const tree = S.tree({ seed: 7, leafPoints: 430 });
+  let minY = Infinity, maxY = -Infinity;
+  for (let i = 1; i < tree.position.length; i += 3) { minY = Math.min(minY, tree.position[i]); maxY = Math.max(maxY, tree.position[i]); }
+  document.querySelector('[data-count]').textContent = tree.count.toLocaleString('en-GB');
+  const spec = V.create(THREE, document.getElementById('specimen'), {
+    target: [0, (minY + maxY) * 0.47, 0], distance: (maxY - minY) * 2.35, pitch: 0.12, autoRotate: 0.12,
+    label: 'Figure 1a: procedurally generated tree as a point cloud. Use the arrow keys to rotate.',
+  });
+  if (spec) {
+    const mat = spec.material({ uSize: { value: 0.016 } });
+    spec.points({ position: tree.position, cls: tree.cls }, mat);
+    const paint = () => {
+      spec.setPal(mat, [css('--pc-wood'), css('--pc-leaf'), css('--pc-ground'), css('--pc-other')]);
+      spec.setVec(mat.uniforms.uBg, css('--plate'));
+      mat.uniforms.uFog.value.set(spec.camera.position.length() * 0.9, spec.camera.position.length() * 1.6);
+      spec.invalidate();
+    };
+    paint();
+    themeHooks.push(paint);
+  }
+
+  /* ---- Fig. 1b: halftone portrait placeholder ---- */
+  const fig = document.querySelector('.portrait');
+  const tone = fig.querySelector('.tone'), dots = fig.querySelector('.dots');
+  const drawPlaceholder = (w, h) => {
+    // An abstract bust, clearly a placeholder — not a likeness of anyone.
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d');
+    const bg = g.createLinearGradient(0, 0, w, h); bg.addColorStop(0, '#d9d2c4'); bg.addColorStop(1, '#a79e8d');
+    g.fillStyle = bg; g.fillRect(0, 0, w, h);
+    const body = g.createRadialGradient(w * .4, h * .35, 10, w * .5, h * .55, h * .7);
+    body.addColorStop(0, '#6d6457'); body.addColorStop(1, '#2b2721');
+    g.fillStyle = body;
+    g.beginPath(); g.ellipse(w * .5, h * .38, w * .2, h * .17, 0, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.moveTo(w * .05, h); g.bezierCurveTo(w * .1, h * .62, w * .9, h * .62, w * .95, h); g.fill();
+    g.fillRect(w * .42, h * .5, w * .16, h * .14);
+    g.fillStyle = 'rgba(255,255,255,.75)'; g.font = `600 ${Math.round(w * .07)}px monospace`; g.textAlign = 'center';
+    g.fillText('PORTRAIT', w / 2, h * .13); g.fillText('PLACEHOLDER', w / 2, h * .13 + w * .08);
+    return c;
+  };
+  const renderPortrait = () => {
+    const r = fig.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+    if (!w || !h) return;
+    const src = drawPlaceholder(w, h);
+    tone.width = dots.width = w; tone.height = dots.height = h;
+    tone.getContext('2d').drawImage(src, 0, 0);
+    const px = src.getContext('2d').getImageData(0, 0, w, h).data;
+    const g = dots.getContext('2d');
+    g.fillStyle = css('--surface'); g.fillRect(0, 0, w, h);
+    g.fillStyle = css('--ink');
+    // Dots on a lattice rotated 45°, as in a printed halftone screen.
+    const s = 6 * dpr, c45 = Math.SQRT1_2, N = Math.ceil(Math.hypot(w, h) / (2 * s * c45)) + 1;
+    for (let i = -N; i <= N; i++) for (let j = -N; j <= N; j++) {
+      const x = w / 2 + (i - j) * s * c45, y = h / 2 + (i + j) * s * c45;
+      if (x < 0 || y < 0 || x >= w || y >= h) continue;
+      const k = (Math.floor(y) * w + Math.floor(x)) * 4;
+      const lum = (0.2126 * px[k] + 0.7152 * px[k + 1] + 0.0722 * px[k + 2]) / 255;
+      const rad = s * 0.56 * Math.sqrt(1 - lum);
+      if (rad < 0.3) continue;
+      g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fill();
+    }
+  };
+  renderPortrait();
+  new ResizeObserver(renderPortrait).observe(fig);
+  themeHooks.push(renderPortrait);
+  fig.addEventListener('click', () => fig.toggleAttribute('data-developed'));
+  fig.addEventListener('keydown', (e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), fig.toggleAttribute('data-developed')));
+
+  /* ---- Appendix: scene registry (one viewer at a time) ---- */
+  const stage = document.getElementById('stage'), controls = document.getElementById('controls'), note = document.getElementById('note');
+  let current = null, currentPaint = null;
+  const A_RAMP = { light: ['#123A35','#1B4F47','#235F55','#3A6F5A','#5D7B55','#7F8350','#9C874A','#B08646','#B97F3F'],
+                   dark:  ['#1F4A44','#2A6158','#37786A','#4F8E78','#71A07E','#97AE84','#BDB98A','#DCC28F','#F0CB94'] };
+  const theme = () => document.documentElement.dataset.theme;
+
+  const seg = (legend, items, onPick) => {
+    const fs = document.createElement('fieldset');
+    fs.innerHTML = `<legend>${legend}</legend>`;
+    items.forEach(([label, val], i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', String(i === 0));
+      b.addEventListener('click', () => { fs.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); onPick(val); });
+      fs.appendChild(b);
+    });
+    return fs;
+  };
+  const sizeSlider = (mat, v, base) => {
+    const l = document.createElement('label'); l.innerHTML = '<span class="legend-t">Point size</span> ';
+    const r = document.createElement('input'); r.type = 'range'; r.min = '0.4'; r.max = '2.5'; r.step = '0.1'; r.value = '1';
+    r.addEventListener('input', () => { mat.uniforms.uSize.value = base * Number(r.value); v.invalidate(); });
+    l.appendChild(r); return l;
+  };
+  const btn = (label, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.addEventListener('click', fn); return b; };
+
+  const SCENES = {
+    lidar: { note: 'Plate I will load a web-optimised sample of your real TLS data: RGB, height and (if present) intensity and class colours.', mount() { stage.innerHTML = '<div class="await"><strong>Awaiting dataset</strong><p>Send the LiDAR files (PLY/LAS/LAZ). The ingestion pipeline converts an approved subset into a compact binary, and only its real attributes get controls.</p></div>'; } },
+    splat: { note: 'Plate II will use a dedicated Gaussian Splatting renderer (Spark), not points pretending to be splats.', mount() { stage.innerHTML = '<div class="await"><strong>Awaiting reconstruction</strong><p>Send the .ply / .spz / .sog splat files. Controls: orbit, reset, quality and fullscreen. Intensity and class modes do not apply to splats.</p></div>'; } },
+    terrain: {
+      note: '<b>Generated</b> — fractal noise height field, 90,000 points. Not a measured landscape.',
+      mount() {
+        const t = S.terrain({ seed: 11 });
+        const v = V.create(THREE, stage, { mode: 'orbit', OrbitControls, target: [0, 0.4, 0], distance: 16, autoRotate: 0.08, label: 'Plate III: procedural terrain. Activate with Enter, then drag to orbit.' });
+        if (!v) return null;
+        const mat = v.material({ uSize: { value: 0.03 }, uMode: { value: 1 }, uContours: { value: 14 } });
+        v.points({ position: t.position, val: t.height }, mat);
+        const paint = () => { v.setRamp(mat, A_RAMP[theme()]); v.setVec(mat.uniforms.uContourCol, css('--ink')); v.setVec(mat.uniforms.uBg, css('--plate')); v.setVec(mat.uniforms.uInk, css('--ink')); mat.uniforms.uFog.value.set(10, 22); v.invalidate(); };
+        paint();
+        controls.append(
+          seg('Colour', [['Elevation + contours', 'c'], ['Elevation', 'e'], ['Ink', 'i']], (m) => { mat.uniforms.uMode.value = m === 'i' ? 3 : 1; mat.uniforms.uContours.value = m === 'c' ? 14 : 0; v.invalidate(); }),
+          sizeSlider(mat, v, 0.03), btn('Reset view', v.resetView), btn('Fullscreen', () => stage.requestFullscreen?.()));
+        return { v, paint };
+      },
+    },
+    scan: {
+      note: '<b>Illustrative simulation</b> — an idealised scanner sweeps 360° in azimuth; occlusion comes from an angular depth buffer. No beam divergence, noise or intensity model, so this is not real LiDAR physics.',
+      mount() {
+        const s = S.scanSite({ seed: 5 });
+        const v = V.create(THREE, stage, { mode: 'orbit', OrbitControls, target: [0, 0.4, 0], distance: 15.5, autoRotate: 0.05, label: 'Plate IV: virtual scanner simulation.' });
+        if (!v) return null;
+        const val = new Float32Array(s.count);
+        let mode = 'cls', yMin = Infinity, yMax = -Infinity;
+        for (let i = 0; i < s.count; i++) { const y = s.position[i * 3 + 1]; yMin = Math.min(yMin, y); yMax = Math.max(yMax, y); }
+        const setVal = (kind) => { for (let i = 0; i < s.count; i++) val[i] = kind === 'range' ? s.range[i] / s.maxRange : (s.position[i * 3 + 1] - yMin) / (yMax - yMin); };
+        setVal('range');
+        const mat = v.material({ uSize: { value: 0.028 }, uMode: { value: 0 }, uScanOn: { value: 1 }, uScan: { value: -Math.PI } });
+        const pts = v.points({ position: s.position, cls: s.cls, az: s.azimuth, val }, mat);
+        // the instrument and its beam
+        const beamGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...s.scanner), new THREE.Vector3(...s.scanner)]);
+        const beamMat = new THREE.LineBasicMaterial({ transparent: true, opacity: .8 });
+        const beam = new THREE.Line(beamGeo, beamMat); v.root.add(beam);
+        const mast = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(s.scanner[0], -0.3, s.scanner[2]), new THREE.Vector3(...s.scanner)]), beamMat);
+        v.root.add(mast);
+        let sweeping = !v.still, sweep = v.still ? Math.PI : -Math.PI;
+        mat.uniforms.uScan.value = sweep;
+        v.onFrame((t, dt) => {
+          if (sweeping) { sweep += dt * 1.1; if (sweep >= Math.PI) { sweep = Math.PI; sweeping = false; } }
+          mat.uniforms.uScan.value = sweep;
+          const a = Math.min(sweep, Math.PI);
+          beamGeo.attributes.position.setXYZ(1, s.scanner[0] + Math.cos(a) * s.maxRange * .8, s.scanner[1], s.scanner[2] + Math.sin(a) * s.maxRange * .8);
+          beamGeo.attributes.position.needsUpdate = true;
+          beam.visible = sweeping;
+          return sweeping;
+        });
+        const paint = () => {
+          v.setPal(mat, [css('--pc-ground'), css('--pc-leaf'), css('--pc-struct'), css('--pc-other')]);
+          v.setRamp(mat, A_RAMP[theme()]);
+          v.setVec(mat.uniforms.uGlowCol, css('--accent-2'));
+          v.setVec(mat.uniforms.uBg, css('--plate'));
+          beamMat.color.setStyle(css('--accent-2'));
+          mat.uniforms.uFog.value.set(12, 24);
+          v.invalidate();
+        };
+        paint();
+        const legend = document.createElement('ul'); legend.className = 'legend';
+        const drawLegend = () => { legend.innerHTML = [['ground', '--pc-ground'], ['vegetation', '--pc-leaf'], ['structure', '--pc-struct'], ['rock', '--pc-other']].map(([l, c]) => `<li><i style="background:${css(c)}"></i>${l}</li>`).join(''); legend.hidden = mode !== 'cls'; };
+        drawLegend();
+        controls.append(
+          seg('Colour', [['Classes', 'cls'], ['Range', 'range'], ['Height', 'height']], (m) => { mode = m; if (m !== 'cls') { setVal(m); pts.geometry.attributes.val.needsUpdate = true; } mat.uniforms.uMode.value = m === 'cls' ? 0 : 1; drawLegend(); v.invalidate(); }),
+          btn('Rescan', () => { sweep = -Math.PI; sweeping = true; v.invalidate(); }),
+          sizeSlider(mat, v, 0.028), btn('Reset view', v.resetView), btn('Fullscreen', () => stage.requestFullscreen?.()), legend);
+        return { v, paint: () => { paint(); drawLegend(); } };
+      },
+    },
+  };
+
+  const activateBtn = () => {
+    const b = document.createElement('button'); b.className = 'activate'; b.type = 'button'; b.textContent = 'Explore this plate — drag, scroll to zoom'; b.setAttribute('data-viewer-keepalive', '');
+    // The viewer toggles data-active on its host (the stage); Esc or a click outside releases it.
+    b.addEventListener('click', () => { current.v.setActive(true); current.v.canvas.focus?.(); });
+    stage.appendChild(b);
+  };
+
+  const open = (key) => {
+    if (current?.v) current.v.dispose(); // free the previous scene's GPU memory before mounting the next
+    current = null;
+    stage.innerHTML = ''; controls.innerHTML = ''; stage.dataset.active = 'false';
+    document.querySelectorAll('.plate-tabs [role=tab]').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.scene === key)));
+    note.innerHTML = SCENES[key].note;
+    const mounted = SCENES[key].mount();
+    if (mounted?.v) { current = mounted; activateBtn(); }
+  };
+  themeHooks.push(() => current?.paint?.());
+  document.querySelectorAll('.plate-tabs [role=tab]').forEach((t) => t.addEventListener('click', () => open(t.dataset.scene)));
+  // Mount the playground only when it approaches the viewport.
+  const lazy = new IntersectionObserver(([e]) => { if (e.isIntersecting) { lazy.disconnect(); open('terrain'); } }, { rootMargin: '300px' });
+  lazy.observe(stage);
+</script>
+</body>
+</html>

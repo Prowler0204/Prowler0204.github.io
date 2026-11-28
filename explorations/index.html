@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creative Directions Board</title>
+<meta name="description" content="Phase 1: three original creative directions for Chirayu Sakarkar's research portfolio, with live prototypes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Atkinson+Hyperlegible+Next:wght@400;700&family=DM+Mono&family=Host+Grotesk:wght@400;500&family=IBM+Plex+Mono&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #FAFAF8; --ink: #1A1A1A; --muted: #5F5F5A; --rule: #DDDDD6; --card: #FFFFFF; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #141414; --ink: #EDEDE8; --muted: #A5A59E; --rule: #2E2E2B; --card: #1B1B1A; color-scheme: dark; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 system-ui, "Segoe UI", sans-serif; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+  header.top { padding-top: 48px; padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
+  .eyebrow { font: 500 12px ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.1; margin: 8px 0 12px; letter-spacing: -.02em; }
+  .lead { max-width: 70ch; color: var(--muted); margin: 0; }
+  nav.jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  nav.jump a { font-size: 14px; border: 1px solid var(--rule); padding: 6px 12px; text-decoration: none; color: inherit; }
+  nav.jump a:hover { border-color: var(--ink); }
+  section.dir { padding: 56px 0; border-bottom: 1px solid var(--rule); }
+  .dir-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 20px; }
+  .dir-head h2 { font-size: clamp(26px, 3.2vw, 38px); margin: 4px 0 0; letter-spacing: -.02em; line-height: 1.1; }
+  .dir-head p { margin: 6px 0 0; color: var(--muted); max-width: 62ch; }
+  .open { font-weight: 600; font-size: 14px; background: var(--ink); color: var(--bg); padding: 10px 16px; text-decoration: none; white-space: nowrap; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+  .shots figure { margin: 0; }
+  .shots img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); }
+  .shots figcaption { font: 12px ui-monospace, monospace; color: var(--muted); margin-top: 4px; }
+  .kit { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .panel { background: var(--card); border: 1px solid var(--rule); padding: 16px; }
+  .panel h3 { margin: 0 0 10px; font: 600 12px ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .sw-row { display: grid; grid-template-columns: 64px repeat(6, minmax(0, 1fr)); gap: 6px; align-items: center; margin-bottom: 8px; font: 11px ui-monospace, monospace; }
+  .sw { height: 44px; border: 1px solid rgba(128,128,128,.25); display: flex; align-items: flex-end; padding: 3px 4px; font-size: 10px; }
+  .sw-label { color: var(--muted); }
+  .note { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .spec-type .l1 { font-size: 34px; line-height: 1.05; margin: 0 0 6px; }
+  .spec-type .l2 { font-size: 16px; margin: 0 0 6px; }
+  .spec-type .l3 { font-size: 12px; color: var(--muted); margin: 0; }
+  dl.points { display: grid; grid-template-columns: 220px 1fr; gap: 0; margin: 0; border-top: 1px solid var(--rule); }
+  dl.points dt, dl.points dd { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  dl.points dt { font-weight: 600; font-size: 14px; padding-right: 16px; }
+  dl.points dd { font-size: 15px; }
+  dd .pro::before { content: "+ "; font-weight: 700; }
+  dd .con::before { content: "− "; font-weight: 700; }
+  dd .pro, dd .con { display: block; }
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--card); }
+  table.cmp th, table.cmp td { border: 1px solid var(--rule); padding: 10px 12px; text-align: left; vertical-align: top; }
+  table.cmp thead th { font: 600 12px ui-monospace, monospace; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .rec { background: var(--card); border: 2px solid var(--ink); padding: 20px 24px; margin-top: 24px; }
+  .rec h3 { margin: 0 0 8px; font-size: 22px; }
+  .rec p { margin: 0 0 10px; max-width: 80ch; }
+  .rec ul { margin: 0; padding-left: 20px; }
+  footer { padding-top: 32px; padding-bottom: 56px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 860px) { .shots, .kit { grid-template-columns: 1fr; } dl.points { grid-template-columns: 1fr; } dl.points dt { border-bottom: 0; padding-bottom: 0; } .sw-row { grid-template-columns: 48px repeat(6, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <span class="eyebrow">Phase 1 · creative exploration · Chirayu Sakarkar research portfolio</span>
+  <h1>Direction D for approval, built on three explorations</h1>
+  <p class="lead">Each direction is a clickable single-page slice with a hero, a creative portrait treatment (placeholder until a photograph arrives), a live homepage 3D figure, project and research presentation, light and dark themes, mobile layout and a working spatial playground. Copy is drafted from the résumé; nothing is invented, and placeholders are labelled. None of them borrows the reference site’s blue palette, Inter type, rounded cards, centred hero or city skyline.</p>
+  <nav class="jump" aria-label="Directions">
+    <a href="#d"><strong>D · Depth of Field (for approval)</strong></a><a href="#a">A · Field Notes</a><a href="#b">B · Instrument</a><a href="#c">C · Reconstructions</a><a href="#compare">Comparison</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <!-- ============ D ============ -->
+  <section class="dir" id="d" aria-labelledby="d-h">
+    <div class="dir-head">
+      <div><span class="eyebrow">Direction D · consolidated · for visual approval</span><h2 id="d-h">Depth of Field</h2><p>A’s editorial foundation, B’s measurement and interaction, C’s portrait and exhibition compositions, unified around one idea: every section is a different way of sampling the world.</p></div>
+      <a class="open" href="d-depth-of-field.html">Open prototype D →</a>
+    </div>
+    <div class="shots">
+      <figure><img src="previews/d-light.jpg" alt="Direction D in light mode: a large serif name; at left the deck and standfirst; at right a dark plate showing a portrait placeholder and a tree as point clouds, with Image, Depth and Points controls." loading="lazy"><figcaption>Light · “Daylight” (hero at stage 3, points)</figcaption></figure>
+      <figure><img src="previews/d-dark.jpg" alt="Direction D in dark mode, warm black with safelight-red accents." loading="lazy"><figcaption>Dark · “Darkroom”</figcaption></figure>
+      <figure><img src="previews/d-work.jpg" alt="Selected work: the leaf area index chart and pipeline, the C.H.I.R.P. tensor grid, the detection comparison and the annotation sample." loading="lazy"><figcaption>Selected work: four exhibits, four compositions</figcaption></figure>
+      <figure><img src="previews/d-playground.jpg" alt="The darkroom playground with the virtual scanner scene and its control desk." loading="lazy"><figcaption>The darkroom: the scene registry and control desk</figcaption></figure>
+    </div>
+    <div class="kit">
+      <div class="panel">
+        <h3>Palette: false colour + true colour; a darkroom for dark mode</h3>
+        <div class="sw-row"><span class="sw-label">Light</span>
+          <div class="sw" style="background:#F3F1EC;color:#17181A">bg</div><div class="sw" style="background:#FBFAF7;color:#17181A">surface</div><div class="sw" style="background:#17181A;color:#F3F1EC">ink 15.7</div><div class="sw" style="background:#5C5D5E;color:#F3F1EC">muted 5.9</div><div class="sw" style="background:#B5321C;color:#FFF">false-red 5.4</div><div class="sw" style="background:#1F5C4A;color:#F3F1EC">true-green 6.9</div></div>
+        <div class="sw-row"><span class="sw-label">Dark</span>
+          <div class="sw" style="background:#141312;color:#ECE6DB">bg</div><div class="sw" style="background:#1C1A18;color:#ECE6DB">surface</div><div class="sw" style="background:#ECE6DB;color:#141312">ink 14.9</div><div class="sw" style="background:#A39C90;color:#141312">muted 6.8</div><div class="sw" style="background:#FF7A5C;color:#141312">safelight 7.2</div><div class="sw" style="background:#6FBFA0;color:#141312">true 8.5</div></div>
+        <p class="note">In near-infrared false-colour imagery, vegetation shows as red; that is the accent, paired with true-colour green, as in the RGB + NIR research. Dark mode is a photographic darkroom with a safelight-red accent. Hero and playground sit on an always-dark plate so data colours never change meaning. Data uses magma, cividis and Okabe–Ito, never the brand pair, which is too close in luminance for colour-blind readers.</p>
+      </div>
+      <div class="panel spec-type">
+        <h3>Type: Newsreader · Atkinson Hyperlegible Next · IBM Plex Mono</h3>
+        <p class="l1" style="font-family:Newsreader;font-weight:360;letter-spacing:-.03em">Chirayu <i style="font-weight:300">Sakarkar</i></p>
+        <p class="l2" style="font-family:'Atkinson Hyperlegible Next'">A's trio, set with more contrast: a larger display size, tighter tracking, and mono kept to labels.</p>
+        <p class="l3" style="font-family:'IBM Plex Mono'">FIG. 1 · 1 · IMAGE · 2 · DEPTH · 3 · POINTS</p>
+      </div>
+    </div>
+    <dl class="points">
+      <dt>Hero: one composition</dt><dd><strong>Fig. 1, one pipeline, two subjects.</strong> The portrait (C) and a laser-scanned tree go through the same three representations (image → depth → points) with B’s range-image unfolding, on one canvas and one WebGL context. The caption makes the scientific point: estimated depth (camera) versus measured range (laser), both single-viewpoint, which is the question behind the LAI research.</dd>
+      <dt>Section compositions</dt><dd>Name as a full-width masthead with a scale-bar scroll gauge (B’s ruler, made subtle). <em>About</em>: a large statement and a “one dimension at a time” axis from genomes to Gaussians that maps all the work. <em>Work</em>: four exhibits, each composed for its evidence. <em>Research</em>: notebook. <em>Capabilities</em>: evidence matrix. <em>Education</em>: IISER only, no grades. <em>Beyond</em>: poster. <em>Playground</em>: the darkroom. <em>Contact</em>: closing statement and colophon.</dd>
+      <dt>Exhibit I (flagship)</dt><dd>“Can a camera measure a canopy?”, built from the public <code>nir_feature-to-3dgs</code> repository: an interactive per-specimen LAI dot plot (unscaled → aligned → floaters removed versus the TLS reference, with a toggle for relative error, tooltips and a data table) and the scale-recovery pipeline. It shows that post-processing helped two of four specimens; nothing is cherry-picked.</dd>
+      <dt>Exhibits II–IV</dt><dd>C.H.I.R.P. (marked “Course project”) with an interactive 64 × 86 input-tensor grid; street-scene detection with a comparison slider (awaiting images), the loss composition and the mAP slope, recall withheld; point cloud annotation with an RGB ↔ class toggle on an illustrative 2D-canvas sample, which needs no extra WebGL context. Metrics carry a <code>status</code>, and only verified ones render.</dd>
+      <dt>Spatial playground</dt><dd>A data-driven scene registry (name, kind, status, about, metadata, mount, controls) shown through one persistent renderer. Scenes: Real LiDAR (awaiting data, hidden in production until present); Gaussian splats rendered by <strong>Spark</strong>, the dedicated splat renderer, on procedural Gaussians, checked on a real GPU; procedural terrain; the virtual scanner. Controls are scene-specific: orbit, pan, zoom (after “Explore”), reset, fullscreen, auto-rotate, pause, point size, density, colour modes and a class legend.</dd>
+      <dt>Motion</dt><dd>The hero pipeline plays once (about 6 s), then sways gently until touched. Sections settle in once. The gauge needle tracks scroll, and the scanner sweeps. Under reduced motion every state is final, with no camera glides. Rendering is demand-driven, so nothing redraws while idle.</dd>
+      <dt>Tested</dt><dd>Desktop 1440 (light/dark), tablet 834, mobile (390 harness and 600 direct), reduced motion, every hero stage and all four playground scenes. Fixes from QA: oversized tree, label collisions, contact padding, a reserved GLSL word, and a scene-switching design that would have made Chrome block WebGL (now one persistent context). Open item: on this machine’s Intel GPU in <em>headless</em> Chrome, the hero contexts were lost; confirm in a normal browser.</dd>
+      <dt>Advantages / risks</dt><dd><span class="pro">Credible for professors, legible for recruiters, substantive for engineers; the hero says something true about your research.</span><span class="pro">Every placeholder can be swapped through configuration, with no redesign.</span><span class="con">The flagship exhibit depends on you confirming the repository's results, collaborators and figure reuse (see CONTENT_PENDING.md).</span><span class="con">Two WebGL canvases (hero + playground) need real-device performance checks, especially on phones.</span></dd>
+    </dl>
+  </section>
+
+  <!-- ============ A ============ -->
+  <section class="dir" id="a" aria-labelledby="a-h">
+    <div class="dir-head">
+      <div><span class="eyebrow">Direction A</span><h2 id="a-h">Field Notes: the scientific editorial</h2><p>A personal research journal: warm paper, ink, a journal grid and figures with captions. The 3D is presented as Fig. 1 of a paper.</p></div>
+      <a class="open" href="a-field-notes.html">Open prototype A →</a>
+    </div>
+    <div class="shots">
+      <figure><img src="previews/a-light.png" alt="Direction A in light mode: serif name, standfirst and keywords at left; a framed plate with a point-cloud tree and a halftone portrait inset at right." loading="lazy"><figcaption>Light · “Paper”</figcaption></figure>
+      <figure><img src="previews/a-dark.png" alt="Direction A in dark mode, the warm charcoal Darkroom theme with verdigris foliage." loading="lazy"><figcaption>Dark · “Darkroom”</figcaption></figure>
+    </div>
+    <div class="kit">
+      <div class="panel">
+        <h3>Palette: complementary verdigris + ochre on warm neutrals</h3>
+        <div class="sw-row"><span class="sw-label">Light</span>
+          <div class="sw" style="background:#F3EFE6;color:#1C1B19">bg</div><div class="sw" style="background:#FBF8F2;color:#1C1B19">surface</div><div class="sw" style="background:#1C1B19;color:#F3EFE6">ink 15:1</div><div class="sw" style="background:#5E5A52;color:#F3EFE6">muted 6.0</div><div class="sw" style="background:#1E6A5F;color:#F3EFE6">accent 5.6</div><div class="sw" style="background:#9A5A07;color:#F3EFE6">ochre 4.8</div></div>
+        <div class="sw-row"><span class="sw-label">Dark</span>
+          <div class="sw" style="background:#151412;color:#EDE7DA">bg</div><div class="sw" style="background:#1E1C19;color:#EDE7DA">surface</div><div class="sw" style="background:#EDE7DA;color:#151412">ink 14.9</div><div class="sw" style="background:#A59E90;color:#151412">muted 6.9</div><div class="sw" style="background:#6CC1B1;color:#151412">accent 8.7</div><div class="sw" style="background:#E3A54A;color:#151412">ochre 8.5</div></div>
+        <p class="note">Ratios are text-on-background contrast; all pass WCAG AA, and control borders reach 3.3:1. Dark mode is warmed, not inverted. The terrain uses a monotonic verdigris→ochre ramp built from the same pigments.</p>
+      </div>
+      <div class="panel spec-type">
+        <h3>Type: Newsreader · Atkinson Hyperlegible Next · IBM Plex Mono</h3>
+        <p class="l1" style="font-family:Newsreader;font-weight:380">Chirayu <i style="font-weight:300">Sakarkar</i></p>
+        <p class="l2" style="font-family:'Atkinson Hyperlegible Next'">Body text set for legibility, a choice that is itself an accessibility statement.</p>
+        <p class="l3" style="font-family:'IBM Plex Mono'">FIG. 1 · TABLE 1 · 23.29° N · captions and metadata only</p>
+      </div>
+    </div>
+    <dl class="points">
+      <dt>Creative rationale</dt><dd>Academic readers trust the conventions of a journal; the site uses those conventions (figures, tables, captions, sidenotes, a dated research notebook) but sets them with editorial confidence, an asymmetric 12-column grid and generous whitespace. The design feels serious, and the live figures show the engineering.</dd>
+      <dt>Homepage composition</dt><dd>Masthead and folio line (“Research portfolio · Vol. 1 · coordinates”). Left five columns: kicker, serif name across two lines (second line italic, indented), italic deck, standfirst and a “Keywords” line like a paper’s. Right seven columns: a framed, gridded plate holding Fig. 1a (live 3D) with panel (b), the portrait, overlapping its corner.</dd>
+      <dt>Portrait treatment</dt><dd>A print-reproduction metaphor: the photograph is shown as a 45° halftone screen (sampling, like a point cloud) and “develops” to continuous tone on hover, focus or tap. The photograph itself stays recognisable and unaltered.</dd>
+      <dt>Navigation</dt><dd>Masthead contents with numbered sections (01 Work · 02 Research · 03 About · A Spatial plates · 04 Contact), a running-head style sticky bar, a text toggle “Paper / Darkroom”, and the résumé link. On mobile, a “Contents” sheet.</dd>
+      <dt>Project presentation</dt><dd>Projects as short articles: roman numeral, meta line, title, abstract, a “Table 1” of deployment metrics, a margin sidenote or small figure (the mAP slope chart, with its axis start disclosed), and an inline expanding case study (Problem · Approach · Result · Demonstration) with clearly empty figure slots.</dd>
+      <dt>Research presentation</dt><dd>A dated “research notebook”: date in the margin, title, lab and advisor, a two-line summary and topic tags. Publications, posters and talks become new entry types; empty categories are hidden.</dd>
+      <dt>Homepage 3D</dt><dd>“Specimen plate”: a single tree as a point cloud (wood/foliage/ground classes) in the plate, with drag and arrow-key rotation and a slow idle turn. It stands in for a real TLS tree from the LAI study once approved, which ties the hero directly to your research.</dd>
+      <dt>Footer spatial viewer</dt><dd>“Appendix: Spatial plates”. Plates I–IV (Real LiDAR · Gaussian splats · Procedural terrain with contour lines · Virtual scanner) in a vertical plate index beside a framed stage. Each plate shows only the controls its data supports, and it is inert until you click “Explore”, so the page still scrolls.</dd>
+      <dt>Motion</dt><dd>Restrained, print-like: one-time fade-and-settle as blocks enter, the halftone develop, the figure’s slow idle rotation. Reduced motion shows final states only.</dd>
+      <dt>Desktop / mobile</dt><dd>Desktop is a 12-column grid with sidenotes in the margin. On mobile the figure moves under the text with the portrait inset bottom-right, sidenotes go inline and the plate index becomes a horizontal tab strip; touch drags rotate without blocking vertical scroll.</dd>
+      <dt>Performance</dt><dd>Lightest of the three: one small hero point cloud (≈34k points), Canvas2D halftone, and the playground mounted only near the viewport. A static image of the plate can serve as the instant preview.</dd>
+      <dt>Advantages / risks</dt><dd><span class="pro">Most credible for professors and admissions; easiest to read; ages well.</span><span class="pro">Works well even with an imperfect photograph.</span><span class="con">Quietest first impression; recruiters skimming fast may find it understated.</span><span class="con">Editorial conventions need disciplined copy to avoid feeling like a template.</span></dd>
+    </dl>
+  </section>
+
+  <!-- ============ B ============ -->
+  <section class="dir" id="b" aria-labelledby="b-h">
+    <div class="dir-head">
+      <div><span class="eyebrow">Direction B</span><h2 id="b-h">Instrument: the spatial research laboratory</h2><p>The site as a calibrated measuring device: drafting film, a scroll-depth ruler, channel navigation, readouts and an always-dark instrument screen.</p></div>
+      <a class="open" href="b-instrument.html">Open prototype B →</a>
+    </div>
+    <div class="shots">
+      <figure><img src="previews/b-light.png" alt="Direction B in light mode: wide uppercase name, calibration-target portrait and spec table at left; a dark instrument screen showing a range image at right; a depth ruler down the left edge." loading="lazy"><figcaption>Light · “Day”</figcaption></figure>
+      <figure><img src="previews/b-dark.png" alt="Direction B in dark mode, graphite with amber accents." loading="lazy"><figcaption>Dark · “Night”</figcaption></figure>
+    </div>
+    <div class="kit">
+      <div class="panel">
+        <h3>Palette: graphite + amber “laser”, Okabe–Ito data colours</h3>
+        <div class="sw-row"><span class="sw-label">Light</span>
+          <div class="sw" style="background:#ECEEEA;color:#121614">bg</div><div class="sw" style="background:#F7F8F5;color:#121614">surface</div><div class="sw" style="background:#121614;color:#ECEEEA">ink 15.6</div><div class="sw" style="background:#545A55;color:#ECEEEA">muted 6.1</div><div class="sw" style="background:#A84B0B;color:#ECEEEA">accent 4.9</div><div class="sw" style="background:#F2A23A;color:#121614">laser (fill)</div></div>
+        <div class="sw-row"><span class="sw-label">Dark</span>
+          <div class="sw" style="background:#0E1112;color:#E2E6E2">bg</div><div class="sw" style="background:#161A1B;color:#E2E6E2">surface</div><div class="sw" style="background:#E2E6E2;color:#0E1112">ink 15.0</div><div class="sw" style="background:#9AA29C;color:#0E1112">muted 7.2</div><div class="sw" style="background:#FFB547;color:#0E1112">accent 10.8</div><div class="sw" style="background:#5BD1B0;color:#0E1112">data 10.1</div></div>
+        <p class="note">Classes use the colour-vision-deficiency-safe Okabe–Ito set; range and elevation use cividis (perceptually uniform, CVD-optimised). The light amber is only used as a fill, with dark text on it.</p>
+      </div>
+      <div class="panel spec-type">
+        <h3>Type: Archivo (variable width) · JetBrains Mono</h3>
+        <p class="l1" style="font-family:Archivo;font-variation-settings:'wdth' 116;font-weight:650;text-transform:uppercase">Chirayu Sakarkar</p>
+        <p class="l2" style="font-family:Archivo">One engineered family from condensed to expanded: wide for headings, normal for reading.</p>
+        <p class="l3" style="font-family:'JetBrains Mono'">N = 119,308 pts · occluded 62% · readouts only</p>
+      </div>
+    </div>
+    <dl class="points">
+      <dt>Creative rationale</dt><dd>You work with sensors and measured data, so the interface borrows the honesty of instruments: units, scales, readouts and calibration marks. Every number on screen is real (or labelled), and the visual style shows rather than claims engineering ability.</dd>
+      <dt>Homepage composition</dt><dd>Two panels. Left: role label, expanded uppercase name (second line in outline), the headline “Small models. Large point clouds. Real sensors.”, a lede, then a spec block (portrait + affiliation/programme/focus/open-to table) and CTAs. Right: a large instrument screen with HUD readouts, corner brackets, a representation slider and a colour-scale bar.</dd>
+      <dt>Portrait treatment</dt><dd>The photograph is framed as a camera-calibration target (checkerboard border, centre reticle). On hover or focus it splits into its R, G and B channel planes, a computational-photography gesture. At rest it is the plain, recognisable photograph.</dd>
+      <dt>Navigation</dt><dd>An original scroll-depth ruler down the left edge: tick marks, a needle showing % depth, and section marks you can click. A status bar adds channel links (CH1 Experiments · CH2 Capabilities · CH3 Lab bench · CH4 Contact) with an “LED” for the active one, plus a physical-style Day/Night switch. On mobile the ruler hides.</dd>
+      <dt>Project presentation</dt><dd>Experiment modules: a header strip (EXP-01 · domain · target hardware) over four cells of model, size, SRAM and latency readouts that count up once. “Open case file” slides out an accessible drawer (native dialog with focus trap and Esc to close).</dd>
+      <dt>Research presentation</dt><dd>Logged as experiments and channels; the prototype adds a skill × project evidence matrix where every mark traces to the résumé, so no self-rated bars are needed. The research timeline would use the same module system.</dd>
+      <dt>Homepage 3D</dt><dd>“Range image ↔ point cloud”. A terrestrial scanner really records range per angle, a 2D image. The hero opens on that range image of a simulated grove, then unfolds it into the 3D cloud from above, where the radial occlusion shadows behind trees are visible. A slider gives manual control. Your real TLS data can replace the simulation later.</dd>
+      <dt>Footer spatial viewer</dt><dd>“Lab bench”: a control rack (channel radio group, scene-specific controls, how-to) beside the instrument screen with live point count and FPS. The viewer is inert until you arm it.</dd>
+      <dt>Motion</dt><dd>Measurement-like: readouts count up once, the needle tracks scroll, the scanner sweeps and the range image unfolds. Everything has a still equivalent under reduced motion, with no camera glides.</dd>
+      <dt>Desktop / mobile</dt><dd>On desktop the ruler and two-panel hero work together. On mobile the ruler and channel nav hide, the spec block stacks, the screen becomes full-width and the lab bench controls move above the screen.</dd>
+      <dt>Performance</dt><dd>Heaviest hero (≈119k points, computed at load in the prototype). Production would precompute the scan into a compressed binary and serve a static first frame. The always-dark screen also keeps data colours stable across themes.</dd>
+      <dt>Advantages / risks</dt><dd><span class="pro">Most distinctive and technically legible; the hero teaches something true about LiDAR.</span><span class="pro">The evidence matrix is a strong answer to “skills without bars”.</span><span class="con">Risk of reading as a dashboard if overused; needs restraint in copy and spacing.</span><span class="con">Expanded uppercase type is less warm and less personal.</span></dd>
+    </dl>
+  </section>
+
+  <!-- ============ C ============ -->
+  <section class="dir" id="c" aria-labelledby="c-h">
+    <div class="dir-head">
+      <div><span class="eyebrow">Direction C</span><h2 id="c-h">Reconstructions: the digital exhibition</h2><p>A gallery show in rooms: a white cube by day, a black box by night, museum wall labels and a red-dot motif, ending in a dark projection room.</p></div>
+      <a class="open" href="c-exhibition.html">Open prototype C →</a>
+    </div>
+    <div class="shots">
+      <figure><img src="previews/c-light.png" alt="Direction C in light mode: large grotesk name and italic serif title at left; a point-cloud relief of a placeholder bust at right with a museum wall label." loading="lazy"><figcaption>Light · “White cube”</figcaption></figure>
+      <figure><img src="previews/c-dark.png" alt="Direction C in dark mode, near-black Black box theme." loading="lazy"><figcaption>Dark · “Black box”</figcaption></figure>
+    </div>
+    <div class="kit">
+      <div class="panel">
+        <h3>Palette: achromatic gallery + a single signal-red dot</h3>
+        <div class="sw-row"><span class="sw-label">Light</span>
+          <div class="sw" style="background:#F6F5F2;color:#111">bg</div><div class="sw" style="background:#FFFFFF;color:#111">surface</div><div class="sw" style="background:#111111;color:#F6F5F2">ink 17.3</div><div class="sw" style="background:#5C5B57;color:#F6F5F2">muted 6.2</div><div class="sw" style="background:#C2321C;color:#F6F5F2">dot 5.1</div><div class="sw" style="background:#ECEAE5;color:#111">vitrine</div></div>
+        <div class="sw-row"><span class="sw-label">Dark</span>
+          <div class="sw" style="background:#0B0B0B;color:#F0EDE7">bg</div><div class="sw" style="background:#151514;color:#F0EDE7">surface</div><div class="sw" style="background:#F0EDE7;color:#0B0B0B">ink 16.9</div><div class="sw" style="background:#A3A09A;color:#0B0B0B">muted 7.6</div><div class="sw" style="background:#FF6A4D;color:#0B0B0B">dot 7.0</div><div class="sw" style="background:#050505;color:#F0EDE7">room</div></div>
+        <p class="note">Colour is withheld so the work (photographs, data colours, figures) carries it, as in a gallery. The final room is always dark, a projection room.</p>
+      </div>
+      <div class="panel spec-type">
+        <h3>Type: Host Grotesk · Instrument Serif · DM Mono</h3>
+        <p class="l1" style="font-family:'Host Grotesk';font-weight:500;letter-spacing:-.04em">Chirayu Sakarkar</p>
+        <p class="l2" style="font-family:'Instrument Serif';font-style:italic;font-size:22px">Self-portrait as a point cloud</p>
+        <p class="l3" style="font-family:'DM Mono'">No. 01 · Medium · Dimensions: 36K parameters</p>
+      </div>
+    </div>
+    <dl class="points">
+      <dt>Creative rationale</dt><dd>Your work spans media (audio, images, point clouds, genomes), so the site curates it like an exhibition. Wall labels (“Medium: PyTorch, TFLite, ESP32”; “Dimensions: 36K parameters · &lt; 96 KB SRAM”) are a memorable, honest way to state facts. Rooms give the single page a narrative arc.</dd>
+      <dt>Homepage composition</dt><dd>A full-height entrance: name and italic exhibition title bottom-left, like gallery vinyl; the portrait relief fills the right side; a wall label for “No. 00” sits beside it.</dd>
+      <dt>Portrait treatment</dt><dd>Image-to-geometry: your photograph plus an offline monocular depth estimate (e.g. Depth Anything V2-Small, Apache-2.0, run once in Python) becomes a point-cloud relief. Facing you, it reads as the photograph; drag to walk around it. The prototype uses a labelled abstract bust.</dd>
+      <dt>Navigation</dt><dd>A minimal floating bar (red-dot wordmark, theme “White cube / Black box”, Résumé) and an “Index” button that opens a full-screen floor plan of rooms (native dialog, focus-trapped). No persistent link row.</dd>
+      <dt>Project presentation</dt><dd>Exhibits that alternate sides: a large vitrine holds the interactive (the 64 × 86 input-tensor grid for C.H.I.R.P., a before/after detection slider for the YOLO work) beside a wall label with medium, dimensions, dates and a short text.</dd>
+      <dt>Research presentation</dt><dd>An exhibition-catalogue list: dates, italic serif titles, institution and advisor. “Beyond the lab” becomes its own room with a typographic poster (roller hockey) and photo slots for your own pictures only.</dd>
+      <dt>Homepage 3D</dt><dd>The portrait relief itself: personal and immediately memorable, and it doubles as the portrait.</dd>
+      <dt>Footer spatial viewer</dt><dd>“The spatial room”: a dark projection room with a “Now showing” selector of four scene cards (measured / generated / illustrative tags), a projection screen and a control strip. Step in to orbit; Esc steps out.</dd>
+      <dt>Motion</dt><dd>Cinematic but slow: pieces “light up” as you enter, the relief sways gently until touched, and a white-to-black transition happens as you reach the projection room.</dd>
+      <dt>Desktop / mobile</dt><dd>On desktop the entrance spans two columns and the exhibits alternate. On mobile the relief takes the top ~60% of the screen with a condensed label strip, exhibits stack (vitrine then label), and scene cards become a 2 × 2 grid.</dd>
+      <dt>Performance</dt><dd>Moderate: the relief is ~15–40k points from a small image plus depth PNG (tens of KB). The heavier risk is design-side, not technical.</dd>
+      <dt>Advantages / risks</dt><dd><span class="pro">Most memorable first impression; the strongest personal story and the best home for extracurriculars.</span><span class="pro">Wall labels make dense facts elegant.</span><span class="con">Depends on a good, well-lit photograph, and a depth relief of a face can look uncanny if the depth map is poor.</span><span class="con">The exhibition metaphor can feel precious to an engineering audience.</span></dd>
+    </dl>
+  </section>
+
+  <section id="compare" style="padding:56px 0" aria-labelledby="cmp-h">
+    <span class="eyebrow">Comparison</span>
+    <h2 id="cmp-h" style="font-size:32px;margin:6px 0 20px;letter-spacing:-.02em">How they differ for your audiences</h2>
+    <div style="overflow-x:auto">
+    <table class="cmp">
+      <thead><tr><th>Criterion</th><th>A · Field Notes</th><th>B · Instrument</th><th>C · Reconstructions</th></tr></thead>
+      <tbody>
+        <tr><th>Professor / admissions</th><td>Strongest: familiar academic idiom</td><td>Strong, if restrained</td><td>Good; some may find it showy</td></tr>
+        <tr><th>Recruiter (30-second scan)</th><td>Clear but quiet</td><td>Strong: numbers up front</td><td>Strongest first impression</td></tr>
+        <tr><th>Engineer</th><td>Good</td><td>Strongest: the hero teaches real TLS structure</td><td>Good</td></tr>
+        <tr><th>Personal identity</th><td>Thoughtful, scholarly</td><td>Technical, precise</td><td>Most personal</td></tr>
+        <tr><th>Dependence on photograph</th><td>Low</td><td>Low</td><td>High (needs photo + depth map)</td></tr>
+        <tr><th>Hero cost</th><td>Lowest</td><td>Highest (precompute needed)</td><td>Moderate</td></tr>
+        <tr><th>Fit for future blog</th><td>Natural (articles)</td><td>Good (lab notes)</td><td>Good (catalogue essays)</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="rec">
+      <h3>Recommendation: A, strengthened with two components from B</h3>
+      <p>Build on <strong>Field Notes</strong>. It is the most credible for research applications, the most readable, and the least fragile while the photograph and datasets are still arriving. Then bring in the two ideas from B that carry real substance rather than style:</p>
+      <ul>
+        <li><strong>Fig. 1 becomes “range image ↔ point cloud”</strong>, ideally of a real tree from your TLS/LAI work, with the procedural specimen as fallback. The hero then explains your research instead of only decorating the page.</li>
+        <li><strong>The skill × project evidence matrix</strong> for Technical Capabilities, typeset in A’s tables style.</li>
+      </ul>
+      <p style="margin-top:10px">If you want the boldest first impression instead, choose C, provided a good photograph is available. Elements can be mixed in any combination you prefer.</p>
+    </div>
+  </section>
+</main>
+<footer class="wrap">Prototype notes: open the prototypes from a local server for best results (<code>python -m http.server</code> in this folder). Fonts come from Google Fonts here only for convenience; production will self-host them. three.js r180 is loaded from jsDelivr in prototypes only.</footer>
+</body>
+</html>

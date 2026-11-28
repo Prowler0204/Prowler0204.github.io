@@ -1,0 +1,1217 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Depth of Field · Direction D</title>
+<meta name="description" content="Direction D for Chirayu Sakarkar's research portfolio: a consolidated editorial–scientific design.">
+<script>
+  // Light by default regardless of OS; an explicit choice persists. ?theme= is for screenshots only.
+  (function () {
+    var t = 'light';
+    try { t = new URLSearchParams(location.search).get('theme') || localStorage.getItem('cs-theme') || 'light'; } catch (e) {}
+    document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
+<style>
+  /* =========================================================================
+     Tokens: "Daylight" (default) and "Darkroom". The plate is always dark.
+     ========================================================================= */
+  :root {
+    --bg: #F3F1EC; --surface: #FBFAF7; --sunk: #ECE9E2; --ink: #17181A; --muted: #5C5D5E;
+    --rule: #D8D4CB; --rule-strong: #86837C; --accent: #B5321C; --on-accent: #FFFFFF; --true: #1F5C4A;
+    --stage-1: #C8644C; --stage-2: #B5321C; --stage-3: #6E1C0F;
+    --plate: #121110; --plate-2: #1A1816; --plate-ink: #ECE6DB; --plate-muted: #A39C90; --plate-rule: #2E2A26; --safelight: #FF7A5C;
+    --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+    --sans: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+    --t-xs: .8125rem; --t-sm: .9375rem; --t-md: 1.0625rem; --t-lg: clamp(1.25rem, 1.1rem + .6vw, 1.6rem);
+    --t-xl: clamp(1.7rem, 1.25rem + 1.6vw, 2.7rem); --t-2xl: clamp(2.3rem, 1.4rem + 3.2vw, 4.4rem);
+    --t-name: clamp(3.4rem, 1rem + 8.4vw, 10.4rem);
+    --gutter: clamp(1rem, 3.2vw, 2.75rem); --maxw: 1440px;
+    --ease: cubic-bezier(.2, .7, .2, 1); --d1: 180ms; --d2: 420ms; --d3: 900ms;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --bg: #141312; --surface: #1C1A18; --sunk: #191715; --ink: #ECE6DB; --muted: #A39C90;
+    --rule: #2E2A26; --rule-strong: #6F685F; --accent: #FF7A5C; --on-accent: #141312; --true: #6FBFA0;
+    --stage-1: #B85A43; --stage-2: #FF7A5C; --stage-3: #FFC9B8;
+    --plate: #0D0C0B; --plate-2: #151311;
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--t-md)/1.6 var(--sans); transition: background-color .5s var(--ease), color .5s var(--ease); }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+  a:hover { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: .5rem; top: .5rem; z-index: 99; background: var(--ink); color: var(--bg); padding: .5rem .8rem; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .mono { font-family: var(--mono); }
+  .label { font: 500 var(--t-xs)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .proto-flag { font: 400 var(--t-xs)/1.4 var(--mono); color: var(--muted); text-align: center; padding: .45rem var(--gutter); border-bottom: 1px solid var(--rule); }
+  .pending { display: inline-block; font: 500 .68rem/1.3 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--rule-strong); padding: .1rem .4rem; vertical-align: .12em; }
+
+  /* ---------- masthead with a scale-bar scroll gauge ---------- */
+  .mast { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); }
+  .mast-in { display: flex; align-items: baseline; gap: 2rem; padding-top: .85rem; padding-bottom: .7rem; }
+  .wordmark { font: 500 1.3rem/1 var(--serif); text-decoration: none; letter-spacing: -.01em; white-space: nowrap; }
+  .wordmark i { font-weight: 400; }
+  .mast nav { flex: 1; }
+  .mast ol { list-style: none; display: flex; gap: clamp(.8rem, 2.2vw, 2rem); margin: 0; padding: 0; }
+  .mast nav a { text-decoration: none; font-size: var(--t-sm); color: var(--muted); position: relative; }
+  .mast nav a[aria-current="true"] { color: var(--ink); }
+  .mast nav a[aria-current="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.45rem; height: 2px; background: var(--accent); }
+  .tools { display: flex; align-items: center; gap: 1rem; }
+  .resume { font-size: var(--t-sm); color: var(--muted); }
+  .theme { font: 500 .74rem var(--mono); letter-spacing: .05em; text-transform: uppercase; background: none; color: var(--muted); border: 1px solid var(--rule-strong); padding: .25rem; cursor: pointer; display: inline-flex; gap: .15rem; }
+  .theme span { padding: .12rem .45rem; }
+  .theme span[data-on] { background: var(--ink); color: var(--bg); }
+  .index-btn { display: none; font: 500 .78rem var(--mono); text-transform: uppercase; letter-spacing: .05em; background: var(--ink); color: var(--bg); border: 0; padding: .4rem .7rem; cursor: pointer; }
+  .gauge { position: relative; height: 9px; border-top: 1px solid var(--ink); background: repeating-linear-gradient(90deg, var(--rule-strong) 0 1px, transparent 1px 12px) top / 100% 4px no-repeat; }
+  .gauge .needle { position: absolute; top: -1px; left: 0; height: 3px; background: var(--accent); width: 0; }
+  .gauge .tick { position: absolute; top: 0; width: 1px; height: 8px; background: var(--ink); }
+
+  /* ---------- hero ---------- */
+  .hero { padding-top: clamp(1.5rem, 3.5vw, 3rem); padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+  .name { margin: 0 0 clamp(1rem, 2.2vw, 1.8rem); font: 360 var(--t-name)/.86 var(--serif); font-variation-settings: "opsz" 72; letter-spacing: -.035em; white-space: nowrap; }
+  .name i { font-weight: 300; letter-spacing: -.03em; }
+  .name .reg { font: 500 var(--t-xs) var(--mono); letter-spacing: .04em; color: var(--muted); vertical-align: top; margin-left: .6rem; position: relative; top: .9em; }
+  .hero-copy { grid-column: 1 / span 4; display: flex; flex-direction: column; gap: 1.15rem; padding-top: .3rem; }
+  .kicker { margin: 0; font: 500 var(--t-xs) var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .deck { margin: 0; font: italic 360 var(--t-xl)/1.12 var(--serif); }
+  .standfirst { margin: 0; max-width: 40ch; }
+  .keywords { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .3rem .9rem; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: .65rem 0; font-size: var(--t-sm); }
+  .keywords dt { font: 500 .72rem/1.9 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .keywords dd { margin: 0; }
+  .cta { display: flex; gap: .6rem; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: .45rem; padding: .7rem 1.05rem; border: 1px solid var(--ink); text-decoration: none; font-weight: 500; font-size: var(--t-sm); background: none; color: var(--ink); cursor: pointer; transition: background-color var(--d1), color var(--d1), border-color var(--d1); }
+  .btn.primary { background: var(--ink); color: var(--bg); }
+  .btn:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn[aria-disabled="true"] { opacity: .55; pointer-events: none; }
+
+  /* the plate: a darkroom print mounted on the page */
+  .fig1 { grid-column: 5 / span 8; margin: 0; }
+  .plate { position: relative; aspect-ratio: 16 / 10; background: var(--plate); color: var(--plate-ink); }
+  .plate::before, .plate::after { content: ""; position: absolute; width: 16px; height: 16px; border: 0 solid var(--rule-strong); pointer-events: none; }
+  .plate::before { top: -9px; left: -9px; border-top-width: 1px; border-left-width: 1px; }
+  .plate::after { bottom: -9px; right: -9px; border-bottom-width: 1px; border-right-width: 1px; }
+  .plate .stage3d { position: absolute; inset: 0; cursor: grab; }
+  /* Graceful states when WebGL is missing or the GPU drops the context (production swaps in a still image). */
+  .stage3d[data-state]::after, .projection[data-state]::after { position: absolute; inset: 0; display: grid; place-content: center; padding: 2rem; text-align: center; font: 400 .8rem/1.5 var(--mono); color: var(--plate-muted); background: var(--plate); }
+  .stage3d[data-state="context-lost"]::after, .projection[data-state="context-lost"]::after { content: "The 3D view paused because the graphics context was lost. It resumes if the browser restores it; reloading also works."; }
+  .stage3d[data-state="no-webgl"]::after, .projection[data-state="no-webgl"]::after { content: "This browser could not start WebGL, so the 3D figure is unavailable here."; }
+  .plate .stage3d[data-dragging] { cursor: grabbing; }
+  .plate .tag { position: absolute; z-index: 2; font: 500 .7rem var(--mono); letter-spacing: .05em; color: var(--plate-muted); pointer-events: none; }
+  .tag.tl { top: .8rem; left: .9rem; } .tag.tr { top: .8rem; right: .9rem; display: flex; gap: .5rem; align-items: center; transition: opacity var(--d2); }
+  .tag.tr i { display: inline-block; width: 90px; height: 6px; background: linear-gradient(90deg, #fecf92, #f7705c, #b73779, #641a80, #140e36); }
+  .subject { position: absolute; z-index: 2; bottom: 4.1rem; width: 44%; font: 400 .74rem/1.45 var(--mono); color: var(--plate-muted); pointer-events: none; }
+  .subject b { display: block; font: 500 .78rem var(--mono); color: var(--plate-ink); }
+  .subject.a { left: .9rem; } .subject.b { right: .9rem; text-align: right; }
+  .subject .ph { color: var(--safelight); }
+  .rep { position: absolute; z-index: 3; left: .9rem; right: .9rem; bottom: .75rem; display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: center; }
+  .rep .stops { display: grid; grid-template-columns: repeat(3, 1fr); position: relative; }
+  .rep .stops::before { content: ""; position: absolute; left: 16.6%; right: 16.6%; top: 50%; height: 1px; background: var(--plate-rule); }
+  .rep button { position: relative; z-index: 1; justify-self: center; font: 500 .72rem var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--plate-muted); background: var(--plate); border: 1px solid var(--plate-rule); padding: .3rem .6rem; cursor: pointer; }
+  .rep button[aria-pressed="true"] { color: var(--plate); background: var(--plate-ink); border-color: var(--plate-ink); }
+  .rep button:focus-visible { outline-color: var(--safelight); }
+  .rep .replay { font: 500 .72rem var(--mono); color: var(--plate-muted); background: none; border: 0; cursor: pointer; padding: .3rem 0; }
+  .fig1 figcaption { margin-top: 1rem; display: grid; grid-template-columns: auto 1fr; gap: .2rem 1rem; font-size: var(--t-sm); color: var(--muted); max-width: 78ch; }
+  .fig1 figcaption b { font: 500 1.05rem var(--serif); color: var(--ink); }
+
+  /* ---------- section scaffolding ---------- */
+  section.s { padding-top: clamp(4rem, 9vw, 8rem); }
+  .s-head { align-items: baseline; border-top: 1px solid var(--ink); padding-top: .9rem; margin-bottom: clamp(2rem, 4.5vw, 3.6rem); }
+  .s-head .label { grid-column: span 3; }
+  .s-head h2 { grid-column: 4 / span 6; margin: 0; font: 400 var(--t-2xl)/1 var(--serif); letter-spacing: -.02em; }
+  .s-head p { grid-column: 10 / span 3; margin: 0; color: var(--muted); font-size: var(--t-sm); }
+
+  /* ---------- about + representations axis ---------- */
+  .statement { grid-column: 4 / span 8; margin: 0 0 1.4rem; font: 360 var(--t-xl)/1.22 var(--serif); letter-spacing: -.01em; }
+  .statement em { color: var(--accent); font-style: italic; }
+  .about-more { grid-column: 4 / span 6; margin: 0; color: var(--muted); }
+  .axis { margin-top: clamp(3rem, 6vw, 5rem); position: relative; }
+  .axis-title { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .9rem; }
+  .axis ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid var(--ink); position: relative; }
+  .axis ol::after { content: "→"; position: absolute; right: -.2rem; top: -.82rem; font: 400 1rem var(--mono); color: var(--ink); }
+  .axis li { padding: 1rem 1rem 0 0; position: relative; }
+  .axis li::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 1px solid var(--ink); transition: background var(--d1), transform var(--d1); }
+  .axis li:hover::before, .axis li:focus-within::before { background: var(--accent); border-color: var(--accent); transform: scale(1.3); }
+  .axis .dim { font: 500 .72rem var(--mono); color: var(--accent); letter-spacing: .04em; }
+  .axis h3 { margin: .15rem 0 .35rem; font: 400 1.45rem/1.1 var(--serif); }
+  .axis p { margin: 0 0 .5rem; font-size: var(--t-sm); color: var(--muted); }
+  .axis a { font-size: var(--t-sm); }
+
+  /* ---------- exhibits ---------- */
+  .ex { padding: clamp(2.5rem, 5vw, 4rem) 0; border-top: 1px solid var(--rule); }
+  .ex:first-of-type { border-top: 0; padding-top: 0; }
+  .ex-kicker { font: 500 var(--t-xs) var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; margin: 0 0 .7rem; }
+  .ex-kicker .no { color: var(--accent); }
+  .chip { font: 500 .7rem var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink); border: 1px solid var(--rule-strong); padding: .1rem .45rem; }
+  .ex h3.title { margin: 0 0 .5rem; font: 400 var(--t-2xl)/1.02 var(--serif); letter-spacing: -.02em; }
+  .ex .sub { margin: 0 0 1.4rem; font: italic 400 var(--t-lg)/1.3 var(--serif); color: var(--muted); max-width: 52ch; }
+  .wall { font-size: var(--t-sm); border-top: 1px solid var(--ink); padding-top: .8rem; }
+  .wall dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; margin: 0 0 1rem; }
+  .wall dt { color: var(--muted); font: 400 .78rem/1.6 var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+  .wall dd { margin: 0; }
+  .wall p { margin: 0 0 .9rem; }
+  .numbers { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 clamp(1.2rem, 3vw, 2.6rem); margin: 0 0 1.2rem; }
+  .numbers div { border-top: 1px solid var(--ink); padding-top: .45rem; }
+  .numbers strong { display: block; white-space: nowrap; font: 380 clamp(1.9rem, 1.4rem + 1.4vw, 2.9rem)/1 var(--serif); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .numbers span { font-size: var(--t-xs); color: var(--muted); }
+  .more { font: 500 var(--t-sm) var(--sans); background: none; border: 0; border-bottom: 1px solid currentColor; padding: .15rem 0; color: var(--ink); cursor: pointer; display: inline-flex; gap: .45rem; }
+  .more:hover { color: var(--accent); }
+  .more i { font-style: normal; transition: transform var(--d2) var(--ease); }
+  .more[aria-expanded="true"] i { transform: rotate(90deg); }
+  .case { margin-top: 1.4rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem 2rem; border-top: 1px dashed var(--rule-strong); padding-top: 1.2rem; }
+  .case[hidden] { display: none; }
+  .case h4 { margin: 0 0 .25rem; font: 500 .74rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  .case p { margin: 0; font-size: var(--t-sm); }
+  .slots { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .slot { flex: 1 1 160px; border: 1px dashed var(--rule-strong); padding: .8rem; font: 400 .74rem/1.5 var(--mono); color: var(--muted); min-height: 76px; }
+
+  /* Exhibit I: flagship research */
+  .ex-lai .head { grid-column: 1 / span 9; }
+  .ex-lai .chart { grid-column: 1 / span 8; margin: 0; }
+  .ex-lai .side { grid-column: 9 / span 4; }
+  .chart-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; align-items: center; margin-bottom: .6rem; }
+  .seg { display: inline-flex; border: 1px solid var(--rule-strong); }
+  .seg button { font: 500 .74rem var(--mono); letter-spacing: .04em; background: none; color: var(--ink); border: 0; padding: .35rem .65rem; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; list-style: none; margin: 0; padding: 0; font: 400 .74rem var(--mono); color: var(--muted); }
+  .legend svg { vertical-align: -2px; margin-right: .3rem; }
+  .chart svg.plot { width: 100%; height: auto; display: block; overflow: visible; }
+  .plot text { font-family: var(--mono); fill: var(--muted); font-size: 11px; }
+  .plot .row-label { font-family: var(--sans); fill: var(--ink); font-size: 13px; }
+  .plot .grid line { stroke: var(--rule); }
+  .plot .conn { stroke: var(--rule-strong); stroke-width: 1.5; fill: none; }
+  .plot .ref { stroke: var(--ink); stroke-width: 2; }
+  .plot .hit { fill: transparent; cursor: pointer; }
+  .tip { position: absolute; pointer-events: none; z-index: 5; background: var(--ink); color: var(--bg); font: 400 .76rem/1.45 var(--mono); padding: .45rem .6rem; max-width: 260px; opacity: 0; transition: opacity var(--d1); }
+  .chart { position: relative; }
+  .chart figcaption { font-size: var(--t-xs); color: var(--muted); margin-top: .6rem; max-width: 70ch; }
+  .chart details { margin-top: .6rem; font-size: var(--t-xs); }
+  .chart table { border-collapse: collapse; margin-top: .5rem; font: 400 .76rem var(--mono); font-variant-numeric: tabular-nums; }
+  .chart th, .chart td { border-bottom: 1px solid var(--rule); padding: .3rem .7rem .3rem 0; text-align: right; }
+  .chart th:first-child, .chart td:first-child { text-align: left; }
+  .pipeline { grid-column: 1 / -1; margin-top: 2.2rem; }
+  .pipeline ol { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); counter-reset: step; }
+  .pipeline li { counter-increment: step; border-top: 2px solid var(--ink); padding: .55rem .9rem 0 0; font-size: var(--t-sm); position: relative; }
+  .pipeline li::before { content: counter(step, decimal-leading-zero); display: block; font: 500 .7rem var(--mono); color: var(--accent); margin-bottom: .2rem; }
+  .pipeline li.tls { border-top-color: var(--accent); }
+  .pipeline li small { display: block; color: var(--muted); font-size: var(--t-xs); margin-top: .2rem; }
+
+  /* Exhibit II: C.H.I.R.P. (vitrine right, label left) */
+  .ex-chirp .wall { grid-column: 1 / span 4; align-self: end; }
+  .ex-chirp .vitrine { grid-column: 5 / span 8; }
+  .vitrine { position: relative; background: var(--sunk); border: 1px solid var(--rule); aspect-ratio: 16 / 9; }
+  .vitrine canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .vitrine .cap { position: absolute; left: .9rem; top: .7rem; font: 400 .72rem var(--mono); color: var(--muted); }
+  .vitrine .readout { position: absolute; right: .9rem; top: .7rem; font: 400 .72rem var(--mono); color: var(--ink); }
+  .flow { list-style: none; margin: .9rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem; font: 400 .76rem var(--mono); color: var(--muted); align-items: center; }
+  .flow li + li::before { content: "→"; margin-right: .35rem; color: var(--rule-strong); }
+  .flow b { color: var(--ink); font-weight: 500; }
+
+  /* Exhibit III: detection (comparison across the width, details beneath) */
+  .ex-yolo .head { grid-column: 1 / span 7; }
+  .ex-yolo .compare-wrap { grid-column: 1 / -1; }
+  .compare { position: relative; aspect-ratio: 21 / 8; background: var(--sunk); border: 1px solid var(--rule); overflow: hidden; --split: 50%; }
+  .compare .side { position: absolute; inset: 0; display: grid; align-content: center; padding: 0 8%; font: 400 .76rem var(--mono); color: var(--muted); }
+  .compare .side b { display: block; font: italic 400 1.7rem var(--serif); color: var(--ink); margin-bottom: .2rem; }
+  .compare .after { clip-path: inset(0 0 0 var(--split)); background: color-mix(in srgb, var(--sunk) 55%, var(--rule)); justify-items: end; text-align: right; }
+  .compare .handle { position: absolute; top: 0; bottom: 0; left: var(--split); width: 2px; background: var(--accent); transform: translateX(-1px); pointer-events: none; }
+  .compare .handle::after { content: "⟷"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--accent); color: var(--on-accent); font-size: .8rem; padding: .25rem .4rem; }
+  .compare input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+  .ex-yolo .below { grid-column: 1 / -1; margin-top: 1.6rem; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr); gap: var(--gutter); }
+  .loss { font: 400 var(--t-sm)/1.5 var(--sans); }
+  .loss .terms { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin: .4rem 0; }
+  .loss .terms span { font: italic 400 1.15rem var(--serif); border: 1px solid var(--rule-strong); padding: .15rem .55rem; }
+  .loss .terms em { font: 400 .9rem var(--mono); color: var(--muted); font-style: normal; }
+  .slope { width: 100%; max-width: 320px; height: auto; }
+  .slope text { font: 500 11px var(--mono); fill: var(--muted); }
+  .slope .v { font: 400 19px var(--serif); fill: var(--ink); }
+
+  /* Exhibit IV: annotation (compact band) */
+  .ex-pc .wall { grid-column: 1 / span 5; }
+  .ex-pc .mini { grid-column: 7 / span 6; }
+  .mini .vitrine { aspect-ratio: 16 / 7; }
+  .mini .seg { margin-top: .6rem; }
+
+  /* ---------- research notebook ---------- */
+  .notebook { list-style: none; margin: 0; padding: 0; }
+  .notebook li { padding: 1.5rem 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .notebook time { grid-column: span 3; font: 400 var(--t-xs) var(--mono); color: var(--muted); }
+  .notebook .body { grid-column: 4 / span 6; }
+  .notebook h3 { margin: 0 0 .2rem; font: 400 var(--t-lg)/1.2 var(--serif); }
+  .notebook .where { margin: 0 0 .45rem; font-size: var(--t-sm); color: var(--muted); }
+  .notebook p { margin: 0; }
+  .notebook .out { grid-column: 10 / span 3; font: 400 .76rem/1.8 var(--mono); color: var(--muted); }
+  .notebook .out a { color: var(--ink); }
+
+  /* ---------- capability matrix ---------- */
+  .matrix-wrap { overflow-x: auto; }
+  table.matrix { border-collapse: collapse; width: 100%; min-width: 760px; }
+  .matrix caption { text-align: left; }
+  .matrix th, .matrix td { padding: .55rem .7rem; border-bottom: 1px solid var(--rule); text-align: center; font-size: var(--t-sm); }
+  .matrix thead th { font: 500 .7rem/1.35 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); vertical-align: bottom; border-bottom: 1px solid var(--ink); }
+  .matrix tbody th { text-align: left; font-weight: 500; white-space: nowrap; }
+  .matrix tbody tr.group th { font: 500 .7rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); padding-top: 1.1rem; border-bottom: 0; }
+  .matrix .mark { display: inline-block; width: 10px; height: 10px; background: var(--ink); }
+  .matrix .mark.repo { background: none; border: 1.5px solid var(--ink); }
+  .matrix tbody tr:not(.group):hover > * { background: var(--sunk); }
+  .matrix td.hl, .matrix th.hl { background: var(--sunk); }
+  .matrix-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .8rem; margin-top: .8rem; font-size: var(--t-xs); color: var(--muted); }
+  .matrix-foot .k { display: inline-flex; gap: 1rem; }
+  .matrix-foot .k span { display: inline-flex; align-items: center; gap: .35rem; }
+
+  /* ---------- education ---------- */
+  .edu-main { grid-column: 4 / span 5; }
+  .edu-main h3 { margin: 0 0 .2rem; font: 400 var(--t-xl)/1.1 var(--serif); }
+  .edu-main .where { color: var(--muted); margin: 0 0 1rem; }
+  .coursework { columns: 2; column-gap: 2rem; padding: 0; margin: .4rem 0 0; list-style: none; font-size: var(--t-sm); }
+  .coursework li { break-inside: avoid; padding: .2rem 0; border-bottom: 1px solid var(--rule); }
+  .certs { grid-column: 10 / span 3; }
+  .certs ol { list-style: none; margin: .5rem 0 0; padding: 0; font-size: var(--t-sm); }
+  .certs li { padding: .55rem 0; border-bottom: 1px solid var(--rule); }
+  .certs time { display: block; font: 400 .74rem var(--mono); color: var(--muted); }
+
+  /* ---------- beyond the lab ---------- */
+  .poster { grid-column: 1 / span 7; position: relative; background: var(--ink); color: var(--bg); min-height: 440px; padding: clamp(1.4rem, 3vw, 2.4rem); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+  .poster .big { margin: 0; font: 360 clamp(3.4rem, 1.6rem + 6vw, 7.8rem)/.84 var(--serif); letter-spacing: -.04em; }
+  .poster .big i { color: var(--safelight); font-weight: 300; }
+  .poster p { margin: 0; max-width: 40ch; opacity: .88; }
+  .poster .photo { position: absolute; right: 1.2rem; top: 1.2rem; width: 32%; aspect-ratio: 4 / 5; border: 1px dashed color-mix(in srgb, var(--bg) 45%, transparent); display: grid; place-content: center; text-align: center; font: 400 .7rem/1.5 var(--mono); padding: .6rem; opacity: .85; }
+  .facts { grid-column: 8 / span 5; }
+  .facts div { border-top: 1px solid var(--ink); padding: .9rem 0 1.1rem; }
+  .facts .k { font: 400 .74rem var(--mono); color: var(--muted); }
+  .facts .v { margin: .15rem 0; font: 400 1.6rem/1.1 var(--serif); }
+  .facts p { margin: 0; font-size: var(--t-sm); color: var(--muted); }
+
+  /* ---------- the spatial playground: a darkroom in both themes ---------- */
+  .darkroom { margin-top: clamp(5rem, 10vw, 9rem); background: var(--plate); color: var(--plate-ink); padding: clamp(4rem, 8vw, 7rem) 0 3rem; }
+  .darkroom .s-head { border-top-color: var(--plate-ink); }
+  .darkroom .label, .darkroom .s-head p { color: var(--plate-muted); }
+  .scenes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--plate-rule); border: 1px solid var(--plate-rule); }
+  .scenes button { width: 100%; height: 100%; text-align: left; background: var(--plate); color: var(--plate-muted); border: 0; padding: 1rem 1.1rem 1.1rem; cursor: pointer; font: inherit; display: grid; gap: .25rem; }
+  .scenes .n { font: 500 .7rem var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+  .scenes .t { font: 400 1.5rem/1.05 var(--serif); color: var(--plate-ink); }
+  .scenes .s { font: 400 .74rem var(--mono); }
+  .scenes button[aria-selected="true"] { background: var(--plate-2); box-shadow: inset 0 2px 0 var(--safelight); color: var(--plate-ink); }
+  .scenes button[aria-selected="true"] .t { font-style: italic; }
+  .scenes button:focus-visible { outline-color: var(--safelight); outline-offset: -3px; }
+  .bench { display: grid; grid-template-columns: minmax(0, 1fr) 300px; border: 1px solid var(--plate-rule); border-top: 0; }
+  .projection { position: relative; min-height: 520px; }
+  .projection[data-active="true"] { outline: 1px solid var(--safelight); outline-offset: -1px; }
+  .projection .overlay { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .projection .overlay > .await, .projection .overlay > .engage { pointer-events: auto; }
+  .engage { position: absolute; z-index: 3; left: 50%; bottom: 1.1rem; transform: translateX(-50%); font: 500 .82rem var(--sans); background: var(--plate-ink); color: var(--plate); border: 0; padding: .55rem 1rem; cursor: pointer; }
+  .projection[data-active="true"] .engage { display: none; }
+  .projection .await { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: .55rem; padding: 2rem; color: var(--plate-muted); font-size: var(--t-sm); }
+  .projection .await b { font: italic 400 1.9rem var(--serif); color: var(--plate-ink); }
+  .projection .loading { position: absolute; inset: 0; display: grid; place-content: center; font: 400 .8rem var(--mono); color: var(--plate-muted); }
+  .projection .hint { position: absolute; z-index: 2; left: .9rem; top: .8rem; font: 400 .72rem var(--mono); color: var(--plate-muted); pointer-events: none; }
+  .desk { border-left: 1px solid var(--plate-rule); display: flex; flex-direction: column; font-size: var(--t-sm); }
+  .desk section { padding: 1rem 1.1rem; border-bottom: 1px solid var(--plate-rule); }
+  .desk h3 { margin: 0 0 .5rem; font: 500 .7rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--plate-muted); }
+  .desk .about p { margin: 0 0 .5rem; color: var(--plate-ink); }
+  .desk .about dl { display: grid; grid-template-columns: auto 1fr; gap: .2rem .8rem; margin: 0; font-size: var(--t-xs); }
+  .desk .about dt { color: var(--plate-muted); }
+  .desk .about dd { margin: 0; }
+  .ctl { display: grid; gap: .7rem; }
+  .ctl .row { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .ctl label { display: grid; gap: .25rem; font-size: var(--t-xs); color: var(--plate-muted); }
+  .ctl input[type="range"] { width: 100%; accent-color: var(--safelight); }
+  .ctl button { font: 500 .74rem var(--mono); background: none; color: var(--plate-ink); border: 1px solid var(--rule-strong); padding: .32rem .6rem; cursor: pointer; }
+  .ctl button[aria-pressed="true"] { background: var(--plate-ink); color: var(--plate); border-color: var(--plate-ink); }
+  .ctl button:focus-visible { outline-color: var(--safelight); }
+  .ctl .legend { color: var(--plate-muted); }
+  .ctl .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: .3rem; }
+  .howto { margin-top: auto; color: var(--plate-muted); font-size: var(--t-xs); }
+  .kind { font: 500 .68rem var(--mono); letter-spacing: .05em; text-transform: uppercase; border: 1px solid var(--plate-rule); padding: .1rem .4rem; color: var(--plate-ink); }
+  .kind.measured { border-color: var(--safelight); color: var(--safelight); }
+
+  /* ---------- contact / colophon ---------- */
+  .contact { padding-top: clamp(4rem, 8vw, 7rem); padding-bottom: 2.5rem; }
+  .contact .say { grid-column: 1 / span 8; margin: 0; font: 360 var(--t-2xl)/1.04 var(--serif); letter-spacing: -.02em; }
+  .contact .say a { color: var(--accent); font-style: italic; text-decoration: none; border-bottom: 1px solid currentColor; }
+  .contact ul { grid-column: 9 / span 4; list-style: none; margin: 0; padding: 0; align-self: end; }
+  .contact li { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 0; border-top: 1px solid var(--rule); font-size: var(--t-sm); }
+  .contact li span { font: 400 .76rem var(--mono); color: var(--muted); }
+  .colophon { border-top: 1px solid var(--ink); margin-top: 3rem; padding-top: 1rem; padding-bottom: 2.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; font: 400 .74rem var(--mono); color: var(--muted); }
+
+  /* ---------- index dialog (mobile navigation) ---------- */
+  dialog.index { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; border: 0; padding: 1.2rem var(--gutter) 2rem; background: var(--bg); color: var(--ink); }
+  dialog.index::backdrop { background: transparent; }
+  dialog.index[open] { animation: fade var(--d2) var(--ease); }
+  @keyframes fade { from { opacity: 0; } }
+  .index-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+  .index ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .index li a { display: flex; justify-content: space-between; align-items: baseline; padding: .9rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; font: 400 2rem/1.1 var(--serif); }
+  .index li a span { font: 400 .78rem var(--mono); color: var(--muted); }
+
+  /* ---------- motion: one quiet reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity var(--d3) var(--ease), transform var(--d3) var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1100px) {
+    .hero-copy { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); }
+    .hero-copy .kicker, .hero-copy .deck { grid-column: 1 / -1; }
+    .fig1 { grid-column: 1 / -1; margin-top: 2rem; }
+    .s-head .label { grid-column: 1 / -1; margin-bottom: .4rem; }
+    .s-head h2 { grid-column: 1 / span 8; }
+    .s-head p { grid-column: 9 / span 4; }
+    .statement, .about-more { grid-column: 1 / span 11; }
+    .axis ol { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 1.8rem; }
+    .ex-lai .head, .ex-lai .chart { grid-column: 1 / -1; }
+    .ex-lai .side { grid-column: 1 / -1; margin-top: 1.6rem; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
+    .pipeline ol { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 1.2rem; }
+    .ex-chirp .wall { grid-column: 1 / -1; order: 2; margin-top: 1.4rem; }
+    .ex-chirp .vitrine { grid-column: 1 / -1; }
+    .ex-yolo .head { grid-column: 1 / -1; }
+    .ex-yolo .below { grid-template-columns: 1fr 1fr; }
+    .ex-pc .wall, .ex-pc .mini { grid-column: 1 / -1; }
+    .ex-pc .mini { margin-top: 1.4rem; }
+    .notebook time { grid-column: 1 / -1; }
+    .notebook .body { grid-column: 1 / span 8; }
+    .notebook .out { grid-column: 9 / span 4; }
+    .edu-main { grid-column: 1 / span 7; }
+    .certs { grid-column: 8 / span 5; }
+    .poster, .facts { grid-column: 1 / -1; }
+    .facts { margin-top: 1.4rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); }
+    .bench { grid-template-columns: 1fr; }
+    .desk { border-left: 0; border-top: 1px solid var(--plate-rule); display: grid; grid-template-columns: 1fr 1fr; }
+    .desk .howto { grid-column: 1 / -1; }
+    .contact .say, .contact ul { grid-column: 1 / -1; }
+    .contact ul { margin-top: 2rem; }
+  }
+  @media (max-width: 760px) {
+    .mast nav, .resume { display: none; }
+    .index-btn { display: inline-block; }
+    .mast-in { justify-content: space-between; gap: 1rem; }
+    .theme span:not([data-on]) { display: none; }
+    .name { white-space: normal; line-height: .9; }
+    .name .reg { display: none; }
+    .hero-copy { display: flex; }
+    .plate { aspect-ratio: 3 / 4.2; }
+    .subject { font-size: .66rem; }
+    .subject b { font-size: .7rem; }
+    .subject { width: auto; left: .9rem !important; right: .9rem !important; text-align: left !important; }
+    .subject.a { bottom: auto; top: 2.3rem; }
+    .subject.b { bottom: 4.1rem; }
+    .tag.tr { display: none; }
+    .fig1 figcaption { grid-template-columns: 1fr; }
+    .s-head h2, .s-head p { grid-column: 1 / -1; }
+    .s-head p { margin-top: .7rem; }
+    .axis ol { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid var(--ink); padding-left: 1.2rem; }
+    .axis ol::after { display: none; }
+    .axis li { padding: 0 0 .2rem; }
+    .axis li::before { left: calc(-1.2rem - 5px); top: .35rem; }
+    .ex-lai .side { grid-template-columns: 1fr; }
+    .pipeline ol { grid-template-columns: 1fr 1fr; }
+    .compare { aspect-ratio: 4 / 3; }
+    .ex-yolo .below { grid-template-columns: 1fr; }
+    .case { grid-template-columns: 1fr; }
+    .numbers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .notebook .body, .notebook .out { grid-column: 1 / -1; }
+    .notebook .out { margin-top: .5rem; }
+    .edu-main, .certs { grid-column: 1 / -1; }
+    .certs { margin-top: 1.6rem; }
+    .coursework { columns: 1; }
+    .poster .photo { position: static; width: 55%; margin-bottom: 1rem; }
+    .facts { grid-template-columns: 1fr; }
+    .scenes { grid-template-columns: 1fr 1fr; }
+    .projection { min-height: 0; aspect-ratio: 4 / 5; }
+    .desk { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+  @media (forced-colors: active) { .plate, .darkroom { forced-color-adjust: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="proto-flag">Direction D · “Depth of Field” — consolidated exploration · draft copy from the résumé and public repositories · placeholders are labelled · <a href="index.html">all directions</a></div>
+
+<header class="mast">
+  <div class="mast-in wrap">
+    <a class="wordmark" href="#top">Chirayu <i>Sakarkar</i></a>
+    <nav aria-label="Sections"><ol>
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#playground">Playground</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol></nav>
+    <div class="tools">
+      <a class="resume" href="#" aria-disabled="true" title="Public résumé pending review">Résumé</a>
+      <button class="theme" type="button" aria-pressed="false" aria-label="Darkroom (dark) theme"><span>Daylight</span><span>Darkroom</span></button>
+      <button class="index-btn" type="button" aria-haspopup="dialog" id="openIndex">Index</button>
+    </div>
+  </div>
+  <div class="gauge wrap" aria-hidden="true"><span class="needle"></span></div>
+</header>
+
+<main id="main">
+  <!-- =================================================== HERO -->
+  <section class="hero wrap" id="top" aria-labelledby="name">
+    <h1 class="name" id="name">Chirayu <i>Sakarkar</i></h1>
+    <div class="grid">
+      <div class="hero-copy">
+        <p class="kicker">Researcher · Engineer · Creative technologist</p>
+        <p class="deck">Measuring the world in pixels, points and spectrograms.</p>
+        <p class="standfirst">BS-MS in Data Science &amp; Engineering at IISER Bhopal. I build models that see and listen under real constraints, and I test camera-based 3D reconstruction against laser scans of real trees.</p>
+        <dl class="keywords"><dt>Fields</dt><dd>computer vision · 3D point clouds · Gaussian splatting · LiDAR · edge AI · bio-acoustics</dd></dl>
+        <div class="cta"><a class="btn primary" href="#work">Selected work ↓</a><a class="btn" href="#" aria-disabled="true" title="Public résumé pending review">Résumé (PDF)</a></div>
+      </div>
+
+      <figure class="fig1" aria-labelledby="fig1cap">
+        <div class="plate">
+          <div class="stage3d" id="heroView"></div>
+          <span class="tag tl">FIG. 1</span>
+          <span class="tag tr" id="depthKey" style="opacity:0">near <i></i> far</span>
+          <p class="subject a" aria-live="polite"><b data-a-title>(a) Portrait</b><span data-a-line>photograph · RGB pixels</span> · <span data-a-n>—</span> pts<br><span class="ph">placeholder bust, not a photograph</span></p>
+          <p class="subject b" aria-live="polite"><b data-b-title>(b) Specimen</b><span data-b-line>scanner colour panorama</span> · <span data-b-n>—</span> pts<br><span class="ph">simulated scan until lab data is converted</span></p>
+          <div class="rep">
+            <button class="replay" type="button" id="replay" aria-label="Replay the pipeline">↺</button>
+            <div class="stops" role="group" aria-label="Representation">
+              <button type="button" data-stage="0" aria-pressed="false">1 · Image</button>
+              <button type="button" data-stage="1" aria-pressed="false">2 · Depth</button>
+              <button type="button" data-stage="2" aria-pressed="true">3 · Points</button>
+            </div>
+          </div>
+        </div>
+        <figcaption id="fig1cap"><b>Fig. 1</b><span>One pipeline, two subjects. Image → depth → points, applied to (a) a portrait, whose depth is <em>estimated</em> from a single photograph, and (b) a tree, whose range is <em>measured</em> by a terrestrial laser scanner. Both are single-viewpoint: drag to turn them and see what each sensor could not.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- =================================================== ABOUT -->
+  <section class="s wrap" id="about" aria-labelledby="about-h">
+    <div class="s-head grid reveal"><span class="label">01 · About</span><h2 id="about-h">Where data, models and the physical world disagree</h2><p>An introduction, and a map of the work along one axis.</p></div>
+    <div class="grid reveal">
+      <p class="statement">Most of my work starts with a sensor and a constraint: a microphone on a microcontroller, a street camera that rarely sees a dog or a van, a laser scanner and a camera pointed at the same tree and <em>disagreeing about its scale</em>.</p>
+      <p class="about-more">I like finding out why, at the point where the data, the model and the physical world stop agreeing, and then building what makes them agree again. That has taken me from bio-acoustics and genomics to object detection, point clouds and Gaussian splatting.</p>
+    </div>
+    <div class="axis reveal" aria-labelledby="axis-h">
+      <div class="axis-title"><span class="label" id="axis-h">The same question, one dimension at a time</span><span class="label">signal → space</span></div>
+      <ol>
+        <li><span class="dim">1D · sequence</span><h3>Genomes</h3><p>Stop-codon-free regions in primate genomes.</p><a href="#research">Research notebook</a></li>
+        <li><span class="dim">1D → 2D · spectrogram</span><h3>Bird calls</h3><p>Log-Mel spectrograms on a microcontroller.</p><a href="#ex-chirp">C.H.I.R.P.</a></li>
+        <li><span class="dim">2D · image</span><h3>Street scenes</h3><p>Rare classes in imbalanced detection data.</p><a href="#ex-yolo">Object detection</a></li>
+        <li><span class="dim">2.5D · range</span><h3>Depth &amp; range</h3><p>Estimated depth versus measured range.</p><a href="#top">Fig. 1</a></li>
+        <li><span class="dim">3D · points</span><h3>Point clouds</h3><p>LiDAR processing and semantic annotation.</p><a href="#ex-pc">Annotation</a></li>
+        <li><span class="dim">3D · Gaussians</span><h3>Splats</h3><p>Camera-based reconstruction of plant canopies.</p><a href="#ex-lai">Leaf area</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- =================================================== WORK -->
+  <section class="s wrap" id="work" aria-labelledby="work-h">
+    <div class="s-head grid reveal"><span class="label">02 · Selected work</span><h2 id="work-h">Four pieces, four ways of seeing</h2><p>Research and projects, each shown in the form its evidence takes. Open any piece for the full case study.</p></div>
+
+    <!-- Exhibit I: flagship research -->
+    <article class="ex ex-lai grid" id="ex-lai" aria-labelledby="lai-h">
+      <div class="head reveal">
+        <p class="ex-kicker"><span class="no">I</span><span>Research · GeoAI4Cities Lab, IISER Bhopal · 2026</span><span class="chip">3D Gaussian Splatting</span><span class="chip">TLS</span></p>
+        <h3 class="title" id="lai-h">Can a camera measure a canopy?</h3>
+        <p class="sub">Evaluating 3D Gaussian Splatting against terrestrial laser scanning for leaf area index estimation, with an automated pipeline that recovers metric scale.</p>
+      </div>
+      <figure class="chart reveal" id="laiChart" aria-labelledby="lai-cap">
+        <div class="chart-bar">
+          <ul class="legend" id="laiLegend"></ul>
+          <div class="seg" role="group" aria-label="Chart view">
+            <button type="button" aria-pressed="true" data-view="lai">LAI by stage</button>
+            <button type="button" aria-pressed="false" data-view="err">Error vs TLS</button>
+          </div>
+        </div>
+        <svg class="plot" id="laiPlot" role="img" aria-labelledby="lai-title lai-desc"><title id="lai-title">Leaf area index by processing stage</title><desc id="lai-desc">For four plant specimens, LAI from the 3D Gaussian Splatting reconstruction at three stages compared with the terrestrial laser scanning reference. A full data table follows the chart.</desc></svg>
+        <div class="tip" id="laiTip" role="status"></div>
+        <figcaption id="lai-cap">Per-specimen leaf area index from the reconstruction, unscaled, after metric alignment, and after floater removal, against the laser-scan reference. Post-processing brought two of four specimens closer to the reference. Source: <a href="https://github.com/Prowler0204/nir_feature-to-3dgs">nir_feature-to-3dgs</a> README, Oct 2026.</figcaption>
+        <details><summary>Data table</summary><table id="laiTable"></table></details>
+      </figure>
+      <div class="side reveal">
+        <div class="wall">
+          <dl>
+            <dt>Medium</dt><dd>RGB + near-infrared video, FARO TLS, COLMAP, 3D Gaussian Splatting, Open3D, PyTorch / CUDA</dd>
+            <dt>Scale</dt><dd>4 specimens · geometric F-score up to 99.75 % at 5 cm</dd>
+            <dt>Team</dt><dd>with Raj Namdev <span class="pending">to confirm</span></dd>
+            <dt>Code</dt><dd><a href="https://github.com/Prowler0204/nir_feature-to-3dgs">github.com/Prowler0204/nir_feature-to-3dgs</a></dd>
+          </dl>
+          <p>A second thread extends each Gaussian with a 32-dimensional near-infrared feature, distilled from a frozen CNN with an alpha-masked cosine loss. On held-out views the NIR cosine loss reaches 0.0118, with an RGB L1 of 0.0414.</p>
+          <button class="more" type="button" aria-expanded="false" aria-controls="case-lai"><i>›</i> Open the case study</button>
+        </div>
+      </div>
+      <div class="pipeline reveal" aria-labelledby="pipe-h">
+        <span class="label" id="pipe-h">Metric scale recovery, as implemented in auto_align.py</span>
+        <ol>
+          <li>Voxel downsample<small>density normalisation</small></li>
+          <li>Statistical outlier removal<small>suppress floaters</small></li>
+          <li>DBSCAN<small>isolate the canopy</small></li>
+          <li>PCA isotropic scale<small>median σ ratio</small></li>
+          <li>180° rotation sweep<small>escape bad minima</small></li>
+          <li class="tls">Point-to-plane ICP<small>against the TLS reference</small></li>
+          <li>LAI<small>on the metric cloud</small></li>
+        </ol>
+      </div>
+      <div class="case" id="case-lai" hidden style="grid-column:1/-1">
+        <div><h4>Problem</h4><p>Gaussian Splatting reconstructions have arbitrary scale, so canopy metrics derived from them cannot be compared with laser-scanned ground truth.</p></div>
+        <div><h4>Method</h4><p>Automated alignment of the 3DGS cloud to a FARO TLS scan (outlier removal, clustering, PCA scale, rotation sweep, ICP), then LAI on both clouds.</p></div>
+        <div><h4>Findings</h4><p>Alignment recovers scale with high geometric agreement on most specimens. LAI agreement varies by specimen, and floater removal does not help every plant, an honest result worth showing.</p></div>
+        <div class="slots"><span class="slot">Figure slot · metric_scale_recovery_pipeline.png <span class="pending">reuse to confirm</span></span><span class="slot">Figure slot · auto_alignment.png</span><span class="slot">Figure slot · 3dgs_bushes.png</span><span class="slot">Splat scene · opens in the Playground when a web-ready reconstruction exists</span></div>
+      </div>
+    </article>
+
+    <!-- Exhibit II: C.H.I.R.P. -->
+    <article class="ex ex-chirp grid" id="ex-chirp" aria-labelledby="chirp-h">
+      <div class="wall reveal">
+        <p class="ex-kicker"><span class="no">II</span><span>Edge AI · Bio-acoustics</span><span class="chip">Course project</span></p>
+        <h3 class="title" id="chirp-h">C.H.I.R.P.</h3>
+        <p class="sub">Convolutional High-efficiency Inference &amp; Real-time Predictor</p>
+        <p>An autonomous bio-acoustic monitor for the IISER Bhopal campus that tells ten local bird species apart on a microcontroller. Memory-efficient spectrogram downsampling and INT8-quantised separable convolutions keep the whole model on-chip.</p>
+        <div class="numbers" id="chirpNumbers"></div>
+        <dl><dt>Medium</dt><dd>Python, PyTorch, TensorFlow Lite, ESP32-WROOM</dd></dl>
+        <button class="more" type="button" aria-expanded="false" aria-controls="case-chirp"><i>›</i> Open the case study</button>
+      </div>
+      <div class="vitrine reveal" id="tensor" aria-label="Interactive grid of the model input: 64 mel bands by 86 time frames">
+        <canvas aria-hidden="true"></canvas>
+        <span class="cap">model input · 64 mel bands × 86 frames = 5,504 values</span>
+        <span class="readout" data-cell>hover or focus</span>
+      </div>
+      <div class="case" id="case-chirp" hidden style="grid-column:1/-1">
+        <div><h4>Constraint</h4><p>Continuous classification on hardware with a few hundred kilobytes of RAM and no network link.</p></div>
+        <div><h4>Approach</h4><p>Shrink the input before the model sees it (64 × 86 log-Mel), then separable convolutions quantised to INT8 for resource-constrained inference.</p></div>
+        <div><h4>Outcome</h4><p>A 36K-parameter model under 96 KB peak SRAM with sub-250 ms latency on ESP32-WROOM.</p></div>
+        <div class="slots"><span class="slot">Audio + spectrogram player · approved recordings needed</span><span class="slot">Architecture diagram</span><span class="slot">Memory profile</span></div>
+      </div>
+      <ol class="flow" style="grid-column:5/-1" aria-label="Inference pipeline"><li>microphone</li><li><b>log-Mel</b></li><li><b>64 × 86</b> downsample</li><li>separable conv · <b>INT8</b></li><li><b>10</b> species</li></ol>
+    </article>
+
+    <!-- Exhibit III: detection -->
+    <article class="ex ex-yolo grid" id="ex-yolo" aria-labelledby="yolo-h">
+      <div class="head reveal">
+        <p class="ex-kicker"><span class="no">III</span><span>Computer vision · Sept – Dec 2025</span><span class="chip">YOLOv8m</span></p>
+        <h3 class="title" id="yolo-h">Robust detection in Indian street scenes</h3>
+        <p class="sub">Severe class imbalance across 740+ custom-annotated images, and a loss function rebuilt fourteen-plus times to find the rare classes.</p>
+      </div>
+      <div class="compare-wrap reveal">
+        <div class="compare" id="compare">
+          <div class="side before"><span><b>Baseline</b>detections image · awaiting asset</span></div>
+          <div class="side after"><span><b>Custom loss</b>detections image · awaiting asset</span></div>
+          <div class="handle" aria-hidden="true"></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare baseline and custom-loss detections">
+        </div>
+      </div>
+      <div class="below reveal">
+        <div class="loss">
+          <span class="label">PerformanceGuidedHybridLoss v9</span>
+          <div class="terms"><span>Focal</span><em>+</em><span>Poly</span><em>+</em><span>QFL</span></div>
+          <p style="margin:0;color:var(--muted)">combined under a dynamic two-stage weighting strategy, to lift rare classes such as “Dog” and “Van”.</p>
+        </div>
+        <div>
+          <span class="label">mAP50</span>
+          <svg class="slope" viewBox="0 0 300 130" role="img" aria-labelledby="sl-t sl-d"><title id="sl-t">mAP50, baseline versus custom loss</title><desc id="sl-d">0.39 for the baseline and 0.44 with PerformanceGuidedHybridLoss v9. The axis starts at 0.30.</desc>
+            <line x1="46" y1="16" x2="46" y2="112" stroke="currentColor" opacity=".3"/><line x1="238" y1="16" x2="238" y2="112" stroke="currentColor" opacity=".3"/>
+            <line x1="46" y1="64" x2="238" y2="40" stroke="var(--accent)" stroke-width="2"/>
+            <circle cx="46" cy="64" r="5" fill="var(--muted)"/><circle cx="238" cy="40" r="5.5" fill="var(--accent)"/>
+            <text class="v" x="2" y="70">0.39</text><text class="v" x="248" y="46">0.44</text>
+            <text x="22" y="127">baseline</text><text x="212" y="127">v9 loss</text></svg>
+          <p class="label" style="margin:.3rem 0 0;text-transform:none;letter-spacing:0">axis from 0.30 · Recall result withheld until re-verified</p>
+        </div>
+        <div class="numbers" id="yoloNumbers"></div>
+      </div>
+    </article>
+
+    <!-- Exhibit IV: annotation -->
+    <article class="ex ex-pc grid" id="ex-pc" aria-labelledby="pc-h">
+      <div class="wall reveal">
+        <p class="ex-kicker"><span class="no">IV</span><span>GeoAI · Dec 2024 – Jan 2025</span><span class="chip">LiDAR</span></p>
+        <h3 class="title" id="pc-h" style="font-size:var(--t-xl)">3D point cloud analysis &amp; annotation</h3>
+        <p>Raw LiDAR point clouds captured by the GeoAI4Cities Lab, processed and annotated semantically to build training sets for self-supervised learning models.</p>
+        <dl><dt>Medium</dt><dd>Python, LiDAR</dd></dl>
+      </div>
+      <div class="mini reveal">
+        <div class="vitrine" id="annot"><canvas aria-hidden="true"></canvas><span class="cap">illustrative procedural sample · not lab data</span></div>
+        <div class="seg" role="group" aria-label="Colour the sample by">
+          <button type="button" aria-pressed="false" data-mode="rgb">RGB</button>
+          <button type="button" aria-pressed="true" data-mode="cls">Semantic class</button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- =================================================== RESEARCH -->
+  <section class="s wrap" id="research" aria-labelledby="res-h">
+    <div class="s-head grid reveal"><span class="label">03 · Research &amp; experience</span><h2 id="res-h">Notebook</h2><p>Dated entries, newest first. Publications, posters and talks join this list as they happen; empty categories stay hidden.</p></div>
+    <ol class="notebook">
+      <li class="grid reveal"><time>May – Jul 2026</time><div class="body"><h3>3D Gaussian Splatting research intern</h3><p class="where">GeoAI4Cities Lab, Dept. of Data Science &amp; Engineering, IISER Bhopal · Advisor: Dr. Vaibhav Kumar</p><p>Leaf area index estimation with 3D Gaussian Splatting and terrestrial laser scanning: TLS LiDAR data collection; statistical and learning-based vegetation models.</p></div><div class="out">Outputs<br><a href="#ex-lai">Exhibit I</a><br><a href="https://github.com/Prowler0204/nir_feature-to-3dgs">Repository ↗</a></div></li>
+      <li class="grid reveal"><time>May – Jul 2025</time><div class="body"><h3>Summer research intern</h3><p class="where">Dept. of Biological Sciences, IISER Bhopal · Advisor: Dr. Nagarjun Vijay</p><p>Computational analysis of stop-codon-free regions in primate genomes with the UCSC Genome Browser, BEDTools, R and Python; Bash and Linux tooling to automate parsing and pipeline runs.</p></div><div class="out">Topics<br>computational genomics<br>pipelines</div></li>
+      <li class="grid reveal"><time>Dec 2024 – Jan 2025</time><div class="body"><h3>3D spatial point cloud intern</h3><p class="where">Dept. of Data Science &amp; Engineering, IISER Bhopal · Advisor: Dr. Vaibhav Kumar</p><p>Data preparation pipelines for large-scale spatial datasets; refined annotation standards for 3D LiDAR data.</p></div><div class="out">Outputs<br><a href="#ex-pc">Exhibit IV</a></div></li>
+    </ol>
+  </section>
+
+  <!-- =================================================== CAPABILITIES -->
+  <section class="s wrap" id="capabilities" aria-labelledby="cap-h">
+    <div class="s-head grid reveal"><span class="label">04 · Capabilities</span><h2 id="cap-h">Evidence, not percentages</h2><p>Each mark links a skill to the work that used it. Hover a column to read one project's toolkit.</p></div>
+    <div class="matrix-wrap reveal"><table class="matrix" id="matrix"><caption class="sr-only">Skills by project and research position</caption></table></div>
+    <div class="matrix-foot"><span class="k"><span><i class="mark" style="display:inline-block;width:10px;height:10px;background:var(--ink)"></i>stated in the résumé</span><span><i style="display:inline-block;width:10px;height:10px;border:1.5px solid var(--ink)"></i>seen in the public repository</span></span><span id="toolkit"></span></div>
+  </section>
+
+  <!-- =================================================== EDUCATION -->
+  <section class="s wrap" id="education" aria-labelledby="edu-h">
+    <div class="s-head grid reveal"><span class="label">05 · Education</span><h2 id="edu-h">IISER Bhopal</h2><p>Grades are deliberately not published here.</p></div>
+    <div class="grid reveal">
+      <div class="edu-main">
+        <h3>BS-MS dual degree, Data Science &amp; Engineering</h3>
+        <p class="where">Indian Institute of Science Education and Research, Bhopal · Aug 2023 – present</p>
+        <span class="label">Relevant coursework</span>
+        <ul class="coursework"><li>Machine Learning</li><li>Deep Learning</li><li>Computer Vision</li><li>Artificial Intelligence</li><li>Natural Language Processing</li><li>Data Science in Practice</li><li>Data Structures &amp; Algorithms</li><li>Database Systems</li><li>Applied Optimization</li><li>Probability &amp; Statistics</li><li>Linear Algebra</li><li>Discrete Mathematics</li><li>Multivariable Calculus</li><li>Signals &amp; Systems</li></ul>
+      </div>
+      <div class="certs">
+        <span class="label">Certificates</span>
+        <ol><li><time>July 2026</time>Summer internship: Leaf Area Index estimation using 3D Gaussian Splatting</li><li><time>July 2025</time>Summer internship: Learning Bash scripting (basic)</li><li><time>December 2024</time>Winter internship: 3D point cloud annotation</li></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================== BEYOND -->
+  <section class="s wrap" id="beyond" aria-labelledby="beyond-h">
+    <div class="s-head grid reveal"><span class="label">06 · Beyond the laboratory</span><h2 id="beyond-h">Before the datasets, there were rinks</h2><p>Sport, debate and leadership. Photographs will appear only if they are your own.</p></div>
+    <div class="grid reveal">
+      <div class="poster">
+        <div class="photo">Photograph slot<br>roller hockey · supplied photos only</div>
+        <p class="big">Roller<br><i>hockey</i></p>
+        <p>State champion for Amravati at Under-14, with a gold medal, then selected for Maharashtra at the national level in the Under-17 category (2019).</p>
+      </div>
+      <div class="facts">
+        <div><span class="k">2019 · National</span><p class="v">Maharashtra, Under-17</p><p>Roller hockey, national level</p></div>
+        <div><span class="k">State · Gold medal</span><p class="v">Amravati, Under-14</p><p>State roller hockey champion</p></div>
+        <div><span class="k">2018 – 2019</span><p class="v">Sports Head Boy</p><p>Podar International School</p></div>
+        <div><span class="k">Oct 2023 – Oct 2024</span><p class="v">Debate Club</p><p>IISER Bhopal: argument and communication</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================== PLAYGROUND -->
+  <section class="darkroom" id="playground" aria-labelledby="pg-h">
+    <div class="wrap">
+      <div class="s-head grid"><span class="label">07 · Spatial playground</span><h2 id="pg-h">The darkroom</h2><p>Four scenes, one projector. Each loads only when you choose it; measured data is marked, and everything generated says so.</p></div>
+      <ul class="scenes" role="tablist" aria-label="Scenes" id="sceneTabs"></ul>
+      <div class="bench">
+        <div class="projection" id="projection" role="tabpanel" aria-labelledby="sceneTabs"></div>
+        <aside class="desk" aria-label="Scene details and controls">
+          <section class="about" id="sceneAbout"></section>
+          <section><h3>Controls</h3><div class="ctl" id="sceneCtl"></div></section>
+          <section class="howto"><b>How to explore.</b> Press “Explore”, then drag to orbit, right-drag or two fingers to pan, and scroll or pinch to zoom. Esc hands the page back.</section>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================== CONTACT -->
+  <section class="contact wrap" id="contact" aria-labelledby="contact-h">
+    <h2 class="sr-only" id="contact-h">Contact</h2>
+    <div class="grid">
+      <p class="say">Research, internships or anything spatial: <a href="mailto:chirayus23@iiserb.ac.in">write to me</a>.</p>
+      <ul>
+        <li><a href="mailto:chirayus23@iiserb.ac.in">Email</a><span>chirayus23@iiserb.ac.in</span></li>
+        <li><a href="https://github.com/Prowler0204" rel="noopener">GitHub</a><span>Prowler0204</span></li>
+        <li><a href="https://www.linkedin.com/in/chirayu-sakarkar-530a33335/" rel="noopener">LinkedIn</a><span>profile</span></li>
+        <li><a href="#" aria-disabled="true">Résumé</a><span>public version pending</span></li>
+      </ul>
+    </div>
+    <footer class="colophon"><span>© 2026 Chirayu Sakarkar</span><span>Set in Newsreader, Atkinson Hyperlegible Next and IBM Plex Mono · three.js · Spark · no tracking</span><span>Lab data courtesy of GeoAI4Cities Lab, IISER Bhopal (when published)</span></footer>
+  </section>
+</main>
+
+<dialog class="index" id="index" aria-label="Index">
+  <div class="index-top"><span class="wordmark">Index</span><button class="btn" type="button" id="closeIndex">Close</button></div>
+  <ol>
+    <li><a href="#about">About <span>01</span></a></li><li><a href="#work">Work <span>02</span></a></li><li><a href="#research">Research <span>03</span></a></li>
+    <li><a href="#capabilities">Capabilities <span>04</span></a></li><li><a href="#education">Education <span>05</span></a></li><li><a href="#beyond">Beyond the lab <span>06</span></a></li>
+    <li><a href="#playground">Playground <span>07</span></a></li><li><a href="#contact">Contact <span>→</span></a></li>
+  </ol>
+</dialog>
+
+<script src="shared/scenes.js"></script>
+<script src="shared/viewer.js"></script>
+<script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+                 "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/" } }
+</script>
+<script type="module">
+  import * as THREE from 'three';
+  import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  const { ProtoScenes: S, ProtoViewer: V } = window;
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const fmt = (n) => n.toLocaleString('en-GB');
+  const still = V.prefersReducedMotion();
+  const hooks = [];
+  const el = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
+
+  // Test hook: ?only=<section id> hides the other sections (used for screenshots of long pages).
+  const only = new URLSearchParams(location.search).get('only');
+  if (only) document.querySelectorAll('main > section').forEach((sec) => { if (!only.split(',').includes(sec.id)) sec.style.display = 'none'; });
+
+  /* ================= CONTENT DATA (production: Astro content collections) ================= */
+  // Metrics carry a status; only "verified" ones render. Recall waits for re-verification.
+  const PROJECT_METRICS = {
+    chirp: [
+      { value: '36K', label: 'parameters', status: 'verified' },
+      { value: '< 96 KB', label: 'peak SRAM', status: 'verified' },
+      { value: '< 250 ms', label: 'latency on ESP32-WROOM', status: 'verified' },
+    ],
+    yolo: [
+      { value: '740+', label: 'annotated images', status: 'verified' },
+      { value: '14+', label: 'loss iterations', status: 'verified' },
+      { value: '+10.9 %', label: 'recall', status: 'pending' },
+    ],
+  };
+  const renderMetrics = (id, list) => {
+    document.getElementById(id).innerHTML = list.filter((m) => m.status === 'verified')
+      .map((m) => `<div><strong>${m.value}</strong><span>${m.label}</span></div>`).join('');
+  };
+  renderMetrics('chirpNumbers', PROJECT_METRICS.chirp);
+  renderMetrics('yoloNumbers', PROJECT_METRICS.yolo);
+
+  /* ================= THEME, NAV, GAUGE, INDEX, REVEAL ================= */
+  const tg = document.querySelector('.theme');
+  const syncTheme = () => { const d = document.documentElement.dataset.theme === 'dark'; tg.setAttribute('aria-pressed', String(d)); tg.children[0].toggleAttribute('data-on', !d); tg.children[1].toggleAttribute('data-on', d); };
+  syncTheme();
+  tg.addEventListener('click', () => { const n = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = n; try { localStorage.setItem('cs-theme', n); } catch (e) {} syncTheme(); hooks.forEach((f) => f()); });
+
+  const navLinks = [...document.querySelectorAll('.mast nav a')];
+  const tracked = ['top', 'about', 'work', 'research', 'capabilities', 'education', 'beyond', 'playground', 'contact'].map((id) => document.getElementById(id));
+  const gauge = document.querySelector('.gauge'), needle = gauge.querySelector('.needle');
+  const placeTicks = () => {
+    gauge.querySelectorAll('.tick').forEach((t) => t.remove());
+    const H = document.documentElement.scrollHeight - innerHeight;
+    tracked.slice(1).forEach((s) => { const t = document.createElement('span'); t.className = 'tick'; t.style.left = `calc(${Math.min(100, (s.offsetTop / H) * 100)}% )`; gauge.appendChild(t); });
+  };
+  const onScroll = () => {
+    const H = document.documentElement.scrollHeight - innerHeight;
+    needle.style.width = (H > 0 ? (scrollY / H) * 100 : 0) + '%';
+    let cur = 'top';
+    tracked.forEach((s) => { if (s.getBoundingClientRect().top < innerHeight * 0.35) cur = s.id; });
+    const map = { capabilities: 'research', education: 'research', beyond: 'about' };
+    navLinks.forEach((a) => a.setAttribute('aria-current', String(a.hash === '#' + (map[cur] || cur))));
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', () => { placeTicks(); onScroll(); });
+  document.fonts?.ready.then(() => { placeTicks(); onScroll(); });
+
+  const idx = document.getElementById('index');
+  document.getElementById('openIndex').addEventListener('click', () => idx.showModal());
+  document.getElementById('closeIndex').addEventListener('click', () => idx.close());
+  idx.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => idx.close()));
+
+  const rio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach((n) => rio.observe(n));
+
+  document.querySelectorAll('.more').forEach((b) => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(open));
+    document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
+  }));
+
+  /* ================= FIG. 1 — one pipeline, two subjects ================= */
+  // (a) portrait placeholder: an abstract bust and a hand-made depth map (production: photo + offline depth estimate + mask)
+  const W = 300, H = 380;
+  const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
+  const img = mk(), dep = mk(), gi = img.getContext('2d'), gd = dep.getContext('2d');
+  const bust = (g, head, body) => {
+    g.fillStyle = body; g.beginPath(); g.moveTo(12, H); g.bezierCurveTo(30, H * .66, W - 30, H * .66, W - 12, H); g.fill();
+    g.fillRect(W * .41, H * .48, W * .18, H * .2);
+    g.fillStyle = head; g.beginPath(); g.ellipse(W * .5, H * .37, W * .2, H * .17, 0, 0, 7); g.fill();
+  };
+  const skin = gi.createRadialGradient(W * .44, H * .32, 5, W * .5, H * .4, H * .3); skin.addColorStop(0, '#b8916f'); skin.addColorStop(1, '#5b4130');
+  const cloth = gi.createLinearGradient(0, H * .66, 0, H); cloth.addColorStop(0, '#46525c'); cloth.addColorStop(1, '#242b31');
+  bust(gi, skin, cloth);
+  const dh = gd.createRadialGradient(W * .5, H * .37, 2, W * .5, H * .37, W * .22); dh.addColorStop(0, '#fff'); dh.addColorStop(1, '#777');
+  const db = gd.createRadialGradient(W * .5, H * .64, 8, W * .5, H * .9, W * .6); db.addColorStop(0, '#bbb'); db.addColorStop(1, '#333');
+  bust(gd, dh, db);
+  const portrait = S.relief(gi.getImageData(0, 0, W, H), { step: 2, depth: 0.7, width: 2.15, depthData: gd.getImageData(0, 0, W, H) });
+  const specimen = S.treeScan({ seed: 31 });
+  // normalise both subjects to the same height in both representations, so neither dominates the plate
+  const fitTo = (d, h) => {
+    let s = 0;
+    [d.position, d.flat].forEach((a) => { let lo = Infinity, hi = -Infinity, wl = Infinity, wh = -Infinity; for (let i = 0; i < a.length; i += 3) { lo = Math.min(lo, a[i + 1]); hi = Math.max(hi, a[i + 1]); wl = Math.min(wl, a[i]); wh = Math.max(wh, a[i]); } s = Math.max(s, (hi - lo) / h, (wh - wl) / (h * 0.95)); });
+    [d.position, d.flat].forEach((a) => { for (let i = 0; i < a.length; i++) a[i] /= s; });
+  };
+  fitTo(portrait, 2.55); fitTo(specimen, 2.55);
+  document.querySelector('[data-a-n]').textContent = fmt(portrait.count);
+  document.querySelector('[data-b-n]').textContent = fmt(specimen.count);
+
+  const HERO_VERT = `
+    attribute vec3 aFlat; attribute vec3 rgb; attribute float dep;
+    uniform float uLift, uTint, uSize, uPR, uViewScale; uniform vec3 uRamp[9];
+    varying vec3 vCol;
+    vec3 ramp(float t) { t = clamp(t, 0.0, 1.0) * 8.0; vec3 c = uRamp[0]; for (int i = 0; i < 8; i++) c = mix(c, uRamp[i + 1], clamp(t - float(i), 0.0, 1.0)); return c; }
+    void main() {
+      vec3 p = mix(aFlat, position, uLift);
+      vec4 mv = modelViewMatrix * vec4(p, 1.0);
+      gl_Position = projectionMatrix * mv;
+      vCol = mix(rgb, ramp(1.0 - dep), uTint);
+      gl_PointSize = max(1.0, uSize * uPR * uViewScale / max(-mv.z, 0.001));
+    }`;
+  const HERO_FRAG = `varying vec3 vCol; void main() { vec2 c = gl_PointCoord - 0.5; if (dot(c, c) > 0.25) discard; gl_FragColor = vec4(vCol, 1.0); }`;
+
+  let yaw = 0, pitch = 0, touched = false;
+  const groups = [];
+  const hero = V.create(THREE, document.getElementById('heroView'), {
+    mode: 'drag', autoRotate: 0, distance: 6.6, pitch: 0, target: [0, 0, 0],
+    label: 'Figure 1: a portrait placeholder and a simulated tree scan shown as image, depth and point cloud. Drag or use the arrow keys to turn both.',
+    onRotate: (dx, dy) => { touched = true; yaw += dx * 0.008; pitch = Math.max(-0.35, Math.min(0.35, pitch + dy * 0.004)); },
+  });
+  const heroUniforms = { uLift: { value: 1 }, uTint: { value: 0 } };
+  if (hero) {
+    hero.view.yaw = hero.view.yawT = 0;
+    [[portrait, portrait.depth, 0.011], [specimen, specimen.range, 0.0125]].forEach(([d, depth, size]) => {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(d.position, 3));
+      g.setAttribute('aFlat', new THREE.BufferAttribute(d.flat, 3));
+      g.setAttribute('rgb', new THREE.BufferAttribute(d.color, 3));
+      g.setAttribute('dep', new THREE.BufferAttribute(depth, 1));
+      const m = new THREE.ShaderMaterial({ vertexShader: HERO_VERT, fragmentShader: HERO_FRAG, uniforms: { uLift: heroUniforms.uLift, uTint: heroUniforms.uTint, uSize: { value: size }, uPR: { value: hero.renderer.getPixelRatio() }, uViewScale: { value: 400 }, uRamp: { value: S.MAGMA.map((h) => new THREE.Vector3(...V.hex(h))) } } });
+      const p = new THREE.Points(g, m); p.frustumCulled = false;
+      const grp = new THREE.Group(); grp.add(p); hero.root.add(grp); groups.push({ grp, m });
+    });
+    // lay the two subjects out side by side, or stacked on narrow screens
+    const layout = () => {
+      const a = hero.camera.aspect, stacked = a < 0.95;
+      groups[0].grp.position.set(stacked ? 0 : -1.5, stacked ? 1.75 : 0.32, 0);
+      groups[1].grp.position.set(stacked ? 0 : 1.55, stacked ? -1.2 : 0.3, 0);
+      const needH = stacked ? 8.6 : 3.55, needW = stacked ? 2.7 : 6.0;
+      const t = Math.tan(THREE.MathUtils.degToRad(16));
+      hero.view.dist = Math.max(needH / (2 * t), needW / (2 * t * a)) * 1.04;
+      groups.forEach(({ m }) => { m.uniforms.uViewScale.value = hero.renderer.domElement.height / hero.renderer.getPixelRatio() / (2 * t); });
+    };
+
+    // the representation pipeline: s ∈ [0, 2]
+    let s = still ? 2 : 0, intro = still ? null : { t0: null };
+    const stops = [...document.querySelectorAll('.rep [data-stage]')];
+    const key = document.getElementById('depthKey');
+    const texts = [
+      ['(a) Portrait', 'photograph · RGB pixels', '(b) Specimen', 'scanner colour panorama'],
+      ['(a) Estimated depth', 'monocular model', '(b) Measured range', 'laser scanner'],
+      ['(a) Relief', '2.5D from one viewpoint', '(b) Point cloud', 'one scan position'],
+    ];
+    const smooth = (x) => x * x * (3 - 2 * x);
+    const setS = (v) => {
+      s = Math.max(0, Math.min(2, v));
+      heroUniforms.uTint.value = s <= 1 ? smooth(s) : smooth(2 - s);
+      heroUniforms.uLift.value = smooth(Math.max(0, s - 1));
+      const stage = Math.round(s);
+      stops.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.stage) === stage)));
+      const [at, al, bt, bl] = texts[stage];
+      document.querySelector('[data-a-title]').textContent = at; document.querySelector('[data-a-line]').textContent = al;
+      document.querySelector('[data-b-title]').textContent = bt; document.querySelector('[data-b-line]').textContent = bl;
+      key.style.opacity = String(Math.max(0, 1 - Math.abs(s - 1) * 1.6));
+      hero.invalidate();
+    };
+    let tween = null;
+    const goTo = (target) => {
+      intro = null;
+      if (still) { setS(target); return; }
+      tween = { from: s, to: target, t0: null, dur: 1.1 + Math.abs(target - s) * 0.7 };
+      hero.invalidate();
+    };
+    stops.forEach((b) => b.addEventListener('click', () => goTo(Number(b.dataset.stage))));
+    document.getElementById('replay').addEventListener('click', () => { tween = null; setS(0); intro = still ? null : { t0: null }; if (still) setS(2); });
+    setS(s);
+    hero.onFrame((t, dt) => {
+      layout();
+      let animating = false;
+      if (intro) { // 0 → 1 (depth), hold, 1 → 2 (lift), then rest
+        intro.t0 ??= t;
+        const k = t - intro.t0;
+        if (k < 0.9) setS(0); else if (k < 2.5) setS((k - 0.9) / 1.6); else if (k < 3.6) setS(1); else if (k < 5.6) setS(1 + (k - 3.6) / 2); else { setS(2); intro = null; }
+        animating = true;
+      } else if (tween) {
+        tween.t0 ??= t;
+        const k = Math.min(1, (t - tween.t0) / tween.dur);
+        setS(tween.from + (tween.to - tween.from) * smooth(k));
+        if (k >= 1) tween = null;
+        animating = true;
+      }
+      // gentle sway once lifted, until the visitor takes over
+      const sway = !still && !touched && s > 1.5 ? Math.sin(t * 0.45) * 0.32 * (s - 1.5) * 2 : 0;
+      groups.forEach(({ grp }) => { grp.rotation.y += ((yaw + sway) - grp.rotation.y) * Math.min(1, dt * 8); grp.rotation.x += (pitch - grp.rotation.x) * Math.min(1, dt * 8); });
+      const settling = groups.some(({ grp }) => Math.abs(grp.rotation.y - (yaw + sway)) > 1e-3 || Math.abs(grp.rotation.x - pitch) > 1e-3);
+      return animating || settling || (!still && !touched && s > 1.5);
+    });
+  }
+
+  /* ================= EXHIBIT I — LAI chart (data from the public repository README) ================= */
+  const LAI = {
+    specimens: [
+      { name: 'Bushes', tls: 0.5656, unscaled: 1.1553, aligned: 0.6455, post: 0.6725, errA: 14.13, errP: 18.90, f: 94.37 },
+      { name: 'Outdoor small plant', tls: 0.4091, unscaled: 0.5055, aligned: 0.5210, post: 0.4660, errA: 27.35, errP: 13.91, f: 99.08 },
+      { name: 'Tree 1', tls: 0.1422, unscaled: 0.2708, aligned: 0.2099, post: 0.0683, errA: 47.61, errP: 51.97, f: 78.49 },
+      { name: 'Tree 5', tls: 0.1333, unscaled: 0.3120, aligned: 0.0824, post: 0.1262, errA: 38.18, errP: 5.33, f: 99.75 },
+    ],
+  };
+  const SERIES = {
+    lai: [
+      { key: 'unscaled', label: 'Unscaled 3DGS', shape: 'ring', color: '--stage-1' },
+      { key: 'aligned', label: 'Metric-aligned', shape: 'diamond', color: '--stage-2' },
+      { key: 'post', label: 'Aligned + floaters removed', shape: 'dot', color: '--stage-3' },
+    ],
+    err: [
+      { key: 'errA', label: 'Metric-aligned', shape: 'diamond', color: '--stage-2' },
+      { key: 'errP', label: 'Aligned + floaters removed', shape: 'dot', color: '--stage-3' },
+    ],
+  };
+  const plot = document.getElementById('laiPlot'), tip = document.getElementById('laiTip'), legend = document.getElementById('laiLegend');
+  let laiView = 'lai';
+  const shapeSvg = (shape, x, y, color, r = 6) => shape === 'ring'
+    ? `<circle cx="${x}" cy="${y}" r="${r - 1}" fill="var(--bg)" stroke="${color}" stroke-width="2"/>`
+    : shape === 'diamond' ? `<rect x="${x - r * .75}" y="${y - r * .75}" width="${r * 1.5}" height="${r * 1.5}" transform="rotate(45 ${x} ${y})" fill="${color}" stroke="var(--bg)" stroke-width="2"/>`
+    : `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" stroke="var(--bg)" stroke-width="2"/>`;
+  const drawLai = () => {
+    const series = SERIES[laiView], err = laiView === 'err';
+    const Wd = 720, rowH = 58, top = 28, left = 170, right = 36, Hd = top + rowH * LAI.specimens.length + 34;
+    const max = err ? 60 : 1.2, x = (v) => left + (v / max) * (Wd - left - right);
+    plot.setAttribute('viewBox', `0 0 ${Wd} ${Hd}`);
+    let g = '<g class="grid">';
+    const ticks = err ? [0, 10, 20, 30, 40, 50, 60] : [0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2];
+    ticks.forEach((t) => { g += `<line x1="${x(t)}" x2="${x(t)}" y1="${top - 10}" y2="${Hd - 30}"/><text x="${x(t)}" y="${Hd - 12}" text-anchor="middle">${err ? t + '%' : t.toFixed(1)}</text>`; });
+    g += `<text x="${Wd - right}" y="${top - 14}" text-anchor="end">${err ? 'relative error vs TLS' : 'leaf area index (LAI)'}</text></g>`;
+    let rows = '';
+    LAI.specimens.forEach((sp, i) => {
+      const y = top + rowH * i + rowH / 2;
+      rows += `<text class="row-label" x="0" y="${y + 4}">${sp.name}</text>`;
+      if (!err) {
+        rows += `<path class="conn" d="M${x(sp.unscaled)} ${y} L${x(sp.aligned)} ${y} L${x(sp.post)} ${y}"/>`;
+        rows += `<line class="ref" x1="${x(sp.tls)}" x2="${x(sp.tls)}" y1="${y - 15}" y2="${y + 15}"/><text x="${x(sp.tls)}" y="${y - 19}" text-anchor="middle">TLS ${sp.tls.toFixed(3)}</text>`;
+      } else {
+        rows += `<path class="conn" d="M${x(sp.errA)} ${y} L${x(sp.errP)} ${y}"/>`;
+      }
+      series.forEach((se) => {
+        const v = sp[se.key];
+        rows += shapeSvg(se.shape, x(v), y, css(se.color));
+        const txt = `${sp.name} · ${se.label}: ${err ? v.toFixed(2) + '%' : v.toFixed(4)}${err ? '' : ` (TLS ${sp.tls.toFixed(4)})`}`;
+        rows += `<circle class="hit" cx="${x(v)}" cy="${y}" r="13" tabindex="0" data-tip="${txt}" aria-label="${txt}"/>`;
+      });
+      const last = series[series.length - 1];
+      rows += `<text x="${x(sp[last.key]) + (sp[last.key] > (err ? 45 : 0.95) ? -12 : 12)}" y="${y + 18}" text-anchor="${sp[last.key] > (err ? 45 : 0.95) ? 'end' : 'start'}">${err ? sp[last.key].toFixed(1) + '%' : sp[last.key].toFixed(3)}</text>`;
+    });
+    plot.innerHTML = plot.querySelector('title').outerHTML + plot.querySelector('desc').outerHTML + g + rows;
+    legend.innerHTML = series.map((se) => `<li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">${shapeSvg(se.shape, 7, 7, css(se.color), 5)}</svg>${se.label}</li>`).join('') + (err ? '' : '<li><svg width="14" height="14" aria-hidden="true"><line x1="7" x2="7" y1="0" y2="14" stroke="currentColor" stroke-width="2"/></svg>TLS reference</li>');
+    plot.querySelectorAll('.hit').forEach((h) => {
+      const show = () => { const r = h.getBoundingClientRect(), pr = plot.parentElement.getBoundingClientRect(); tip.textContent = h.dataset.tip; tip.style.left = Math.min(pr.width - 260, r.left - pr.left + 18) + 'px'; tip.style.top = (r.top - pr.top - 8) + 'px'; tip.style.opacity = 1; };
+      h.addEventListener('pointerenter', show); h.addEventListener('focus', show);
+      h.addEventListener('pointerleave', () => (tip.style.opacity = 0)); h.addEventListener('blur', () => (tip.style.opacity = 0));
+    });
+  };
+  document.getElementById('laiTable').innerHTML = '<thead><tr><th>Specimen</th><th>TLS</th><th>Unscaled</th><th>Aligned</th><th>Post-processed</th><th>Err. aligned</th><th>Err. post</th><th>F-score @5 cm</th></tr></thead><tbody>' +
+    LAI.specimens.map((s) => `<tr><td>${s.name}</td><td>${s.tls}</td><td>${s.unscaled}</td><td>${s.aligned}</td><td>${s.post}</td><td>${s.errA}%</td><td>${s.errP}%</td><td>${s.f}%</td></tr>`).join('') + '</tbody>';
+  document.querySelectorAll('#laiChart [data-view]').forEach((b) => b.addEventListener('click', () => {
+    laiView = b.dataset.view; document.querySelectorAll('#laiChart [data-view]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); drawLai();
+  }));
+  drawLai(); hooks.push(drawLai);
+
+  /* ================= EXHIBIT II — the 64 × 86 input tensor ================= */
+  const tensor = document.getElementById('tensor'), tc = tensor.querySelector('canvas'), cellOut = tensor.querySelector('[data-cell]');
+  let tgeo = null, hi = null;
+  const drawTensor = () => {
+    const r = tensor.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    if (!r.width) return;
+    tc.width = r.width * dpr; tc.height = r.height * dpr;
+    const g = tc.getContext('2d'); g.scale(dpr, dpr);
+    const pad = 38, cw = (r.width - pad * 2) / 86, ch = (r.height - pad * 2) / 64;
+    g.strokeStyle = css('--rule-strong'); g.lineWidth = 0.5; g.globalAlpha = 0.5;
+    for (let i = 0; i <= 86; i++) { g.beginPath(); g.moveTo(pad + i * cw, pad); g.lineTo(pad + i * cw, pad + 64 * ch); g.stroke(); }
+    for (let j = 0; j <= 64; j++) { g.beginPath(); g.moveTo(pad, pad + j * ch); g.lineTo(pad + 86 * cw, pad + j * ch); g.stroke(); }
+    g.globalAlpha = 1;
+    if (hi) { g.fillStyle = css('--accent'); g.globalAlpha = 0.14; g.fillRect(pad, pad + (63 - hi[1]) * ch, 86 * cw, ch); g.fillRect(pad + hi[0] * cw, pad, cw, 64 * ch); g.globalAlpha = 1; g.fillRect(pad + hi[0] * cw, pad + (63 - hi[1]) * ch, cw, ch); }
+    g.fillStyle = css('--muted'); g.font = '11px "IBM Plex Mono", monospace';
+    g.fillText('time → 86 frames', pad, r.height - 13);
+    g.save(); g.translate(pad / 2 + 3, pad + 64 * ch); g.rotate(-Math.PI / 2); g.fillText('mel band → 64', 0, 0); g.restore();
+    tgeo = { pad, cw, ch };
+  };
+  drawTensor(); new ResizeObserver(drawTensor).observe(tensor); hooks.push(drawTensor);
+  tensor.tabIndex = 0;
+  const setCell = (i, j) => { hi = [i, j]; drawTensor(); cellOut.textContent = `frame ${i + 1} / 86 · band ${j + 1} / 64`; };
+  tensor.addEventListener('pointermove', (e) => { const r = tensor.getBoundingClientRect(); const i = Math.floor((e.clientX - r.left - tgeo.pad) / tgeo.cw), j = 63 - Math.floor((e.clientY - r.top - tgeo.pad) / tgeo.ch); if (i >= 0 && i < 86 && j >= 0 && j < 64) setCell(i, j); });
+  tensor.addEventListener('keydown', (e) => { const [i, j] = hi || [0, 0]; const d = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (d) { e.preventDefault(); setCell(Math.max(0, Math.min(85, i + d[0])), Math.max(0, Math.min(63, j + d[1]))); } });
+
+  /* ================= EXHIBIT III — comparison slider ================= */
+  const cmp = document.getElementById('compare');
+  cmp.querySelector('input').addEventListener('input', (e) => cmp.style.setProperty('--split', e.target.value + '%'));
+
+  /* ================= EXHIBIT IV — RGB vs class (Canvas 2D; no extra WebGL context) ================= */
+  const annot = document.getElementById('annot'), ac = annot.querySelector('canvas');
+  const site = S.scanSite({ seed: 12, groundPoints: 26000, trees: [[-2.4, -1.2, 1.0], [1.8, -2.1, 0.9], [3.0, 1.0, 1.1]], structures: [[-0.4, 2.6, 2.6, 0.8, 1.2]], rocks: [[0.9, 0.2, 0.35]] });
+  let annotMode = 'cls';
+  const drawAnnot = () => {
+    const r = annot.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    if (!r.width) return;
+    ac.width = r.width * dpr; ac.height = r.height * dpr;
+    const g = ac.getContext('2d'); g.scale(dpr, dpr);
+    const classCol = ['#9C9182', '#4E8F6A', '#5B7FA6', '#C2643F']; // ground, vegetation, structure, rock (labelled below in production)
+    const rgbCol = (c, h) => c === 1 ? `rgb(${60 + h * 40},${100 + h * 60},${55})` : c === 0 ? 'rgb(150,140,120)' : c === 2 ? 'rgb(170,165,158)' : 'rgb(120,110,100)';
+    // oblique projection of the 3D sample
+    const cx = r.width / 2, cy = r.height * 0.62, sc = Math.min(r.width / 15, r.height / 7);
+    for (let i = 0; i < site.count; i += 1) {
+      const x = site.position[i * 3], y = site.position[i * 3 + 1], z = site.position[i * 3 + 2];
+      const px = cx + (x - z * 0.55) * sc, py = cy - y * sc + z * 0.32 * sc;
+      const c = site.cls[i];
+      g.fillStyle = annotMode === 'cls' ? classCol[c] : rgbCol(c, Math.min(1, y / 2.4));
+      g.fillRect(px, py, 1.4, 1.4);
+    }
+  };
+  drawAnnot(); new ResizeObserver(drawAnnot).observe(annot);
+  document.querySelectorAll('#ex-pc [data-mode]').forEach((b) => b.addEventListener('click', () => { annotMode = b.dataset.mode; document.querySelectorAll('#ex-pc [data-mode]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); drawAnnot(); }));
+
+  /* ================= CAPABILITY MATRIX (résumé ● · repository ○) ================= */
+  const COLS = [['chirp', 'C.H.I.R.P.'], ['yolo', 'Street detection'], ['pc', 'PC annotation'], ['lai', 'LAI / 3DGS research'], ['gen', 'Genomics research']];
+  const SKILLS = [
+    ['Languages', [['Python', { chirp: 'r', pc: 'r', gen: 'r', lai: 'o' }], ['R', { gen: 'r' }], ['Bash', { gen: 'r', lai: 'o' }], ['LaTeX', { lai: 'o' }]]],
+    ['Learning', [['PyTorch', { chirp: 'r', yolo: 'r', lai: 'o' }], ['TensorFlow Lite · INT8', { chirp: 'r' }], ['YOLOv8 · custom losses', { yolo: 'r' }]]],
+    ['3D & spatial', [['LiDAR · TLS', { pc: 'r', lai: 'r' }], ['3D Gaussian Splatting', { lai: 'r' }], ['Open3D · ICP', { lai: 'o' }], ['COLMAP', { lai: 'o' }]]],
+    ['Systems', [['CUDA', { lai: 'o' }], ['ESP32', { chirp: 'r' }], ['Linux', { gen: 'r' }]]],
+    ['Genomics', [['UCSC Genome Browser · BEDTools', { gen: 'r' }]]],
+  ];
+  const mt = document.getElementById('matrix');
+  mt.insertAdjacentHTML('beforeend', `<thead><tr><th scope="col" style="text-align:left">Skill</th>${COLS.map(([k, n]) => `<th scope="col" data-col="${k}">${n}</th>`).join('')}</tr></thead>`);
+  const tb = document.createElement('tbody');
+  SKILLS.forEach(([group, rows]) => {
+    tb.insertAdjacentHTML('beforeend', `<tr class="group"><th colspan="${COLS.length + 1}" scope="colgroup">${group}</th></tr>`);
+    rows.forEach(([skill, marks]) => tb.insertAdjacentHTML('beforeend', `<tr><th scope="row">${skill}</th>${COLS.map(([k, n]) => `<td data-col="${k}">${marks[k] ? `<span class="mark${marks[k] === 'o' ? ' repo' : ''}" role="img" aria-label="${skill} used in ${n} (${marks[k] === 'o' ? 'public repository' : 'résumé'})"></span>` : ''}</td>`).join('')}</tr>`));
+  });
+  mt.appendChild(tb);
+  mt.addEventListener('pointerover', (e) => { const c = e.target.closest('[data-col]')?.dataset.col; mt.querySelectorAll('[data-col]').forEach((x) => x.classList.toggle('hl', !!c && x.dataset.col === c)); });
+  mt.addEventListener('pointerleave', () => mt.querySelectorAll('.hl').forEach((x) => x.classList.remove('hl')));
+  document.getElementById('toolkit').textContent = 'Also in the toolkit, not yet tied to a listed project: C++ · SQL · scikit-learn · OpenCV · NumPy · pandas · Git · Power BI';
+
+  /* ================= THE DARKROOM — scene registry (one renderer at a time) ================= */
+  const SPARK_URL = 'https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@2.4.0/dist/spark.module.min.js';
+  const proj = document.getElementById('projection'), ctl = document.getElementById('sceneCtl'), about = document.getElementById('sceneAbout'), tabs = document.getElementById('sceneTabs');
+  const overlay = el('<div class="overlay"></div>'); // messages and buttons sit above the canvas, never replacing it
+  proj.appendChild(overlay);
+  const CLASS_PAL = ['#9C9182', '#4E8F6A', '#8FB3D9', '#E07A52']; // ground, vegetation, structure, rock: Okabe–Ito-inspired, readable on the darkroom plate
+  const MAGMA_UP = S.MAGMA, CIV = ['#24407a', '#2f4a78', '#3b496c', '#575d6d', '#707173', '#8a8678', '#a59c74', '#c3b369', '#fee838'];
+
+  const btn = (label, on, fn, pressed) => { const b = el(`<button type="button"${pressed !== undefined ? ` aria-pressed="${pressed}"` : ''}>${label}</button>`); b.addEventListener('click', () => fn(b)); return b; };
+  const seg = (label, opts, pick) => { const w = el(`<div><span class="label" style="color:var(--plate-muted)">${label}</span><div class="row" role="group" aria-label="${label}"></div></div>`); const row = w.querySelector('.row'); opts.forEach(([l, v], i) => row.appendChild(btn(l, null, (b) => { row.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); pick(v); }, i === 0))); return w; };
+  const slider = (label, min, max, step, val, fn) => { const l = el(`<label>${label}<input type="range" min="${min}" max="${max}" step="${step}" value="${val}"></label>`); l.querySelector('input').addEventListener('input', (e) => fn(Number(e.target.value))); return l; };
+  const common = (v, extra = {}) => {
+    const row = el('<div class="row"></div>');
+    row.append(
+      btn('Reset view', null, () => v.resetView()),
+      btn('Auto-rotate', null, (b) => { const on = b.getAttribute('aria-pressed') !== 'true'; v.setAutoRotate(on); b.setAttribute('aria-pressed', String(on)); }, v.isSpinning()),
+      btn(extra.pauseLabel || 'Pause', null, (b) => { const on = !v.isPaused(); v.setPaused(on); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Resume' : (extra.pauseLabel || 'Pause'); }, false),
+      btn('Fullscreen', null, () => proj.requestFullscreen?.()),
+    );
+    return row;
+  };
+  const pointsControls = (v, mat, pts, base) => [
+    slider('Point size', 0.4, 2.5, 0.1, 1, (x) => { mat.uniforms.uSize.value = base * x; v.invalidate(); }),
+    slider('Density', 0.1, 1, 0.05, 1, (x) => { pts.geometry.setDrawRange(0, Math.max(1, Math.floor(pts.userData.count * x))); v.invalidate(); }),
+  ];
+  const wallLabel = (r) => `<h3>Now showing</h3><p style="font:400 1.35rem/1.15 var(--serif)">${r.name} <span class="kind ${r.kind}">${r.kind}</span></p><p>${r.about}</p><dl>${Object.entries(r.meta).map(([k, val]) => `<dt>${k}</dt><dd>${val}</dd>`).join('')}</dl>`;
+
+  const REGISTRY = [
+    { id: 'lidar', name: 'Terrestrial LiDAR', kind: 'measured', status: 'awaiting-data',
+      about: 'A web-ready sample of a GeoAI4Cities Lab TLS scan. Colour modes appear only for attributes the file contains.',
+      meta: { Source: 'GeoAI4Cities Lab, IISER Bhopal', Format: 'quantised binary, levels of detail', Attributes: 'RGB · height · intensity · class (if present)' },
+      mount() { overlay.innerHTML = '<div class="await"><b>Awaiting the converted scan</b>The ingestion pipeline is ready to run on the lab files. Until then this scene is hidden in production.</div>'; } },
+    { id: 'splat', name: 'Gaussian splats', kind: 'procedural', status: 'test',
+      about: 'A renderer test: about 35,000 procedurally placed Gaussians (flattened leaf discs, bark, ground) drawn by Spark, a dedicated splat renderer. It will hold a real reconstruction from the LAI study.',
+      meta: { Renderer: 'Spark 2.4 (MIT), sorted per frame', Source: 'procedural, not a reconstruction', Next: 'SOG or SPZ export of a lab scene' },
+      async mount(v) {
+        overlay.insertAdjacentHTML('beforeend', '<div class="loading" id="splatLoading">loading the splat renderer (≈ 2.9 MB, once)…</div>');
+        const { SparkRenderer, SplatMesh } = await import(SPARK_URL);
+        const data = S.splatTree({ seed: 17 });
+        const spark = new SparkRenderer({ renderer: v.renderer, maxStdDev: Math.sqrt(8) });
+        v.scene.add(spark);
+        const c = new THREE.Vector3(), sc = new THREE.Vector3(), q = new THREE.Quaternion(), col = new THREE.Color();
+        const mesh = new SplatMesh({ constructSplats: (sp) => { for (let i = 0; i < data.count; i++) { c.fromArray(data.center, i * 3); sc.fromArray(data.scale, i * 3); q.fromArray(data.quat, i * 4); col.setRGB(data.color[i * 3], data.color[i * 3 + 1], data.color[i * 3 + 2]); sp.pushSplat(c, sc, q, data.opacity[i], col); } } });
+        mesh.position.y = -1.3;
+        v.root.add(mesh);
+        await mesh.initialized;
+        document.getElementById('splatLoading')?.remove();
+        // centres view: the same Gaussians as plain points, for comparison
+        const mat = v.material({ uSize: { value: 0.02 }, uMode: { value: 2 } });
+        const centres = v.points({ position: data.center, rgb: data.color }, mat); centres.position.y = -1.3; centres.visible = false;
+        v.setContinuous(true);
+        const quality = slider('Quality (splat extent)', 2, 3, 0.1, Math.sqrt(8), (x) => { spark.maxStdDev = x; v.invalidate(); });
+        ctl.append(seg('Representation', [['Gaussians', 'g'], ['Centres only', 'c']], (m) => { mesh.visible = m === 'g'; centres.visible = m === 'c'; quality.style.display = m === 'g' ? '' : 'none'; v.invalidate(); }), quality, common(v));
+        return () => { v.root.remove(mesh); mesh.dispose(); v.root.remove(centres); centres.geometry.dispose(); centres.material.dispose(); v.scene.remove(spark); spark.dispose?.(); v.setContinuous(false); };
+      } },
+    { id: 'terrain', name: 'Terrain', kind: 'procedural', status: 'ready',
+      about: 'A fractal-noise height field, sampled as 78,400 points, with contour lines. Generated, not measured.',
+      meta: { Source: 'procedural (value-noise fBm)', Colour: 'elevation, magma map' },
+      mount(v) {
+        const t = S.shuffled(S.terrain({ seed: 23, side: 280 }), { position: 3, height: 1 }, 7);
+        const mat = v.material({ uSize: { value: 0.03 }, uMode: { value: 1 }, uContours: { value: 12 } });
+        const pts = v.points({ position: t.position, val: t.height }, mat); pts.userData.count = t.count;
+        v.setRamp(mat, MAGMA_UP); v.setVec(mat.uniforms.uContourCol, '#ECE6DB'); v.setVec(mat.uniforms.uInk, '#ECE6DB'); v.setVec(mat.uniforms.uBg, '#121110'); mat.uniforms.uFog.value.set(12, 26);
+        ctl.append(seg('Colour', [['Elevation + contours', 'c'], ['Elevation', 'e'], ['Plain', 'p']], (m) => { mat.uniforms.uMode.value = m === 'p' ? 3 : 1; mat.uniforms.uContours.value = m === 'c' ? 12 : 0; v.invalidate(); }), ...pointsControls(v, mat, pts, 0.03), common(v));
+      } },
+    { id: 'scan', name: 'Virtual scanner', kind: 'illustrative', status: 'ready',
+      about: 'An idealised 360° sweep with angular-buffer occlusion. The shadows behind trees are why real surveys scan from several positions. Not a physical sensor model.',
+      meta: { Source: 'procedural site + simulated sweep', Classes: 'ground · vegetation · structure · rock' },
+      mount(v) {
+        const raw = S.scanSite({ seed: 9 });
+        const val = new Float32Array(raw.count); for (let i = 0; i < raw.count; i++) val[i] = raw.range[i] / raw.maxRange;
+        const s = S.shuffled(Object.assign({}, raw, { val }), { position: 3, cls: 1, azimuth: 1, val: 1 }, 9);
+        const mat = v.material({ uSize: { value: 0.028 }, uMode: { value: 0 }, uScanOn: { value: 1 }, uScan: { value: -Math.PI } });
+        const pts = v.points({ position: s.position, cls: s.cls, az: s.azimuth, val: s.val }, mat); pts.userData.count = s.count;
+        v.setPal(mat, CLASS_PAL); v.setRamp(mat, CIV.slice().reverse()); v.setVec(mat.uniforms.uGlowCol, '#FF7A5C'); v.setVec(mat.uniforms.uBg, '#121110'); mat.uniforms.uFog.value.set(12, 26);
+        let sweep = still ? Math.PI : -Math.PI, speed = 1.1;
+        mat.uniforms.uScan.value = sweep;
+        v.onFrame((t, dt) => { if (sweep >= Math.PI) return false; sweep = Math.min(Math.PI, sweep + dt * speed); mat.uniforms.uScan.value = sweep; return true; });
+        const legend = el(`<ul class="legend">${['ground', 'vegetation', 'structure', 'rock'].map((l, i) => `<li><i style="background:${CLASS_PAL[i]}"></i>${l}</li>`).join('')}</ul>`);
+        ctl.append(seg('Colour', [['Semantic class', 0], ['Range from scanner', 1]], (m) => { mat.uniforms.uMode.value = m; legend.hidden = m !== 0; v.invalidate(); }), legend,
+          slider('Sweep speed', 0.3, 3, 0.1, 1.1, (x) => (speed = x)), btn('Rescan', null, () => { sweep = -Math.PI; v.invalidate(); }), ...pointsControls(v, mat, pts, 0.028), common(v, { pauseLabel: 'Pause sweep' }));
+      } },
+  ];
+
+  // One renderer (one WebGL context) serves every scene; switching swaps contents and disposes GPU resources.
+  let viewer = null, cleanup = null, token = 0;
+  REGISTRY.forEach((r, i) => tabs.appendChild(el(`<li role="presentation"><button role="tab" type="button" id="tab-${r.id}" aria-selected="false" data-id="${r.id}"><span class="n">0${i + 1} · ${r.kind}</span><span class="t">${r.name}</span><span class="s">${r.status === 'awaiting-data' ? 'awaiting dataset' : r.status === 'test' ? 'renderer test' : 'ready'}</span></button></li>`)));
+  const ensureViewer = () => viewer || (viewer = V.create(THREE, proj, { mode: 'orbit', OrbitControls, target: [0, 0.3, 0], distance: 15.5, autoRotate: 0.06, label: 'Spatial playground: interactive 3D scene. Press Explore to orbit.' }));
+  const open = async (id) => {
+    const my = ++token;
+    try { cleanup?.(); } catch (e) { console.error(e); }
+    cleanup = null;
+    overlay.innerHTML = ''; ctl.innerHTML = '';
+    const r = REGISTRY.find((x) => x.id === id);
+    tabs.querySelectorAll('[role=tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.id === id)));
+    about.innerHTML = wallLabel(r);
+    viewer?.clearScene();
+    if (r.status === 'awaiting-data') {
+      if (viewer) viewer.canvas.style.visibility = 'hidden';
+      r.mount();
+      ctl.innerHTML = '<p style="margin:0;color:var(--plate-muted)">Controls appear once data is loaded.</p>';
+      return;
+    }
+    const v = ensureViewer();
+    if (!v) { overlay.innerHTML = '<div class="await"><b>3D is unavailable here</b>This browser could not start WebGL. A still image will stand in for each scene in production.</div>'; return; }
+    v.canvas.style.visibility = '';
+    v.configure({ distance: id === 'splat' ? 9.5 : 15.5, target: [0, 0.3, 0], autoRotate: 0.06 });
+    overlay.appendChild(el('<span class="hint">idle preview</span>'));
+    try {
+      const c = await r.mount(v);
+      if (my !== token) { c?.(); return; } // the visitor switched scenes while this one was loading
+      cleanup = c;
+    } catch (err) { console.error(err); overlay.insertAdjacentHTML('beforeend', '<div class="await"><b>This scene failed to load</b>Check the connection and try again.</div>'); return; }
+    const go = el('<button class="engage" type="button" data-viewer-keepalive>Explore: drag to orbit, scroll to zoom</button>');
+    go.addEventListener('click', () => v.setActive(true)); overlay.appendChild(go);
+  };
+  tabs.addEventListener('click', (e) => { const b = e.target.closest('[role=tab]'); if (b) open(b.dataset.id); });
+  tabs.addEventListener('keydown', (e) => { const list = [...tabs.querySelectorAll('[role=tab]')], i = list.indexOf(document.activeElement); if (i < 0) return; const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const n = list[(i + d + list.length) % list.length]; n.focus(); open(n.dataset.id); } });
+  const lazy = new IntersectionObserver(([e]) => { if (e.isIntersecting) { lazy.disconnect(); open(new URLSearchParams(location.search).get('scene') || 'scan'); } }, { rootMargin: '400px' });
+  lazy.observe(proj);
+</script>
+</body>
+</html>
