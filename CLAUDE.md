@@ -1,0 +1,36 @@
+# CLAUDE.md: working on Chirayu Sakarkar's portfolio
+
+Read before doing anything: **DEVELOPMENT_LOG.md** (newest entry first), then DEVELOPMENT_PLAN.md and CONTENT_PENDING.md. ARCHITECTURE.md and DESIGN_SYSTEM.md define how to build; CONTENT_GUIDE.md and ASSET_PIPELINE.md define content and data.
+
+## Non-negotiables
+
+- **Privacy:** never publish or commit the original résumé (`/Resume*.pdf` is git-ignored), the phone number, or any grades (CPI/CGPA, percentages, marks). Never add analytics or third-party runtime requests without the owner's approval.
+- **Truthfulness:** no invented facts, results, publications, photos or stock imagery. Unverified metrics and assets carry `status: pending` and must not render. Simulations and generated scenes are labelled "procedural" or "illustrative".
+- **Originality:** the reference site (Shailesh22290/mywebsite) has **no licence**. Study only; copy nothing; do not resemble it (Inter, Tailwind blues, dark-default slate theme, rounded shadowed cards, centred hero, coastal city skyline).
+- **Data:** originals never enter git. Only pipeline outputs in `public/data/` (after the sensitivity check) are committed. Credit "GeoAI4Cities Lab, IISER Bhopal".
+- **Deployment:** GitHub Pages deploys stay manual-only until the owner approves the public content.
+- **Do not re-ask** decisions recorded in DEVELOPMENT_LOG.md / CONTENT_PENDING.md §D.
+
+## Environment (Windows 11)
+
+- Node 24.22.3 at `C:\Program Files\nodejs` (if a tool shell does not see it, prefix `PATH`), npm 11, git 2.55, GitHub CLI 2.106 (needs `gh auth login` once), Python 3.14, Chrome and Edge installed.
+- Repo-local git identity: `Chirayu Sakarkar <158067103+Prowler0204@users.noreply.github.com>` (keeps the personal email out of public history).
+- Remote (once created): `https://github.com/Prowler0204/Prowler0204.github.io` → https://prowler0204.github.io/
+
+## Working on the prototypes (`explorations/`)
+
+- Serve with `python -m http.server 8765` in `explorations/` (pages also open from disk).
+- Test hooks in `d-depth-of-field.html`: `?theme=dark|light`, `?scene=lidar|splat|terrain|scan`, `?only=<section ids, comma-separated>`.
+- Visual QA: headless Chrome with `--use-angle=swiftshader --enable-unsafe-swiftshader --virtual-time-budget=…`. The window cannot go below ~500 px wide (use a ≥ 600 px window for mobile layouts), and screenshots taller than ~10,000 px tile/repeat (capture sections with `?only=`). Spark needs a real GPU or long real-time waits; `--use-angle=d3d11` headless caused context losses on this machine's Intel GPU.
+
+## Engineering rules learned the hard way
+
+- Never call `renderer.forceContextLoss()` on scene switches: Chrome blocks WebGL for the page after repeated losses. Reuse one context; dispose geometries and materials.
+- `flat` is a reserved word in GLSL ES 3.00; don't name attributes `flat`.
+- Spark colours are passed raw (no sRGB→linear conversion); add `SparkRenderer` to the scene; await `mesh.initialized`.
+- Shuffle point arrays once, so density control is `setDrawRange`.
+- Render on demand; pause off-screen; reduced motion means final states with no glides.
+
+## Commit style
+
+Imperative subject ≤ 72 chars, a body explaining why, on a feature branch; end with the attribution trailer the session specifies.

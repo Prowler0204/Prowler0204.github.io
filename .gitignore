@@ -1,0 +1,57 @@
+# ---------------------------------------------------------------------------
+# PRIVATE MATERIAL: must never be committed (this repository is public)
+# ---------------------------------------------------------------------------
+# Original résumé and any PDF dropped at the repo root (it contains a phone number and grades).
+# The sanitised public résumé goes in public/resume/ only after the owner approves it.
+/Resume*.pdf
+/*.pdf
+/private/
+# Raw research data. Keep originals outside the repo or in these ignored folders.
+/research-raw/
+/data/raw/
+/data/work/
+*.las
+*.laz
+*.e57
+*.fls
+*.pcd
+*.ply
+*.splat
+*.ksplat
+# Web-ready outputs from the asset pipeline are committed deliberately via public/data/ (see ASSET_PIPELINE.md)
+!/public/data/**
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+.claude/settings.local.json
+
+# ---------------------------------------------------------------------------
+# Tooling output
+# ---------------------------------------------------------------------------
+node_modules/
+dist/
+.astro/
+.cache/
+playwright-report/
+test-results/
+coverage/
+blob-report/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+.vscode/*
+!.vscode/extensions.json
