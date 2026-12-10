@@ -17,6 +17,11 @@ Read before doing anything: **DEVELOPMENT_LOG.md** (newest entry first), then DE
 - Repo-local git identity: `Chirayu Sakarkar <158067103+Prowler0204@users.noreply.github.com>` (keeps the personal email out of public history).
 - Remote: `origin` = `https://github.com/Prowler0204/Prowler0204.github.io` (public, created 2026-12-10). **Pages is set to the "GitHub Actions" source with no deploy workflow, so nothing is published** (https://prowler0204.github.io/ returns 404). Do not add a deploy workflow that runs on push until the owner approves the public content.
 
+## Validation spike (`spike/`, branch `setup/validation-spike`)
+
+- Not the production site; it proves the stack (ARCHITECTURE §9). `cd spike && npm ci --ignore-scripts` (no dependency needs an install script), then `npm run check`, `npm test`, `npm run build`, `npm run preview`, and `node tests/e2e/smoke.mjs [--headless] [--idle=<s>]` against the preview server.
+- Code in `spike/src/lib/spatial/` (scheduler, loss guard, viewer, adapters) is the starting point for P4 and moves to `src/lib/spatial/` with the scaffold.
+
 ## Working on the prototypes (`explorations/`)
 
 - Serve with `python -m http.server 8765` in `explorations/` (pages also open from disk).
@@ -31,6 +36,9 @@ Read before doing anything: **DEVELOPMENT_LOG.md** (newest entry first), then DE
 - Spark colours are passed raw (no sRGB→linear conversion); add `SparkRenderer` to the scene; await `mesh.initialized`.
 - Shuffle point arrays once, so density control is `setDrawRange`.
 - Render on demand; pause off-screen; reduced motion means final states with no glides.
+- GPU tests on Windows: a covered or sleeping headed window gets 1 Hz rAF while `document.hidden` stays false. Headed runs use `--disable-features=CalculateNativeWinOcclusion` and stay short. Long soaks run headless on the real GPU (`stress.mjs headless-gpu`). Always record the raw rAF rate next to render counts.
+- Run Astro through `scripts/astro.mjs` (the npm scripts do): it disables Astro's CLI telemetry without touching global settings.
+- Keep the CSP strict. Spark needs only `'wasm-unsafe-eval'` and `worker-src blob:`. Use Prism, not Shiki, for code blocks.
 
 ## Commit style
 

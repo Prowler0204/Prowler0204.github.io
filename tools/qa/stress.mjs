@@ -1,4 +1,4 @@
-﻿// WebGL reliability stress test for Direction D. Usage: node stress.mjs [headed|headless] [minutesIdle] [url]
+﻿// WebGL reliability stress test for Direction D. Usage: node stress.mjs [headed|headless-gpu|headless-sw] [minutesIdle] [url]
 // Records context creation/loss/restore, live context count, JS heap, and renderer.info when exposed via window.__qa.
 import { chromium } from 'playwright';
 
@@ -7,10 +7,16 @@ const idleMin = Number(process.argv[3] || 1);
 const url = process.argv[4] || 'http://127.0.0.1:8765/d-depth-of-field.html?qa=1';
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
-const browser = await chromium.launch({ channel: 'chrome', headless: mode !== 'headed', args: mode === 'headless-sw' ? ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'] : [] });
+const browser = await chromium.launch({ channel: 'chrome', headless: mode !== 'headed', args: mode === 'headless-sw' ? ['--enable-unsafe-swiftshader', '--use-angle=swiftshader']
+  // real GPU without a window: nothing to occlude, unaffected by display sleep (the most reliable soak mode)
+  : mode === 'headless-gpu' ? ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist']
+  // Headed on Windows, a covered window gets 1 Hz requestAnimationFrame while document.hidden stays false (native occlusion):
+  // the idle phases would then exercise almost nothing. Measured 2026-12-10. The rAF rate is logged in every snapshot.
+  : ['--disable-features=CalculateNativeWinOcclusion'] });
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 await ctx.addInitScript(() => {
   window.__gl = { created: 0, lost: 0, restored: 0, live: 0, events: [] };
+  window.__raf = 0; const rafLoop = () => { window.__raf++; requestAnimationFrame(rafLoop); }; requestAnimationFrame(rafLoop);
   const orig = HTMLCanvasElement.prototype.getContext;
   HTMLCanvasElement.prototype.getContext = function (...a) {
     const had = this.__hasGL;
@@ -33,13 +39,18 @@ page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
 const cdp = await ctx.newCDPSession(page);
 await cdp.send('Performance.enable');
 
+let lastRaf = null;
 const snap = async (label) => {
   const s = await page.evaluate(() => ({
+    raf: [window.__raf, performance.now()],
     gl: { created: __gl.created, lost: __gl.lost, restored: __gl.restored, live: __gl.live },
     heapMB: performance.memory ? +(performance.memory.usedJSHeapSize / 1048576).toFixed(1) : null,
     qa: window.__qa ? window.__qa.report() : null,
     ev: __gl.events.slice(-4), states: [...document.querySelectorAll('[data-state]')].map((n) => `${n.id || n.className}:${n.dataset.state}`),
   }));
+  // browser frames per second since the previous snapshot: ~display rate when healthy, ~1 when the browser throttles
+  s.rafPerSec = lastRaf ? +((s.raf[0] - lastRaf[0]) / ((s.raf[1] - lastRaf[1]) / 1000)).toFixed(1) : null;
+  lastRaf = s.raf; delete s.raf;
   log(label.padEnd(26), JSON.stringify(s));
   return s;
 };

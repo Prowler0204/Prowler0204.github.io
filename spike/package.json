@@ -1,0 +1,25 @@
+{
+  "name": "portfolio-validation-spike",
+  "private": true,
+  "type": "module",
+  "description": "Architecture validation spike (ARCHITECTURE.md §9). Not the production site.",
+  "scripts": {
+    "dev": "node scripts/astro.mjs dev",
+    "build": "node scripts/astro.mjs build",
+    "preview": "node scripts/astro.mjs preview --port 4321",
+    "check": "node scripts/astro.mjs check",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@sparkjsdev/spark": "2.4.0",
+    "astro": "7.4.14",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/three": "0.187.0",
+    "playwright": "1.65.2",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

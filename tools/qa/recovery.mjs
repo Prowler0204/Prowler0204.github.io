@@ -1,7 +1,7 @@
 // Forced context-loss recovery test (headed, real GPU). Uses WEBGL_lose_context to simulate a GPU reset.
 import { chromium } from 'playwright';
 const base = 'http://127.0.0.1:8765/d-depth-of-field.html?qa=1';
-const browser = await chromium.launch({ channel: 'chrome', headless: false });
+const browser = await chromium.launch({ channel: 'chrome', headless: false, args: ['--disable-features=CalculateNativeWinOcclusion'] /* see README: occluded windows get 1 Hz rAF */ });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 const errs = [];
 page.on('pageerror', (e) => errs.push(e.message));

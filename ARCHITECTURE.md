@@ -1,18 +1,18 @@
 # Architecture (Phase 2)
 
-Status: **proposed and partly validated** (2026-11-28). The production code has not been written yet; the Direction D prototype (`explorations/`) exercises the rendering design.
+Status: **validated by the spike** (2026-12-10, section 9). The production code has not been written yet; the Direction D prototype (`explorations/`) and the validation spike (`spike/`, branch `setup/validation-spike`) exercise the rendering design.
 
 ## 1. Stack
 
 | Layer | Choice | Version checked (npm, 2026-11-28) | Why |
 |---|---|---|---|
 | Runtime | Node.js **24 LTS** | 24.22.3 installed | Owner-approved; satisfies Astro's `node >= 22.23.4` |
-| Site | **Astro**, static output | 7.4.13 | Ships HTML first; islands only where interactive; content collections with schemas; Markdown/MDX for the future blog |
-| Language | **TypeScript** | 7.0.2 latest. **Validate** Astro's type checking against TS 7 (the new native compiler); fall back to TS 5.x if `astro check` is not yet compatible | Typed content schemas, scene registry and renderer API |
+| Site | **Astro**, static output | 7.4.14 (spike, 2026-12-10) | Ships HTML first; islands only where interactive; content collections with schemas; Markdown/MDX for the future blog |
+| Language | **TypeScript** | **6.0.3 pinned.** 7.0.2 is the latest, but `@astrojs/check` 0.9.12 declares `typescript ^5 \|\| ^6`, so `astro check` does not support TS 7 yet. Revisit when the checker does | Typed content schemas, scene registry and renderer API |
 | 3D | **three.js** | 0.187.0 latest; prototypes use 0.180.0 | One renderer for points and procedural scenes; Spark plugs into it |
 | Splats | **Spark** `@sparkjsdev/spark` | 2.4.0, MIT, peer `three >= 0.180.0` | Real Gaussian splat renderer (PLY/SPZ/SPLAT/KSPLAT/SOG), sorting, LoD. **Verified rendering on a real GPU** in the prototype |
 | UI interactivity | Plain TypeScript modules (no React) | — | Imperative lifecycle control over WebGL; a smaller bundle; no framework needed for the controls |
-| Tests | Vitest (unit), Playwright (e2e and screenshots), axe-core (a11y) | 5.1.2 / 1.65.1 / 4.14.1 | |
+| Tests | Vitest (unit), Playwright (e2e and screenshots), axe-core (a11y) | 5.1.2 / 1.65.2 / 4.14.1 | |
 | Lint / format | ESLint, Prettier, `astro check` | 10.16 / 3.10 | |
 | Asset pipeline | Python 3.11+ (offline): laspy[lazrs], plyfile, numpy; PlayCanvas `splat-transform` for splats | — | Runs on the owner's machine; outputs only web-ready derivatives |
 
@@ -72,6 +72,8 @@ Exact versions are pinned in `package.json` and the lockfile once the Phase 3 sc
   1. On `webglcontextlost`: call `preventDefault()` (which asks the browser to restore the context), stop scheduling frames, and show the poster or a message.
   2. On `webglcontextrestored`: three.js re-creates its GL state and re-uploads buffers. The viewer calls `onRestore`, and the playground **re-mounts the current scene**, because Spark holds GPU state that three.js does not re-upload.
   3. If there is no restore within 4 s, or a canvas loses its context more than twice, **give up** for that page. The hero keeps its static fallback, the playground shows a message, and nothing retries automatically, so Chrome does not escalate to blocking WebGL for the origin.
+  4. A loss during a Spark sort readback produces an unhandled promise rejection with **no reason**. The cause: three's `probeAsync` (`three/src/utils.js`) calls `reject()` with no argument when `clientWaitSync` reports `WAIT_FAILED`, and Spark does not catch that readback promise. The viewer calls `preventDefault()` on exactly that case (reason `undefined`, while lost or within 2 s of the loss), so CI still sees every real error. Found by the spike's end-to-end test.
+  5. Re-mounting after a restore makes Spark delete GPU objects of the dead context. Chrome logs `INVALID_OPERATION: delete: object does not belong to this context` as warnings; they are harmless (no leak: textures and geometries return to their pre-loss counts).
 - **GPU sharing**:
   - The hero and the playground each pause when off-screen, so in practice at most one of them draws in any frame.
   - Both use `powerPreference: 'default'`, so dual-GPU laptops do not switch GPUs, and the device pixel ratio is capped.
@@ -131,7 +133,13 @@ To replace an asset, run the pipeline and change its `status`. No component need
 
 ## 8. Privacy and security
 
-No analytics or third-party requests at runtime (fonts, three.js and Spark are self-hosted from the build). The CSP is set via a meta tag. Image EXIF and GPS are stripped in the pipeline. Point-cloud georeferencing is removed (local coordinates only) unless the lab wants it published.
+No analytics or third-party requests at runtime (fonts, three.js and Spark are self-hosted from the build). Image EXIF and GPS are stripped in the pipeline. Point-cloud georeferencing is removed (local coordinates only) unless the lab wants it published.
+
+- **CSP** (validated in the spike): Astro's `security.csp` (stable since Astro 6) hashes Astro's own scripts and styles into a `<meta http-equiv="content-security-policy">`. The config adds `default-src 'self'`, `img-src 'self' data: blob:`, `connect-src 'self'`, `worker-src 'self' blob:`, `object-src 'none'`, `base-uri 'self'`, `form-action 'none'`, and `script-src 'self' 'wasm-unsafe-eval'`.
+  - Spark needs exactly two of these: `'wasm-unsafe-eval'` (it runs WebAssembly) and `worker-src blob:` (its sort worker is created from a blob URL).
+  - GitHub Pages cannot set response headers, so `frame-ancestors` (header-only) is unavailable. That is acceptable for a static portfolio.
+  - Markdown code uses **Prism**, not Shiki: Shiki writes inline styles, which the CSP forbids.
+- **Build tooling telemetry:** the Astro CLI sends anonymous usage telemetry by default. Every npm script runs Astro through `scripts/astro.mjs`, which sets `ASTRO_TELEMETRY_DISABLED=1`. No global setting is changed.
 
 ## 9. Validation spike (first task of Phase 3)
 
@@ -143,3 +151,11 @@ No analytics or third-party requests at runtime (fonts, three.js and Spark are s
    - end-to-end: a forced `WEBGL_lose_context` loss, then restore, leaves the scene re-mounted;
    - end-to-end: a third loss shows the fallback.
 5. Re-run the headed real-GPU stress harness against the production build: scrolling, 48 scene switches, theme and resize storms, then 6 minutes idle on the hero and 6 minutes idle on the playground.
+
+**Results (2026-12-10, `spike/` on branch `setup/validation-spike`):** steps 1–4 pass; step 5 belongs to the production build (P4) and its harness is ready.
+- TS 7 is not supported by `@astrojs/check` 0.9.12 (peer `^5 || ^6`), so TS 6.0.3 is pinned. `astro check` reports 0 errors.
+- One context holds points and Spark splats, with a single three instance (Spark's chunk imports three from the hero chunk) and pixels verified.
+- Budgets in gzip: initial JS 1.5 KB; hero chunk 134 KB; Spark 948 KB, lazy.
+- The strict CSP holds and there are no third-party requests.
+- Vitest 6/6 (mutation-tested). The end-to-end test passes 24/24 headed on the Intel UHD, including a 6-minute soak at a steady 48 renders/s against 143 browser rAF/s, forced-loss restore with re-mount, and give-up.
+- Details: DEVELOPMENT_LOG 2026-12-10 (afternoon).

@@ -1,7 +1,7 @@
 // Time every WebGL call on the real GPU (headed) to find the one that blocks. Usage: node glprof.mjs <url> [scroll]
 import { chromium } from 'playwright';
 const url = process.argv[2];
-const browser = await chromium.launch({ channel: 'chrome', headless: false });
+const browser = await chromium.launch({ channel: 'chrome', headless: false, args: ['--disable-features=CalculateNativeWinOcclusion'] /* see README: occluded windows get 1 Hz rAF */ });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 await page.addInitScript(() => {
   window.__prof = {};

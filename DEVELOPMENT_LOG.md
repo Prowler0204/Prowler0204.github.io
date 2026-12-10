@@ -4,6 +4,50 @@ Newest first. Each milestone records completed work, files changed, validation, 
 
 ---
 
+## 2026-12-10 (afternoon) · Architecture validation spike (ARCHITECTURE §9)
+
+### Completed
+- **Spike** in `spike/` on branch `setup/validation-spike`. It is not the production site and does not pre-empt the visual approval: it proves the stack, and its code is the starting point for P1/P4.
+  - Astro 7.4.14 static, TypeScript 6.0.3, three 0.187.0, Spark 2.4.0, Vitest 5.1.2, Playwright 1.65.2, all pinned exactly.
+- **Install scripts inspected before anything ran.**
+  - The only dependency that declares one is `fsevents`, macOS-only and not installed here.
+  - sharp 0.35 ships prebuilt `@img/*` binaries; Vite 8 uses rolldown/oxc native packages; Spark's scripts are build-time only.
+  - So `npm ci --ignore-scripts` is the documented install.
+- **Astro CLI telemetry is off.** Astro sends anonymous usage data by default. The npm scripts run Astro through `scripts/astro.mjs`, which sets `ASTRO_TELEMETRY_DISABLED=1`; no global setting is changed. Checked that `astro --version` (the only command run before the wrapper existed) returns before the telemetry hook.
+- **Rendering core ported to TypeScript** (`spike/src/lib/spatial/`):
+  - `scheduler.ts` (single pending rAF, 60 fps cap, visibility, halt and resume);
+  - `loss-guard.ts` (preventDefault, restore, give up on a 4 s timeout or on a third loss);
+  - `viewer.ts` (one persistent renderer, DPR cap, resize, IntersectionObserver and `visibilitychange` pause, `?qa=1` report);
+  - points and splat adapters; `stage.ts` (scene switching in one context, re-mount on restore).
+- **Smoke page:** poster first; the 3D chunk loads after first paint when the figure is visible; Spark is a second dynamic import; Save-Data keeps the poster.
+- **CSP** via Astro's `security.csp`, with Prism instead of Shiki (see ARCHITECTURE §8).
+
+### Results
+| Question (§9) | Result |
+|---|---|
+| `astro check` with TS 7 | **Not supported yet.** `@astrojs/check` 0.9.12 declares `typescript ^5 \|\| ^6`. TS 6.0.3 pinned: 0 errors, 0 warnings, 0 hints |
+| three + Spark in one context, bundled | Yes. Spark's chunk imports three from the hero chunk (**one three instance**); points and splats render in one canvas, with pixel coverage measured at 19.8 % and 37.2 % |
+| Budgets (§6, gzip) | Initial JS **1.5 KB** (≤ 30). Hero chunk, three + viewer + points, **134 KB** (≤ 180). Spark **948 KB** (2.7 MB raw), its own chunk, fetched only when the splat scene opens. HTML 1.7 KB |
+| Strict CSP | No violations. Spark needs exactly `'wasm-unsafe-eval'` and `worker-src blob:` |
+| Third-party requests | None |
+| Unit: scheduler invariant | 6/6 Vitest tests. A mutation test (removing the pending check) makes the invariant test fail, so it guards the 2026-11-28 bug |
+| End-to-end (headed, Intel UHD, `tests/e2e/smoke.mjs`) | **24/24.** 48 scene switches and 20 resizes: 0 losses, GPU memory flat (2 geometries, 3 textures, 2 programs). **6 min soak:** 47–48 renders/s every 10 s, with the browser at 142–143 rAF/s (144 Hz ÷ 3 under the 60 fps cap). Off-screen: 0 frames. Reduced motion: 0 idle frames. Forced loss on the splat scene: restored and re-mounted, pixels back, no leak. Third loss and an unrestored loss both fall back to the poster. Save-Data: no 3D fetched. No console errors |
+
+### Problems found and fixed
+- **An unhandled rejection with no reason on context loss.** three's `probeAsync` calls `reject()` with no argument when `clientWaitSync` reports `WAIT_FAILED`, and Spark leaves its sort-readback promise unhandled. A loss during a splat sort therefore logged `Uncaught (in promise) undefined`. The viewer now swallows exactly that case, so CI keeps seeing real errors (ARCHITECTURE §4).
+- **Headed soak tests were partly measuring a throttled browser.** On Windows, when the Chrome window is covered by another window, Chrome throttles `requestAnimationFrame` to **1 Hz** within seconds, while `document.hidden` stays false.
+  - Shown with an independent raw rAF counter: 1.0 rAF/s, and the viewer's renders tracked it exactly. So the scheduler was correct.
+  - With `--disable-features=CalculateNativeWinOcclusion`: 144 rAF/s and 48 renders/s for the whole run.
+  - The spike test, `stress.mjs`, `recovery.mjs`, `glprof.mjs` and `bisect.mjs` now launch with that flag. The soak checks compare renders with the raw rAF rate, so a throttled browser can no longer pass as healthy.
+  - The flag is not enough for long unattended runs. A 19-minute headed `stress.mjs` run with the flag still fell to 1 rAF/s for most phases (probably display sleep), so its 0 losses proved little.
+  - **Re-run of the 2026-11-28 prototype stress test** in a new `headless-gpu` mode (headless Chrome on the real Intel UHD, D3D11, no window): browser 118–142 rAF/s through every phase (50–86 during the theme and resize storms). Scrolling, interactions, 48 switches with Spark, 20 theme toggles, resize storm: **0 losses**. 6 min hero idle: 0 frames (correct, demand-driven). 6 min splat idle: 17,187 frames = **47.7 fps** under the cap, 0 losses. GPU memory flat (2 geometries, 3 textures, 2 programs before Spark; 9 textures with Spark mounted); heap 21–33 MB. The November conclusion holds, now with proof that the GPU was actually working.
+- `/favicon.ico` 404: the spike has a favicon (the production site will too).
+
+### Next
+Owner: final visual approval of D. Then P1 starts from the spike (config, CSP, `lib/spatial`, tests). The spike branch is not merged into `main` until then.
+
+---
+
 ## 2026-12-10 · GitHub repository live (not deployed), Direction D visual refinement
 
 ### Completed

@@ -1,0 +1,114 @@
+---
+/**
+ * Validation spike smoke page (ARCHITECTURE.md §9). Not the production site and not a design proposal:
+ * it exists to prove the stack (Astro 7 + TS + three 0.187 + Spark 2.4, one context, strict CSP, budgets).
+ */
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Validation spike · one context, points and splats</title>
+  </head>
+  <body>
+    <main>
+      <h1>Validation spike</h1>
+      <p class="lede">One WebGL context. A procedural points scene and a procedural Gaussian-splat scene swap inside it. Everything here is generated, not measured.</p>
+
+      <figure class="stage" id="stage">
+        <div class="poster" aria-hidden="true">
+          <span>static fallback</span>
+        </div>
+        <div class="host" id="host"></div>
+        <figcaption>
+          <div class="seg" role="group" aria-label="Scene">
+            <button type="button" data-scene="points" aria-pressed="true">Points</button>
+            <button type="button" data-scene="splats" aria-pressed="false">Gaussian splats</button>
+          </div>
+          <p id="status" role="status">The 3D view loads when this figure is on screen.</p>
+        </figcaption>
+      </figure>
+    </main>
+
+    <style>
+      :root {
+        color-scheme: light dark;
+        --ink: #1b1a17;
+        --paper: #f6f3ec;
+        --plate: #14131a;
+        --muted: #6a655c;
+        font-family: system-ui, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root { --ink: #ece7dc; --paper: #121116; --muted: #a29b8e; }
+      }
+      body { margin: 0; background: var(--paper); color: var(--ink); }
+      main { max-width: 64rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      h1 { font-weight: 500; letter-spacing: -0.01em; margin: 0 0 0.5rem; }
+      .lede { color: var(--muted); max-width: 46rem; margin: 0 0 1.5rem; }
+      .stage { margin: 0; display: grid; }
+      .stage > .poster, .stage > .host { grid-area: 1 / 1; aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden; }
+      .poster {
+        background: radial-gradient(120% 90% at 50% 70%, #3a2a5e 0%, var(--plate) 60%);
+        display: grid; place-items: end start; padding: 0.75rem 1rem;
+        color: #cfc8ff99; font: 0.75rem/1 ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase;
+      }
+      .host { position: relative; }
+      .stage.failed .host { display: none; }
+      figcaption { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; padding-top: 0.75rem; }
+      figcaption p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+      .seg { display: inline-flex; border: 1px solid currentColor; border-radius: 999px; overflow: hidden; }
+      .seg button { font: inherit; font-size: 0.85rem; padding: 0.4rem 0.9rem; border: 0; background: none; color: inherit; cursor: pointer; }
+      .seg button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+      .seg button:focus-visible { outline: 2px solid #e07a52; outline-offset: -2px; }
+    </style>
+
+    <script>
+      // Initial JS: only this. three.js and the viewer arrive by dynamic import once the stage is on screen
+      // after first paint; Spark is a second dynamic import inside that chunk, fetched only for the splat scene.
+      const stage = document.getElementById('stage')!;
+      const host = document.getElementById('host')!;
+      const status = document.getElementById('status')!;
+      const buttons = [...stage.querySelectorAll<HTMLButtonElement>('[data-scene]')];
+      const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+
+      const fail = (text: string) => {
+        stage.classList.add('failed');
+        buttons.forEach((b) => (b.disabled = true));
+        status.textContent = text;
+      };
+
+      async function boot() {
+        status.textContent = 'Loading the 3D view…';
+        try {
+          const { startStage } = await import('../lib/spatial/stage');
+          const stageApi = startStage({ host, status: (t) => (status.textContent = t), fail });
+          if (!stageApi) return;
+          buttons.forEach((b) =>
+            b.addEventListener('click', () => {
+              buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+              void stageApi.show(b.dataset.scene as 'points' | 'splats');
+            }),
+          );
+        } catch (err) {
+          console.error(err);
+          fail('The 3D view could not load, so the static image stays.');
+        }
+      }
+
+      if (saveData) {
+        fail('Data saver is on, so the 3D view is not loaded.');
+      } else {
+        const io = new IntersectionObserver((entries) => {
+          if (!entries.some((e) => e.isIntersecting)) return;
+          io.disconnect();
+          requestAnimationFrame(() => setTimeout(boot, 0)); // after first paint
+        }, { rootMargin: '400px 0px' });
+        io.observe(stage);
+      }
+    </script>
+  </body>
+</html>
