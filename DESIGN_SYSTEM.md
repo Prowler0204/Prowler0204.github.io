@@ -46,8 +46,15 @@ Scale (fluid `clamp`): xs 13 · sm 15 · md 17 px · lg 20–26 · xl 27–43 ·
 ## Layout
 
 - 12-column grid, max width 1440 px, gutter `clamp(1rem, 3.2vw, 2.75rem)`.
-- Section head pattern: label (3 cols) · title (6) · dek (3) over a 1 px ink rule.
-- Breakpoints: ≤ 1100 px (tablet: single-column hero, two-column details) and ≤ 760 px (mobile: Index dialog navigation, stacked hero subjects, 2 × 2 scene cards).
+- Section head pattern: label (3 cols) · title (6) · dek (3) over a 1 px ink rule. **Vary it deliberately**, so the page reads as a sequence of compositions rather than a journal's repeated heading:
+  - Notebook: large light serif year numerals (old-style figures) set against each entry; the current year is in the accent colour.
+  - Capabilities: a sticky side header (4 columns) beside the matrix (7 columns).
+  - Beyond the laboratory: the dark poster.
+  - Playground: the full-bleed darkroom.
+- Instrument views (Fig. 1, the C.H.I.R.P. spectrogram, the darkroom) share one material: the dark plate. That keeps them consistent in both themes and sets them apart from the editorial paper.
+- Breakpoints: ≤ 1100 px (tablet: single-column hero, two-column details) and ≤ 760 px (mobile: Index dialog navigation, stacked hero subjects, 2 × 2 scene cards, the evidence matrix as one block per skill).
+- Charts are drawn at the container's real width (not scaled-down SVG), so 11 px chart text stays 11 px on a phone; narrow layouts move labels above rows and use fewer ticks.
+- Empty asset slots stay modest: a hatched, dashed box at the size of the eventual asset's column, never a full-width empty panel.
 - Corners are square; elevation comes from rules and the dark plate, never shadows; no glassmorphism except the 8 px masthead blur.
 
 ## Motion
@@ -63,7 +70,7 @@ Signature motion: the Fig. 1 pipeline (once, ~6 s), the scroll-gauge needle and 
 
 ## Components (prototype names)
 
-Masthead + scale-bar gauge · Index dialog (mobile) · Fig. 1 plate (subject labels, representation stops) · section head · statement · dimension axis · exhibit (kicker, chips, title, sub, wall label, numbers, case-study disclosure, figure slots) · dot-plot chart (legend, view toggle, tooltip, data table) · pipeline strip · vitrine (tensor grid, comparison slider) · notebook entry · evidence matrix · certificate list · poster · darkroom (scene cards, projection, desk with wall label and controls) · colophon.
+Masthead + scale-bar gauge · Index dialog (mobile) · Fig. 1 plate (subject labels, representation stops) · section head · statement · dimension axis · exhibit (kicker, chips, title, sub, wall label, numbers, case-study disclosure, figure slots) · dot-plot chart (legend, view toggle, tooltip, data table) · pipeline strip · spectrogram vitrine (synthetic call, finer ↔ model-input resolution, hover/keyboard readout, play button) · loss lab (cross-entropy, focal and Poly-1 curves with a γ slider and a plain-language readout) · asset slot (hatched placeholder; the before/after slider appears once images are approved) · notebook entry · evidence matrix · certificate list · poster · darkroom (scene cards, projection, desk with wall label and controls) · colophon.
 
 ## Accessibility commitments
 

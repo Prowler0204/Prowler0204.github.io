@@ -13,9 +13,9 @@ Read before doing anything: **DEVELOPMENT_LOG.md** (newest entry first), then DE
 
 ## Environment (Windows 11)
 
-- Node 24.22.3 at `C:\Program Files\nodejs` (if a tool shell does not see it, prefix `PATH`), npm 11, git 2.55, GitHub CLI 2.106 (needs `gh auth login` once), Python 3.14, Chrome and Edge installed.
+- Node 24.22.3 at `C:\Program Files\nodejs` (if a tool shell does not see it, prefix `PATH`), npm 11, git 2.55, GitHub CLI 2.106 (authenticated as Prowler0204), Python 3.14, Chrome and Edge installed.
 - Repo-local git identity: `Chirayu Sakarkar <158067103+Prowler0204@users.noreply.github.com>` (keeps the personal email out of public history).
-- Remote (once created): `https://github.com/Prowler0204/Prowler0204.github.io` → https://prowler0204.github.io/
+- Remote: `origin` = `https://github.com/Prowler0204/Prowler0204.github.io` (public, created 2026-12-10). **Pages is set to the "GitHub Actions" source with no deploy workflow, so nothing is published** (https://prowler0204.github.io/ returns 404). Do not add a deploy workflow that runs on push until the owner approves the public content.
 
 ## Working on the prototypes (`explorations/`)
 

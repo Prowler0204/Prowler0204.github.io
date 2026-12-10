@@ -11,5 +11,7 @@ Setup (once, outside the repo or after P1 adds Playwright to devDependencies): `
 | `bisect.mjs bisect-variants.json` | Scroll jank per page variant (frame p50/p95, long tasks, losses) |
 | `glprof.mjs <url> [scroll]` | Times every WebGL call; a render count far above the frame count means the scheduler invariant is broken |
 | `overflow.mjs <url> [width]` | Elements wider than the viewport (headed, with a real scrollbar) |
+| `sections.mjs <url> <outDir> [width] [theme] [height]` | One screenshot per visible section (works with `?only=`), revealing scroll-in content first |
+| `element.mjs <url> <selector> <outPrefix> <widths> [theme] [actions]` | One element at several widths, optionally after `click:<selector>` or `hover-center` |
 
 Pass criteria: 0 losses in `stress.mjs`; scroll p95 ≤ 1 display frame + 1 ms with 0 long tasks; renders ≤ display refresh rate.

@@ -51,8 +51,8 @@ Hidden in production until supplied; labelled placeholders in prototypes. Config
 - Portrait photograph(s), ideally a well-lit photo on a plain background for the depth relief, plus casual photos.
 - Sanitised public résumé PDF (no phone number, no grades) for owner review.
 - GeoAI4Cities Lab LiDAR files (TLS) and Gaussian Splatting reconstructions (.ply / .spz / .sog).
-- C.H.I.R.P. recordings (owned or appropriately licensed), architecture diagram, memory profile.
-- Street-detection before/after images and per-class results.
+- C.H.I.R.P. recordings (owned or appropriately licensed), architecture diagram, memory profile. Until then the exhibit shows a **synthetic** call, generated in the page and labelled so. A real recording would replace it through the asset manifest, together with its real spectrogram and the actual pre-downsampling resolution (the "finer" 128 × 344 view is illustrative).
+- Street-detection before/after images and per-class results. Until then: a compact hatched slot; the loss explainer shows only standard formulas with illustrative parameters.
 - Annotated point-cloud sample (approved for publication).
 - Sports and debate photographs (own photos only); certificates if wanted.
 

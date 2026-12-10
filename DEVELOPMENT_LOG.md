@@ -4,6 +4,55 @@ Newest first. Each milestone records completed work, files changed, validation, 
 
 ---
 
+## 2026-12-10 · GitHub repository live (not deployed), Direction D visual refinement
+
+### Completed
+- **GitHub (approved; authentication done by the owner).**
+  - Checks before creating: the account is `Prowler0204`; `Prowler0204/Prowler0204.github.io` did not exist; history re-audited (3 commits, no-reply author only, no phone number, grades, personal email, keys or tokens, PDFs or raw data).
+  - Created the repository **empty and public**. **Before the first push**, set Pages to `build_type: workflow` (GitHub Actions source). A user-site repository would otherwise publish its default branch.
+  - Pushed `main`. Verified: remote head = local head; 0 Actions runs; no Pages builds; https://prowler0204.github.io/ returns **404**.
+  - Deployment stays off until the owner approves; there is no deploy workflow.
+- **Visual review** of D (headed Chrome, 1440 light and dark, 390 mobile; new `tools/qa/sections.mjs`) against the brief ("premium creative portfolio, not a journal; not text-heavy or dashboard-like"). Found:
+  - an empty spectrogram grid that read as broken;
+  - a full-width empty before/after slider;
+  - the Exhibit I chart unreadable on phones, with colliding labels;
+  - on mobile, the C.H.I.R.P. grid placed above its heading, a caption overlap and a metric overflowing;
+  - the skills matrix showing one of five project columns on mobile;
+  - the same section-head composition repeated seven times.
+- **Exhibit II (C.H.I.R.P.)** is now a **spectrogram vitrine** on the dark plate.
+  - It shows a *synthetic* bird call generated in the page: three falling whistles, a trill and a rising note, on a mel scale. It is labelled "synthetic call made in the page · not a campus recording".
+  - A toggle switches between a finer view (128 × 344, labelled illustrative) and the **64 × 86 model input**, with a crossfade. This shows the project's downsampling idea without inventing data.
+  - Hover or arrow keys give a per-cell readout in dB.
+  - **▶ Play the synthetic call** synthesises the same notes with WebAudio, only on a click, while a playhead follows.
+- **Exhibit III (street detection).** The empty slider is replaced by a **loss lab**:
+  - cross-entropy, focal and Poly-1 curves with a γ slider;
+  - a plain-language readout ("at 90 % confidence focal keeps 1 % of the loss…");
+  - a hover crosshair.
+  - It uses standard formulas (Lin 2017; Leng 2022) with illustrative parameters, stated as "not the tuned values of v9".
+  - The image slot is now a compact hatched placeholder; numbers moved beside the title.
+- **Exhibit I chart:** drawn at the container's real width (legible on phones; row labels above rows; fewer ticks); trailing value labels removed (values are in tooltips and the data table); the data table scrolls inside its box.
+- **Compositions:**
+  - Notebook entries carry large light serif year numerals (the current year in the accent colour).
+  - Capabilities has a sticky side header beside the matrix.
+  - On phones the matrix becomes one block per skill, listing every project that used it with its evidence mark.
+- **Small fixes:** C.H.I.R.P. order and overlap on tablet and phone; metric sizes; legend wrapping; "write to me" no longer orphans.
+- **Docs:** DESIGN_SYSTEM (composition variety, chart and slot rules, new components), REFERENCES (loss formulas, mel scale), CONTENT_PENDING (synthetic stand-ins), CLAUDE (remote and Pages guard), README status, tools/qa README (`sections.mjs`, `element.mjs`).
+
+### Validation performed (headed Chrome, Intel UHD)
+- Screenshots of the work, research and capabilities sections at 1440 light and dark and at 390 light and dark; the spectrogram at 1440, 700 and 390, in both resolutions, with hover; the loss lab at 1440 and 390 in dark. No page errors.
+- Hover readout verified at 1440 (frame 35/86 · band 40/64 · −6 dB).
+- Regressions all pass:
+  - `recovery.mjs`: restore, re-mount and give-up all work.
+  - Scroll jank: p50 6.9 ms, p95 7.1 ms, 0 context losses.
+  - `stress.mjs`: exit 0, 0 losses.
+  - `overflow.mjs` at 1440, 1024, 700 and 390: no page overflow (the clipped ruler tick is expected).
+- Not checked: listening to the synthetic call on speakers (the WebAudio graph runs without errors); Firefox and Safari; screen readers.
+
+### Next
+The owner's final visual approval of D (now with the refinements). Then P1: scaffold and validation spike.
+
+---
+
 ## 2026-11-28 (evening) · WebGL reliability root cause, results discrepancy, asset workflow, production plan
 
 ### Owner direction recorded (do not re-ask)

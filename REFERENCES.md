@@ -56,6 +56,15 @@ The reference's visual identity is to be avoided: Inter, Tailwind blues (`#3b82f
 | [Motion](https://github.com/motiondivision/motion) | MIT | Animation library. | Only if CSS and IntersectionObserver prove insufficient. |
 | GSAP | GSAP "no-charge" standard licence (not OSI open source) | Free since 2025 but with licence conditions. | Avoid; not needed. |
 
+## Methods illustrated on the site (standard formulas, not the owner's results)
+
+- **Focal loss**: Lin, Goyal, Girshick, He & Dollár (2017), "Focal Loss for Dense Object Detection", *ICCV*. FL(p) = −(1 − p)^γ log p.
+- **PolyLoss**: Leng et al. (2022), "PolyLoss: A Polynomial Expansion Perspective of Classification Loss Functions", *ICLR*. Poly-1 = CE + ε(1 − p).
+- **Quality Focal Loss**: Li et al. (2020), "Generalized Focal Loss", *NeurIPS*. It extends the focal term to continuous, IoU-aware targets.
+- **Mel scale**: m = 2595 log₁₀(1 + f / 700). Used for the synthetic spectrogram; the call itself is generated in the page (sine sweeps with a quiet second harmonic) and is not a recording.
+
+The loss lab uses illustrative parameters (γ adjustable, ε = 1), **not** the tuned values of the owner's PerformanceGuidedHybridLoss v9.
+
 ## Colour science and type
 
 - **cividis** colormap: Nuñez, Anderton & Renslow (2018), *PLOS ONE* 13(7): e0199239. Perceptually uniform and optimised for colour-vision deficiency. Stops taken from matplotlib's implementation.

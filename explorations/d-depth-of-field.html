@@ -166,9 +166,9 @@
   .wall dt { color: var(--muted); font: 400 .78rem/1.6 var(--mono); text-transform: uppercase; letter-spacing: .04em; }
   .wall dd { margin: 0; }
   .wall p { margin: 0 0 .9rem; }
-  .numbers { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 clamp(1.2rem, 3vw, 2.6rem); margin: 0 0 1.2rem; }
+  .numbers { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 clamp(1rem, 2.2vw, 2.2rem); margin: 0 0 1.2rem; }
   .numbers div { border-top: 1px solid var(--ink); padding-top: .45rem; }
-  .numbers strong { display: block; white-space: nowrap; font: 380 clamp(1.9rem, 1.4rem + 1.4vw, 2.9rem)/1 var(--serif); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .numbers strong { display: block; white-space: nowrap; font: 380 clamp(1.65rem, 1.1rem + 1.2vw, 2.6rem)/1 var(--serif); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
   .numbers span { font-size: var(--t-xs); color: var(--muted); }
   .more { font: 500 var(--t-sm) var(--sans); background: none; border: 0; border-bottom: 1px solid currentColor; padding: .15rem 0; color: var(--ink); cursor: pointer; display: inline-flex; gap: .45rem; }
   .more:hover { color: var(--accent); }
@@ -191,6 +191,7 @@
   .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
   .legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; list-style: none; margin: 0; padding: 0; font: 400 .74rem var(--mono); color: var(--muted); }
   .legend svg { vertical-align: -2px; margin-right: .3rem; }
+  .legend li { white-space: nowrap; }
   .chart svg.plot { width: 100%; height: auto; display: block; overflow: visible; }
   .plot text { font-family: var(--mono); fill: var(--muted); font-size: 11px; }
   .plot .row-label { font-family: var(--sans); fill: var(--ink); font-size: 13px; }
@@ -201,7 +202,7 @@
   .tip { position: absolute; pointer-events: none; z-index: 5; background: var(--ink); color: var(--bg); font: 400 .76rem/1.45 var(--mono); padding: .45rem .6rem; max-width: 260px; opacity: 0; transition: opacity var(--d1); }
   .chart { position: relative; }
   .chart figcaption { font-size: var(--t-xs); color: var(--muted); margin-top: .6rem; max-width: 70ch; }
-  .chart details { margin-top: .6rem; font-size: var(--t-xs); }
+  .chart details { margin-top: .6rem; font-size: var(--t-xs); max-width: 100%; overflow-x: auto; }
   .chart table { border-collapse: collapse; margin-top: .5rem; font: 400 .76rem var(--mono); font-variant-numeric: tabular-nums; }
   .chart th, .chart td { border-bottom: 1px solid var(--rule); padding: .3rem .7rem .3rem 0; text-align: right; }
   .chart th:first-child, .chart td:first-child { text-align: left; }
@@ -215,6 +216,20 @@
   /* Exhibit II: C.H.I.R.P. (vitrine right, label left) */
   .ex-chirp .wall { grid-column: 1 / span 4; align-self: end; }
   .ex-chirp .vitrine { grid-column: 5 / span 8; }
+  .ex-chirp .flow { grid-column: 5 / -1; }
+  /* the spectrogram sits on the darkroom plate, like Fig. 1: one material for every "instrument" view */
+  .vitrine.spectro { margin: 0; background: var(--plate); border-color: var(--plate); color: var(--plate-ink); aspect-ratio: 16 / 10; outline-offset: 3px; }
+  .spectro .cap { right: .9rem; display: flex; flex-direction: column; gap: .1rem; color: var(--plate-muted); }
+  .spectro .cap b { font-weight: 500; color: var(--plate-ink); }
+  .spectro .cap .ph { color: var(--safelight); }
+  .vitrine.spectro .readout { top: 0; right: 0; color: var(--plate-ink); text-align: right; }
+  .spec-ctl { position: absolute; left: .9rem; right: .9rem; bottom: .75rem; display: flex; flex-wrap: wrap; gap: .5rem; justify-content: space-between; align-items: center; }
+  .spec-ctl .seg { border-color: var(--plate-rule); }
+  .spec-ctl .seg button, .spec-ctl .play { font: 500 .7rem var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--plate-muted); background: none; border: 0; padding: .4rem .65rem; cursor: pointer; }
+  .spec-ctl .seg button[aria-pressed="true"] { color: var(--plate); background: var(--plate-ink); }
+  .spec-ctl .play { border: 1px solid var(--plate-rule); color: var(--plate-ink); }
+  .spec-ctl .play:disabled { opacity: .6; cursor: default; }
+  .spec-ctl button:focus-visible { outline: 2px solid var(--safelight); outline-offset: 2px; }
   .vitrine { position: relative; background: var(--sunk); border: 1px solid var(--rule); aspect-ratio: 16 / 9; }
   .vitrine canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   .vitrine .cap { position: absolute; left: .9rem; top: .7rem; font: 400 .72rem var(--mono); color: var(--muted); }
@@ -224,16 +239,26 @@
   .flow b { color: var(--ink); font-weight: 500; }
 
   /* Exhibit III: detection (comparison across the width, details beneath) */
-  .ex-yolo .head { grid-column: 1 / span 7; }
-  .ex-yolo .compare-wrap { grid-column: 1 / -1; }
-  .compare { position: relative; aspect-ratio: 21 / 8; background: var(--sunk); border: 1px solid var(--rule); overflow: hidden; --split: 50%; }
-  .compare .side { position: absolute; inset: 0; display: grid; align-content: center; padding: 0 8%; font: 400 .76rem var(--mono); color: var(--muted); }
-  .compare .side b { display: block; font: italic 400 1.7rem var(--serif); color: var(--ink); margin-bottom: .2rem; }
-  .compare .after { clip-path: inset(0 0 0 var(--split)); background: color-mix(in srgb, var(--sunk) 55%, var(--rule)); justify-items: end; text-align: right; }
-  .compare .handle { position: absolute; top: 0; bottom: 0; left: var(--split); width: 2px; background: var(--accent); transform: translateX(-1px); pointer-events: none; }
-  .compare .handle::after { content: "⟷"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--accent); color: var(--on-accent); font-size: .8rem; padding: .25rem .4rem; }
-  .compare input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
-  .ex-yolo .below { grid-column: 1 / -1; margin-top: 1.6rem; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr); gap: var(--gutter); }
+  .ex-yolo .head { grid-column: 1 / span 8; }
+  .yolo-nums { grid-column: 9 / -1; align-self: end; justify-content: end; margin: 0 0 1.4rem; }
+  /* loss lab: standard loss formulas, drawn live (no model output) */
+  .losslab { grid-column: 1 / span 7; margin: 1rem 0 0; position: relative; }
+  .losslab svg.plot { width: 100%; height: auto; display: block; overflow: visible; touch-action: pan-y; }
+  .losslab svg text { font: 400 11px var(--mono); fill: var(--muted); }
+  .losslab .grid line { stroke: var(--rule); }
+  .losslab .easy { fill: var(--sunk); }
+  .losslab .ce { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+  .losslab .fo { stroke: var(--accent); stroke-width: 2.5; fill: none; }
+  .losslab .po { stroke: var(--ink); stroke-width: 2; stroke-dasharray: .5 5; stroke-linecap: round; fill: none; }
+  .losslab .cross { stroke: var(--ink); stroke-width: 1; opacity: .3; }
+  .losslab .gamma { display: inline-flex; align-items: center; gap: .55rem; font: 400 .74rem var(--mono); color: var(--muted); }
+  .losslab .gamma input { accent-color: var(--accent); width: 130px; }
+  .losslab .gamma output { color: var(--ink); min-width: 2.5ch; }
+  .losslab .read { font: 400 .78rem/1.55 var(--mono); color: var(--ink); margin: .4rem 0 0; min-height: 3.1em; }
+  .losslab figcaption { font-size: var(--t-xs); color: var(--muted); margin-top: .5rem; max-width: 68ch; }
+  .yolo-side { grid-column: 9 / -1; margin-top: 1rem; display: grid; gap: 1.8rem; align-content: start; }
+  .slot-cmp { display: grid; place-content: center; text-align: center; aspect-ratio: 16 / 9; padding: 1rem; border: 1px dashed var(--rule-strong); font: 400 .72rem/1.5 var(--mono); color: var(--muted); background: repeating-linear-gradient(135deg, transparent 0 9px, color-mix(in srgb, var(--rule) 55%, transparent) 9px 10px); }
+  .slot-cmp b { display: block; margin-bottom: .2rem; font: italic 400 1.15rem var(--serif); color: var(--ink); }
   .loss { font: 400 var(--t-sm)/1.5 var(--sans); }
   .loss .terms { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin: .4rem 0; }
   .loss .terms span { font: italic 400 1.15rem var(--serif); border: 1px solid var(--rule-strong); padding: .15rem .55rem; }
@@ -252,6 +277,8 @@
   .notebook { list-style: none; margin: 0; padding: 0; }
   .notebook li { padding: 1.5rem 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
   .notebook time { grid-column: span 3; font: 400 var(--t-xs) var(--mono); color: var(--muted); }
+  .notebook time .yr { display: block; margin-bottom: .35rem; font: 300 clamp(2.6rem, 1.9rem + 2.4vw, 4.4rem)/.85 var(--serif); letter-spacing: -.035em; color: var(--ink); font-variant-numeric: oldstyle-nums; }
+  .notebook li:first-child time .yr { color: var(--accent); }
   .notebook .body { grid-column: 4 / span 6; }
   .notebook h3 { margin: 0 0 .2rem; font: 400 var(--t-lg)/1.2 var(--serif); }
   .notebook .where { margin: 0 0 .45rem; font-size: var(--t-sm); color: var(--muted); }
@@ -260,8 +287,13 @@
   .notebook .out a { color: var(--ink); }
 
   /* ---------- capability matrix ---------- */
+  .cap-intro { grid-column: 1 / span 4; align-self: start; position: sticky; top: 6.5rem; border-top: 1px solid var(--ink); padding-top: .9rem; }
+  .cap-intro h2 { margin: .9rem 0 1rem; font: 400 var(--t-2xl)/1 var(--serif); letter-spacing: -.02em; }
+  .cap-intro p { margin: 0; max-width: 30ch; color: var(--muted); font-size: var(--t-sm); }
+  .cap-body { grid-column: 6 / -1; }
+  .cap-body .matrix thead th { font-size: .64rem; }
   .matrix-wrap { overflow-x: auto; }
-  table.matrix { border-collapse: collapse; width: 100%; min-width: 760px; }
+  table.matrix { border-collapse: collapse; width: 100%; min-width: 620px; }
   .matrix caption { text-align: left; }
   .matrix th, .matrix td { padding: .55rem .7rem; border-bottom: 1px solid var(--rule); text-align: center; font-size: var(--t-sm); }
   .matrix thead th { font: 500 .7rem/1.35 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); vertical-align: bottom; border-bottom: 1px solid var(--ink); }
@@ -377,13 +409,18 @@
     .ex-lai .head, .ex-lai .chart { grid-column: 1 / -1; }
     .ex-lai .side { grid-column: 1 / -1; margin-top: 1.6rem; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
     .pipeline ol { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 1.2rem; }
-    .ex-chirp .wall { grid-column: 1 / -1; order: 2; margin-top: 1.4rem; }
-    .ex-chirp .vitrine { grid-column: 1 / -1; }
-    .ex-yolo .head { grid-column: 1 / -1; }
-    .ex-yolo .below { grid-template-columns: 1fr 1fr; }
+    .ex-chirp .wall { grid-column: 1 / -1; }
+    .ex-chirp .vitrine { grid-column: 1 / -1; margin-top: 1.6rem; }
+    .ex-chirp .flow { grid-column: 1 / -1; }
+    .ex-yolo .head, .losslab { grid-column: 1 / -1; }
+    .yolo-nums { grid-column: 1 / -1; justify-content: start; margin-top: .4rem; }
+    .yolo-side { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: var(--gutter); margin-top: 2rem; }
     .ex-pc .wall, .ex-pc .mini { grid-column: 1 / -1; }
     .ex-pc .mini { margin-top: 1.4rem; }
     .notebook time { grid-column: 1 / -1; }
+    .cap-intro, .cap-body { grid-column: 1 / -1; position: static; }
+    .cap-intro { margin-bottom: 2rem; }
+    .cap-intro p { max-width: 60ch; }
     .notebook .body { grid-column: 1 / span 8; }
     .notebook .out { grid-column: 9 / span 4; }
     .edu-main { grid-column: 1 / span 7; }
@@ -420,8 +457,20 @@
     .axis li::before { left: calc(-1.2rem - 5px); top: .35rem; }
     .ex-lai .side { grid-template-columns: 1fr; }
     .pipeline ol { grid-template-columns: 1fr 1fr; }
-    .compare { aspect-ratio: 4 / 3; }
-    .ex-yolo .below { grid-template-columns: 1fr; }
+    .vitrine.spectro { aspect-ratio: 4 / 5; }
+    .vitrine.spectro .readout { position: static; text-align: left; }
+    .yolo-side { grid-template-columns: 1fr; }
+    .numbers strong { font-size: 1.65rem; }
+    /* the evidence matrix becomes one block per skill, listing the projects that used it */
+    table.matrix { min-width: 0; }
+    .matrix thead { display: none; }
+    .matrix, .matrix tbody, .matrix tr.group { display: block; }
+    .matrix tbody tr:not(.group) { display: flex; flex-wrap: wrap; gap: .35rem .9rem; align-items: center; padding: .6rem 0; border-bottom: 1px solid var(--rule); }
+    .matrix tbody th, .matrix td { border: 0; padding: 0; background: none !important; }
+    .matrix tbody tr:not(.group) th { flex: 1 0 100%; white-space: normal; }
+    .matrix td:empty { display: none; }
+    .matrix td { display: inline-flex; align-items: center; gap: .4rem; font: 400 .72rem var(--mono); color: var(--muted); }
+    .matrix td::after { content: attr(data-name); }
     .case { grid-template-columns: 1fr; }
     .numbers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .notebook .body, .notebook .out { grid-column: 1 / -1; }
@@ -586,18 +635,25 @@
         <dl><dt>Medium</dt><dd>Python, PyTorch, TensorFlow Lite, ESP32-WROOM</dd></dl>
         <button class="more" type="button" aria-expanded="false" aria-controls="case-chirp"><i>›</i> Open the case study</button>
       </div>
-      <div class="vitrine reveal" id="tensor" aria-label="Interactive grid of the model input: 64 mel bands by 86 time frames">
+      <figure class="vitrine spectro reveal" id="tensor" tabindex="0" aria-labelledby="spec-title" aria-describedby="spec-desc">
         <canvas aria-hidden="true"></canvas>
-        <span class="cap">model input · 64 mel bands × 86 frames = 5,504 values</span>
-        <span class="readout" data-cell>hover or focus</span>
-      </div>
+        <figcaption class="cap"><b id="spec-title" data-spec-title>Model input · 64 mel bands × 86 frames</b><span data-spec-line>5,504 values</span><span class="ph">synthetic call made in the page · not a campus recording</span><span class="readout" data-cell aria-live="polite">hover a cell</span></figcaption>
+        <p class="sr-only" id="spec-desc">A synthetic bird call drawn as a log-Mel spectrogram: three falling whistles, a fast trill, then a rising note. Switch between a finer illustrative resolution and the 64 by 86 grid the model reads; arrow keys move between cells.</p>
+        <div class="spec-ctl">
+          <div class="seg" role="group" aria-label="Spectrogram resolution">
+            <button type="button" data-res="fine" aria-pressed="false">Finer view</button>
+            <button type="button" data-res="model" aria-pressed="true">Model input</button>
+          </div>
+          <button type="button" class="play" data-play>▶ Play the synthetic call</button>
+        </div>
+      </figure>
       <div class="case" id="case-chirp" hidden style="grid-column:1/-1">
         <div><h4>Constraint</h4><p>Continuous classification on hardware with a few hundred kilobytes of RAM and no network link.</p></div>
         <div><h4>Approach</h4><p>Shrink the input before the model sees it (64 × 86 log-Mel), then separable convolutions quantised to INT8 for resource-constrained inference.</p></div>
         <div><h4>Outcome</h4><p>A 36K-parameter model under 96 KB peak SRAM with sub-250 ms latency on ESP32-WROOM.</p></div>
         <div class="slots"><span class="slot">Audio + spectrogram player · approved recordings needed</span><span class="slot">Architecture diagram</span><span class="slot">Memory profile</span></div>
       </div>
-      <ol class="flow" style="grid-column:5/-1" aria-label="Inference pipeline"><li>microphone</li><li><b>log-Mel</b></li><li><b>64 × 86</b> downsample</li><li>separable conv · <b>INT8</b></li><li><b>10</b> species</li></ol>
+      <ol class="flow" aria-label="Inference pipeline"><li>microphone</li><li><b>log-Mel</b></li><li><b>64 × 86</b> downsample</li><li>separable conv · <b>INT8</b></li><li><b>10</b> species</li></ol>
     </article>
 
     <!-- Exhibit III: detection -->
@@ -607,19 +663,21 @@
         <h3 class="title" id="yolo-h">Robust detection in Indian street scenes</h3>
         <p class="sub">Severe class imbalance across 740+ custom-annotated images, and a loss function rebuilt fourteen-plus times to find the rare classes.</p>
       </div>
-      <div class="compare-wrap reveal">
-        <div class="compare" id="compare">
-          <div class="side before"><span><b>Baseline</b>detections image · awaiting asset</span></div>
-          <div class="side after"><span><b>Custom loss</b>detections image · awaiting asset</span></div>
-          <div class="handle" aria-hidden="true"></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Compare baseline and custom-loss detections">
+      <div class="numbers yolo-nums reveal" id="yoloNumbers"></div>
+      <figure class="losslab reveal" id="lossLab" aria-labelledby="ll-cap">
+        <div class="chart-bar">
+          <ul class="legend" id="llLegend"></ul>
+          <label class="gamma">focusing γ <input type="range" id="llGamma" min="0" max="5" step="0.5" value="2"><output id="llGammaOut">2</output></label>
         </div>
-      </div>
-      <div class="below reveal">
+        <svg class="plot" id="llPlot" role="img" aria-labelledby="ll-t ll-d"><title id="ll-t">Loss for one example against the model's confidence in the correct class</title><desc id="ll-d">Cross-entropy, focal loss and Poly-1 loss plotted for confidence from 0 to 1. Focal loss falls towards zero for confident examples, so hard and rare examples dominate training.</desc></svg>
+        <p class="read" id="llRead" aria-live="polite"></p>
+        <figcaption id="ll-cap">What the ingredients do, for one example: focal loss mutes easy, confident examples so the hard and rare ones (a dog, a van) carry the training signal; PolyLoss adds a tunable linear term. Standard formulas (Lin et al. 2017; Leng et al. 2022) with illustrative parameters, not the tuned values of v9.</figcaption>
+      </figure>
+      <div class="yolo-side reveal">
         <div class="loss">
           <span class="label">PerformanceGuidedHybridLoss v9</span>
           <div class="terms"><span>Focal</span><em>+</em><span>Poly</span><em>+</em><span>QFL</span></div>
-          <p style="margin:0;color:var(--muted)">combined under a dynamic two-stage weighting strategy, to lift rare classes such as “Dog” and “Van”.</p>
+          <p style="margin:0;color:var(--muted)">combined under a dynamic two-stage weighting strategy, to lift rare classes such as “Dog” and “Van”. Quality Focal Loss carries the focal idea over to IoU-aware box scores.</p>
         </div>
         <div>
           <span class="label">mAP50</span>
@@ -631,7 +689,7 @@
             <text x="22" y="127">baseline</text><text x="212" y="127">v9 loss</text></svg>
           <p class="label" style="margin:.3rem 0 0;text-transform:none;letter-spacing:0">axis from 0.30 · Recall result withheld until re-verified</p>
         </div>
-        <div class="numbers" id="yoloNumbers"></div>
+        <div class="slot-cmp"><span><b>Baseline ↔ custom loss</b>detection images · awaiting asset<br>a before / after slider appears here once images are approved</span></div>
       </div>
     </article>
 
@@ -657,17 +715,21 @@
   <section class="s wrap" id="research" aria-labelledby="res-h">
     <div class="s-head grid reveal"><span class="label">03 · Research &amp; experience</span><h2 id="res-h">Notebook</h2><p>Dated entries, newest first. Publications, posters and talks join this list as they happen; empty categories stay hidden.</p></div>
     <ol class="notebook">
-      <li class="grid reveal"><time>May – Jul 2026</time><div class="body"><h3>3D Gaussian Splatting research intern</h3><p class="where">GeoAI4Cities Lab, Dept. of Data Science &amp; Engineering, IISER Bhopal · Advisor: Dr. Vaibhav Kumar</p><p>Leaf area index estimation with 3D Gaussian Splatting and terrestrial laser scanning: TLS LiDAR data collection; statistical and learning-based vegetation models.</p></div><div class="out">Outputs<br><a href="#ex-lai">Exhibit I</a><br><a href="https://github.com/Prowler0204/nir_feature-to-3dgs">Repository ↗</a></div></li>
-      <li class="grid reveal"><time>May – Jul 2025</time><div class="body"><h3>Summer research intern</h3><p class="where">Dept. of Biological Sciences, IISER Bhopal · Advisor: Dr. Nagarjun Vijay</p><p>Computational analysis of stop-codon-free regions in primate genomes with the UCSC Genome Browser, BEDTools, R and Python; Bash and Linux tooling to automate parsing and pipeline runs.</p></div><div class="out">Topics<br>computational genomics<br>pipelines</div></li>
-      <li class="grid reveal"><time>Dec 2024 – Jan 2025</time><div class="body"><h3>3D spatial point cloud intern</h3><p class="where">Dept. of Data Science &amp; Engineering, IISER Bhopal · Advisor: Dr. Vaibhav Kumar</p><p>Data preparation pipelines for large-scale spatial datasets; refined annotation standards for 3D LiDAR data.</p></div><div class="out">Outputs<br><a href="#ex-pc">Exhibit IV</a></div></li>
+      <li class="grid reveal"><time datetime="2026-05"><span class="yr">2026</span>May – Jul 2026</time><div class="body"><h3>3D Gaussian Splatting research intern</h3><p class="where">GeoAI4Cities Lab, Dept. of Data Science &amp; Engineering, IISER Bhopal · Advisor: Dr. Vaibhav Kumar</p><p>Leaf area index estimation with 3D Gaussian Splatting and terrestrial laser scanning: TLS LiDAR data collection; statistical and learning-based vegetation models.</p></div><div class="out">Outputs<br><a href="#ex-lai">Exhibit I</a><br><a href="https://github.com/Prowler0204/nir_feature-to-3dgs">Repository ↗</a></div></li>
+      <li class="grid reveal"><time datetime="2025-05"><span class="yr">2025</span>May – Jul 2025</time><div class="body"><h3>Summer research intern</h3><p class="where">Dept. of Biological Sciences, IISER Bhopal · Advisor: Dr. Nagarjun Vijay</p><p>Computational analysis of stop-codon-free regions in primate genomes with the UCSC Genome Browser, BEDTools, R and Python; Bash and Linux tooling to automate parsing and pipeline runs.</p></div><div class="out">Topics<br>computational genomics<br>pipelines</div></li>
+      <li class="grid reveal"><time datetime="2024-12"><span class="yr">2024</span>Dec 2024 – Jan 2025</time><div class="body"><h3>3D spatial point cloud intern</h3><p class="where">Dept. of Data Science &amp; Engineering, IISER Bhopal · Advisor: Dr. Vaibhav Kumar</p><p>Data preparation pipelines for large-scale spatial datasets; refined annotation standards for 3D LiDAR data.</p></div><div class="out">Outputs<br><a href="#ex-pc">Exhibit IV</a></div></li>
     </ol>
   </section>
 
   <!-- =================================================== CAPABILITIES -->
   <section class="s wrap" id="capabilities" aria-labelledby="cap-h">
-    <div class="s-head grid reveal"><span class="label">04 · Capabilities</span><h2 id="cap-h">Evidence, not percentages</h2><p>Each mark links a skill to the work that used it. Hover a column to read one project's toolkit.</p></div>
+    <div class="grid cap-grid">
+    <div class="cap-intro reveal"><span class="label">04 · Capabilities</span><h2 id="cap-h">Evidence, not percentages</h2><p>Each mark ties a skill to the work that used it, and says where the evidence lives. Hover a project to read its toolkit.</p></div>
+    <div class="cap-body">
     <div class="matrix-wrap reveal"><table class="matrix" id="matrix"><caption class="sr-only">Skills by project and research position</caption></table></div>
     <div class="matrix-foot"><span class="k"><span><i class="mark" style="display:inline-block;width:10px;height:10px;background:var(--ink)"></i>stated in the résumé</span><span><i style="display:inline-block;width:10px;height:10px;border:1.5px solid var(--ink)"></i>seen in the public repository</span></span><span id="toolkit"></span></div>
+    </div>
+    </div>
   </section>
 
   <!-- =================================================== EDUCATION -->
@@ -725,7 +787,7 @@
   <section class="contact wrap" id="contact" aria-labelledby="contact-h">
     <h2 class="sr-only" id="contact-h">Contact</h2>
     <div class="grid">
-      <p class="say">Research, internships or anything spatial: <a href="mailto:chirayus23@iiserb.ac.in">write to me</a>.</p>
+      <p class="say">Research, internships or anything spatial: <a href="mailto:chirayus23@iiserb.ac.in" style="white-space:nowrap">write to me</a>.</p>
       <ul>
         <li><a href="mailto:chirayus23@iiserb.ac.in">Email</a><span>chirayus23@iiserb.ac.in</span></li>
         <li><a href="https://github.com/Prowler0204" rel="noopener">GitHub</a><span>Prowler0204</span></li>
@@ -996,20 +1058,22 @@
     : `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" stroke="var(--bg)" stroke-width="2"/>`;
   const drawLai = () => {
     const series = SERIES[laiView], err = laiView === 'err';
-    const Wd = 720, rowH = 58, top = 28, left = 170, right = 36, Hd = top + rowH * LAI.specimens.length + 34;
+    // drawn at the container's real width, so text stays legible on phones; values live in tooltips and the table
+    const cw = plot.parentElement.clientWidth || 720, narrow = cw < 560;
+    const Wd = narrow ? Math.max(300, cw) : 720, rowH = narrow ? 78 : 58, top = narrow ? 40 : 28, left = narrow ? 8 : 170, right = narrow ? 16 : 36, Hd = top + rowH * LAI.specimens.length + 34;
     const max = err ? 60 : 1.2, x = (v) => left + (v / max) * (Wd - left - right);
     plot.setAttribute('viewBox', `0 0 ${Wd} ${Hd}`);
     let g = '<g class="grid">';
-    const ticks = err ? [0, 10, 20, 30, 40, 50, 60] : [0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2];
+    const ticks = narrow ? (err ? [0, 20, 40, 60] : [0, 0.4, 0.8, 1.2]) : (err ? [0, 10, 20, 30, 40, 50, 60] : [0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2]);
     ticks.forEach((t) => { g += `<line x1="${x(t)}" x2="${x(t)}" y1="${top - 10}" y2="${Hd - 30}"/><text x="${x(t)}" y="${Hd - 12}" text-anchor="middle">${err ? t + '%' : t.toFixed(1)}</text>`; });
     g += `<text x="${Wd - right}" y="${top - 14}" text-anchor="end">${err ? 'relative error vs TLS' : 'leaf area index (LAI)'}</text></g>`;
     let rows = '';
     LAI.specimens.forEach((sp, i) => {
       const y = top + rowH * i + rowH / 2;
-      rows += `<text class="row-label" x="0" y="${y + 4}">${sp.name}</text>`;
+      rows += `<text class="row-label" x="0" y="${narrow ? y - 22 : y + 4}">${sp.name}</text>`;
       if (!err) {
         rows += `<path class="conn" d="M${x(sp.unscaled)} ${y} L${x(sp.aligned)} ${y} L${x(sp.post)} ${y}"/>`;
-        rows += `<line class="ref" x1="${x(sp.tls)}" x2="${x(sp.tls)}" y1="${y - 15}" y2="${y + 15}"/><text x="${x(sp.tls)}" y="${y - 19}" text-anchor="middle">TLS ${sp.tls.toFixed(3)}</text>`;
+        rows += `<line class="ref" x1="${x(sp.tls)}" x2="${x(sp.tls)}" y1="${y - 15}" y2="${y + 15}"/><text x="${x(sp.tls)}" y="${narrow ? y + 29 : y - 19}" text-anchor="middle">TLS ${sp.tls.toFixed(3)}</text>`;
       } else {
         rows += `<path class="conn" d="M${x(sp.errA)} ${y} L${x(sp.errP)} ${y}"/>`;
       }
@@ -1019,8 +1083,6 @@
         const txt = `${sp.name} · ${se.label}: ${err ? v.toFixed(2) + '%' : v.toFixed(4)}${err ? '' : ` (TLS ${sp.tls.toFixed(4)})`}`;
         rows += `<circle class="hit" cx="${x(v)}" cy="${y}" r="13" tabindex="0" data-tip="${txt}" aria-label="${txt}"/>`;
       });
-      const last = series[series.length - 1];
-      rows += `<text x="${x(sp[last.key]) + (sp[last.key] > (err ? 45 : 0.95) ? -12 : 12)}" y="${y + 18}" text-anchor="${sp[last.key] > (err ? 45 : 0.95) ? 'end' : 'start'}">${err ? sp[last.key].toFixed(1) + '%' : sp[last.key].toFixed(3)}</text>`;
     });
     plot.innerHTML = plot.querySelector('title').outerHTML + plot.querySelector('desc').outerHTML + g + rows;
     legend.innerHTML = series.map((se) => `<li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">${shapeSvg(se.shape, 7, 7, css(se.color), 5)}</svg>${se.label}</li>`).join('') + (err ? '' : '<li><svg width="14" height="14" aria-hidden="true"><line x1="7" x2="7" y1="0" y2="14" stroke="currentColor" stroke-width="2"/></svg>TLS reference</li>');
@@ -1036,35 +1098,208 @@
     laiView = b.dataset.view; document.querySelectorAll('#laiChart [data-view]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); drawLai();
   }));
   drawLai(); hooks.push(drawLai);
+  let laiW = 0;
+  new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w !== laiW) { laiW = w; drawLai(); } }).observe(plot.parentElement);
 
-  /* ================= EXHIBIT II — the 64 × 86 input tensor ================= */
-  const tensor = document.getElementById('tensor'), tc = tensor.querySelector('canvas'), cellOut = tensor.querySelector('[data-cell]');
-  let tgeo = null, hi = null;
-  const drawTensor = () => {
-    const r = tensor.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+  /* ================= EXHIBIT II — a synthetic call → the 64 × 86 model input ================= */
+  // Illustrative only: a bird-like call is synthesised here (no campus recording is published). The finer view's
+  // resolution is illustrative; 64 × 86 is the model input stated for the project.
+  const SPEC = (() => {
+    const DUR = 2.0, FMAX = 11025, F = 128, T = 344;
+    const mel = (f) => 2595 * Math.log10(1 + f / 700), MMAX = mel(FMAX);
+    const notes = [[0.12, 0.17, 4300, 2700], [0.40, 0.17, 4300, 2700], [0.68, 0.17, 4400, 2600]]; // [start s, duration s, f0 Hz, f1 Hz]
+    for (let k = 0; k < 8; k++) notes.push([1.0 + k * 0.07, 0.045, 5600, 5000]);
+    notes.push([1.64, 0.26, 2300, 3900]);
+    let seed = 7;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const fine = new Float32Array(F * T); // power, [band][frame], band 0 = lowest
+    for (let t = 0; t < T; t++) {
+      const time = ((t + 0.5) / T) * DUR;
+      for (let b = 0; b < F; b++) fine[b * T + t] = 0.00005 * (1 + 6 * Math.exp(-b / 8)) * (0.4 + 1.2 * rnd());
+      for (const [t0, d, f0, f1] of notes) {
+        const u = (time - t0) / d;
+        if (u < 0 || u > 1) continue;
+        const env = Math.pow(Math.sin(Math.PI * u), 0.6), f = f0 + (f1 - f0) * u;
+        for (const [fh, amp] of [[f, 1], [2 * f, 0.22]]) {
+          if (fh >= FMAX) continue;
+          const mc = (mel(fh) / MMAX) * F;
+          for (let b = Math.max(0, Math.floor(mc - 5)); b < Math.min(F, mc + 5); b++) fine[b * T + t] += amp * env * Math.exp(-(((b - mc) / 1.15) ** 2));
+        }
+      }
+    }
+    const pool = (src, fb, tb) => { // average power over fb bands × tb frames
+      const F1 = F / fb, T1 = T / tb, out = new Float32Array(F1 * T1);
+      for (let b = 0; b < F1; b++) for (let t = 0; t < T1; t++) {
+        let sum = 0;
+        for (let i = 0; i < fb; i++) for (let j = 0; j < tb; j++) sum += src[(b * fb + i) * T + t * tb + j];
+        out[b * T1 + t] = sum / (fb * tb);
+      }
+      return out;
+    };
+    const db = (p) => 10 * Math.log10(p + 1e-5);
+    const ramp = S.MAGMA.map(V.hex);
+    const image = (pw, Fn, Tn) => {
+      const c = document.createElement('canvas'); c.width = Tn; c.height = Fn;
+      const g = c.getContext('2d'), im = g.createImageData(Tn, Fn);
+      for (let b = 0; b < Fn; b++) for (let t = 0; t < Tn; t++) {
+        const v = Math.max(0, Math.min(1, (db(pw[b * Tn + t]) + 40) / 40)), k = v * 8, i0 = Math.min(7, Math.floor(k)), w = k - i0;
+        const o = ((Fn - 1 - b) * Tn + t) * 4;
+        for (let ch = 0; ch < 3; ch++) im.data[o + ch] = 255 * (ramp[i0][ch] * (1 - w) + ramp[i0 + 1][ch] * w);
+        im.data[o + 3] = 255;
+      }
+      g.putImageData(im, 0, 0);
+      return c;
+    };
+    const model = pool(fine, 2, 4);
+    return {
+      DUR, notes, db,
+      res: {
+        fine: { F, T, pw: fine, img: image(fine, F, T), title: 'Finer spectrogram · 128 bands × 344 frames', line: '44,032 values · illustrative resolution' },
+        model: { F: 64, T: 86, pw: model, img: image(model, 64, 86), title: 'Model input · 64 mel bands × 86 frames', line: '5,504 values, 8× fewer than the finer view' },
+      },
+    };
+  })();
+  const spec = document.getElementById('tensor'), sc = spec.querySelector('canvas'), cellOut = spec.querySelector('[data-cell]');
+  const playBtn = spec.querySelector('[data-play]');
+  let specRes = 'model', specFrom = null, specFade = 1, specHi = null, playT = -1, sgeo = null;
+  const drawSpec = () => {
+    const r = spec.getBoundingClientRect();
     if (!r.width) return;
-    tc.width = r.width * dpr; tc.height = r.height * dpr;
-    const g = tc.getContext('2d'); g.scale(dpr, dpr);
-    const pad = 38, cw = (r.width - pad * 2) / 86, ch = (r.height - pad * 2) / 64;
-    g.strokeStyle = css('--rule-strong'); g.lineWidth = 0.5; g.globalAlpha = 0.5;
-    for (let i = 0; i <= 86; i++) { g.beginPath(); g.moveTo(pad + i * cw, pad); g.lineTo(pad + i * cw, pad + 64 * ch); g.stroke(); }
-    for (let j = 0; j <= 64; j++) { g.beginPath(); g.moveTo(pad, pad + j * ch); g.lineTo(pad + 86 * cw, pad + j * ch); g.stroke(); }
-    g.globalAlpha = 1;
-    if (hi) { g.fillStyle = css('--accent'); g.globalAlpha = 0.14; g.fillRect(pad, pad + (63 - hi[1]) * ch, 86 * cw, ch); g.fillRect(pad + hi[0] * cw, pad, cw, 64 * ch); g.globalAlpha = 1; g.fillRect(pad + hi[0] * cw, pad + (63 - hi[1]) * ch, cw, ch); }
-    g.fillStyle = css('--muted'); g.font = '11px "IBM Plex Mono", monospace';
-    g.fillText('time → 86 frames', pad, r.height - 13);
-    g.save(); g.translate(pad / 2 + 3, pad + 64 * ch); g.rotate(-Math.PI / 2); g.fillText('mel band → 64', 0, 0); g.restore();
-    tgeo = { pad, cw, ch };
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    sc.width = Math.round(r.width * dpr); sc.height = Math.round(r.height * dpr);
+    const g = sc.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // the plot fits between the caption and the controls, whatever their wrapped height
+    const capEl = spec.querySelector('.cap'), ctlEl = spec.querySelector('.spec-ctl');
+    const L = 30, R = 14, Tp = capEl.offsetTop + capEl.offsetHeight + 12, B = r.height - ctlEl.offsetTop + 26, w = r.width - L - R, h = r.height - Tp - B;
+    const cur = SPEC.res[specRes];
+    g.imageSmoothingEnabled = false;
+    if (specFrom && specFade < 1) g.drawImage(SPEC.res[specFrom].img, L, Tp, w, h);
+    g.globalAlpha = specFade; g.drawImage(cur.img, L, Tp, w, h); g.globalAlpha = 1;
+    // cell edges, so the model input reads as 5,504 discrete values (skipped when cells get too small to separate)
+    const cwid = w / cur.T, chei = h / cur.F;
+    if (specFade >= 1 && cwid >= 6 && chei >= 3) {
+      g.strokeStyle = css('--plate'); g.globalAlpha = 0.45; g.lineWidth = 1; g.beginPath();
+      for (let i = 1; i < cur.T; i++) { const x = Math.round(L + i * cwid) + 0.5; g.moveTo(x, Tp); g.lineTo(x, Tp + h); }
+      for (let j = 1; j < cur.F; j++) { const y = Math.round(Tp + j * chei) + 0.5; g.moveTo(L, y); g.lineTo(L + w, y); }
+      g.stroke(); g.globalAlpha = 1;
+    }
+    if (specHi) {
+      const [i, j] = specHi;
+      g.strokeStyle = css('--safelight'); g.lineWidth = 1.5;
+      g.strokeRect(L + i * cwid, Tp + (cur.F - 1 - j) * chei, Math.max(cwid, 2), Math.max(chei, 2));
+    }
+    if (playT >= 0) {
+      const x = L + (Math.min(playT, SPEC.DUR) / SPEC.DUR) * w;
+      g.fillStyle = css('--plate-ink'); g.fillRect(x - 0.75, Tp - 6, 1.5, h + 12);
+    }
+    g.fillStyle = css('--plate-muted'); g.font = '11px "IBM Plex Mono", monospace';
+    g.fillText('time → 2 s', L, Tp + h + 17);
+    g.save(); g.translate(L - 10, Tp + h); g.rotate(-Math.PI / 2); g.fillText('mel band →', 0, 0); g.restore();
+    sgeo = { L, Tp, w, h };
   };
-  drawTensor(); new ResizeObserver(drawTensor).observe(tensor); hooks.push(drawTensor);
-  tensor.tabIndex = 0;
-  const setCell = (i, j) => { hi = [i, j]; drawTensor(); cellOut.textContent = `frame ${i + 1} / 86 · band ${j + 1} / 64`; };
-  tensor.addEventListener('pointermove', (e) => { const r = tensor.getBoundingClientRect(); const i = Math.floor((e.clientX - r.left - tgeo.pad) / tgeo.cw), j = 63 - Math.floor((e.clientY - r.top - tgeo.pad) / tgeo.ch); if (i >= 0 && i < 86 && j >= 0 && j < 64) setCell(i, j); });
-  tensor.addEventListener('keydown', (e) => { const [i, j] = hi || [0, 0]; const d = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (d) { e.preventDefault(); setCell(Math.max(0, Math.min(85, i + d[0])), Math.max(0, Math.min(63, j + d[1]))); } });
+  const setSpecRes = (n) => {
+    if (n === specRes) return;
+    specFrom = specRes; specRes = n; specHi = null;
+    spec.querySelectorAll('[data-res]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.res === n)));
+    spec.querySelector('[data-spec-title]').textContent = SPEC.res[n].title;
+    spec.querySelector('[data-spec-line]').textContent = SPEC.res[n].line;
+    cellOut.textContent = 'hover a cell';
+    if (still) { specFade = 1; drawSpec(); return; }
+    const t0 = performance.now();
+    const step = (now) => { specFade = Math.min(1, (now - t0) / 650); drawSpec(); if (specFade < 1) requestAnimationFrame(step); };
+    specFade = 0; requestAnimationFrame(step);
+  };
+  spec.querySelectorAll('[data-res]').forEach((b) => b.addEventListener('click', () => setSpecRes(b.dataset.res)));
+  const setSpecCell = (i, j) => {
+    const cur = SPEC.res[specRes];
+    specHi = [i, j];
+    cellOut.textContent = `frame ${i + 1}/${cur.T} · band ${j + 1}/${cur.F} · ${SPEC.db(cur.pw[j * cur.T + i]).toFixed(0)} dB`;
+    drawSpec();
+  };
+  spec.addEventListener('pointermove', (e) => {
+    if (!sgeo) return;
+    const r = spec.getBoundingClientRect(), cur = SPEC.res[specRes];
+    const i = Math.floor(((e.clientX - r.left - sgeo.L) / sgeo.w) * cur.T), j = cur.F - 1 - Math.floor(((e.clientY - r.top - sgeo.Tp) / sgeo.h) * cur.F);
+    if (i >= 0 && i < cur.T && j >= 0 && j < cur.F) setSpecCell(i, j);
+  });
+  spec.addEventListener('pointerleave', () => { specHi = null; cellOut.textContent = 'hover a cell'; drawSpec(); });
+  spec.addEventListener('keydown', (e) => {
+    if (e.target !== spec) return;
+    const cur = SPEC.res[specRes], [i, j] = specHi || [0, Math.floor(cur.F / 2)];
+    const d = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+    if (d) { e.preventDefault(); setSpecCell(Math.max(0, Math.min(cur.T - 1, i + d[0])), Math.max(0, Math.min(cur.F - 1, j + d[1]))); }
+  });
+  // The same notes as sound: sine sweeps with a quiet second harmonic. Only ever starts on a click.
+  let actx = null;
+  playBtn.addEventListener('click', async () => {
+    if (playBtn.disabled) return;
+    try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); await actx.resume(); }
+    catch (err) { playBtn.disabled = true; playBtn.textContent = 'Audio unavailable'; return; }
+    const t0 = actx.currentTime + 0.06, out = actx.createGain();
+    out.gain.value = 0.3; out.connect(actx.destination);
+    SPEC.notes.forEach(([st, d, f0, f1]) => [[1, 0.22], [2, 0.035]].forEach(([m, a]) => {
+      const o = actx.createOscillator(), gn = actx.createGain();
+      o.frequency.setValueAtTime(f0 * m, t0 + st); o.frequency.linearRampToValueAtTime(f1 * m, t0 + st + d);
+      gn.gain.setValueAtTime(0, t0 + st); gn.gain.linearRampToValueAtTime(a, t0 + st + d * 0.3); gn.gain.linearRampToValueAtTime(0, t0 + st + d);
+      o.connect(gn).connect(out); o.start(t0 + st); o.stop(t0 + st + d + 0.02);
+    }));
+    playBtn.disabled = true; playBtn.textContent = '■ playing';
+    const tick = () => {
+      const k = actx.currentTime - t0;
+      playT = Math.max(0, k); drawSpec();
+      if (k < SPEC.DUR + 0.05) requestAnimationFrame(tick);
+      else { playT = -1; drawSpec(); playBtn.disabled = false; playBtn.textContent = '▶ Play the synthetic call'; }
+    };
+    requestAnimationFrame(tick);
+  });
+  drawSpec(); new ResizeObserver(drawSpec).observe(spec); hooks.push(drawSpec);
 
-  /* ================= EXHIBIT III — comparison slider ================= */
-  const cmp = document.getElementById('compare');
-  cmp.querySelector('input').addEventListener('input', (e) => cmp.style.setProperty('--split', e.target.value + '%'));
+  /* ================= EXHIBIT III — what the loss ingredients do (standard formulas, no model output) ================= */
+  const llPlot = document.getElementById('llPlot'), llRead = document.getElementById('llRead'), llGamma = document.getElementById('llGamma'), llGammaOut = document.getElementById('llGammaOut');
+  let gamma = 2, llHover = null, llW = 0;
+  const CE = (p) => -Math.log(p), FOCAL = (p) => Math.pow(1 - p, gamma) * CE(p), POLY = (p) => CE(p) + (1 - p); // Poly-1, ε = 1
+  const pct = (v) => (v >= 10 ? v.toFixed(0) : v >= 1 ? v.toFixed(1) : v >= 0.1 ? v.toFixed(2) : v.toPrecision(1)) + ' %';
+  const llText = () => {
+    if (llHover !== null) { const p = llHover; llRead.textContent = `p = ${p.toFixed(2)} · cross-entropy ${CE(p).toFixed(2)} · focal ${FOCAL(p).toFixed(2)} · Poly-1 ${POLY(p).toFixed(2)}`; return; }
+    llRead.textContent = gamma === 0
+      ? 'With γ = 0 focal loss is plain cross-entropy: every example counts the same.'
+      : `With γ = ${gamma}, an example the model already gets right at 90 % confidence keeps ${pct(Math.pow(0.1, gamma) * 100)} of its cross-entropy loss; a hard one at 10 % keeps ${pct(Math.pow(0.9, gamma) * 100)}.`;
+  };
+  const drawLoss = () => {
+    const cw = llPlot.parentElement.clientWidth || 640, narrow = cw < 520;
+    const Wd = Math.max(300, Math.min(cw, 760)), Hd = narrow ? 250 : 290, l = 34, r = 12, t = 26, b = 44;
+    const X = (p) => l + p * (Wd - l - r), Y = (v) => t + (1 - Math.min(v, 4) / 4) * (Hd - t - b);
+    const path = (f) => { let d = ''; for (let i = 0; i <= 240; i++) { const p = 0.012 + (i / 240) * 0.987; d += (i ? 'L' : 'M') + X(p).toFixed(1) + ' ' + Y(f(p)).toFixed(1); } return d; };
+    llPlot.setAttribute('viewBox', `0 0 ${Wd} ${Hd}`);
+    let svg = llPlot.querySelector('title').outerHTML + llPlot.querySelector('desc').outerHTML;
+    svg += `<rect class="easy" x="${X(0.6)}" y="${t}" width="${X(1) - X(0.6)}" height="${Hd - t - b}"/>`;
+    svg += `<text x="${X(0.6) + 8}" y="${t + 15}">easy, confident →</text><text x="${X(0.6) - 8}" y="${t + 15}" text-anchor="end">← hard or rare</text>`;
+    svg += '<g class="grid">';
+    [0, 1, 2, 3, 4].forEach((v) => { svg += `<line x1="${l}" x2="${Wd - r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${l - 8}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`; });
+    [0, 0.25, 0.5, 0.75, 1].forEach((p) => { svg += `<text x="${X(p)}" y="${Hd - b + 18}" text-anchor="middle">${p}</text>`; });
+    svg += `<text x="${(l + Wd - r) / 2}" y="${Hd - 6}" text-anchor="middle">confidence in the correct class (p)</text><text x="${l - 8}" y="${t - 8}" text-anchor="end">loss</text></g>`;
+    svg += `<path class="ce" d="${path(CE)}"/><path class="po" d="${path(POLY)}"/><path class="fo" d="${path(FOCAL)}"/>`;
+    if (llHover !== null) svg += `<line class="cross" x1="${X(llHover)}" x2="${X(llHover)}" y1="${t}" y2="${Hd - b}"/>`;
+    svg += `<rect x="${l}" y="${t}" width="${Wd - l - r}" height="${Hd - t - b}" fill="transparent" data-hit/>`;
+    llPlot.innerHTML = svg;
+    llPlot.dataset.geo = JSON.stringify([l, Wd - l - r, Wd]);
+    llText();
+  };
+  document.getElementById('llLegend').innerHTML = [
+    ['Cross-entropy', 'stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"'],
+    ['Focal', 'stroke="var(--accent)" stroke-width="2.5"'],
+    ['Poly-1 (ε = 1)', 'stroke="var(--ink)" stroke-width="2" stroke-dasharray=".5 5" stroke-linecap="round"'],
+  ].map(([n, a]) => `<li><svg width="26" height="10" aria-hidden="true"><line x1="1" x2="25" y1="5" y2="5" ${a}/></svg>${n}</li>`).join('');
+  llGamma.addEventListener('input', () => { gamma = Number(llGamma.value); llGammaOut.textContent = String(gamma); drawLoss(); });
+  llPlot.addEventListener('pointermove', (e) => {
+    const [l, w, Wd] = JSON.parse(llPlot.dataset.geo || '[0,1,1]'), rr = llPlot.getBoundingClientRect();
+    const p = ((e.clientX - rr.left) * (Wd / rr.width) - l) / w;
+    llHover = p > 0.012 && p < 0.999 ? p : null; drawLoss();
+  });
+  llPlot.addEventListener('pointerleave', () => { llHover = null; drawLoss(); });
+  drawLoss(); hooks.push(drawLoss);
+  new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w !== llW) { llW = w; drawLoss(); } }).observe(llPlot.parentElement);
 
   /* ================= EXHIBIT IV — RGB vs class (Canvas 2D; no extra WebGL context) ================= */
   const annot = document.getElementById('annot'), ac = annot.querySelector('canvas');
@@ -1104,7 +1339,7 @@
   const tb = document.createElement('tbody');
   SKILLS.forEach(([group, rows]) => {
     tb.insertAdjacentHTML('beforeend', `<tr class="group"><th colspan="${COLS.length + 1}" scope="colgroup">${group}</th></tr>`);
-    rows.forEach(([skill, marks]) => tb.insertAdjacentHTML('beforeend', `<tr><th scope="row">${skill}</th>${COLS.map(([k, n]) => `<td data-col="${k}">${marks[k] ? `<span class="mark${marks[k] === 'o' ? ' repo' : ''}" role="img" aria-label="${skill} used in ${n} (${marks[k] === 'o' ? 'public repository' : 'résumé'})"></span>` : ''}</td>`).join('')}</tr>`));
+    rows.forEach(([skill, marks]) => tb.insertAdjacentHTML('beforeend', `<tr><th scope="row">${skill}</th>${COLS.map(([k, n]) => `<td data-col="${k}" data-name="${n}">${marks[k] ? `<span class="mark${marks[k] === 'o' ? ' repo' : ''}" role="img" aria-label="${skill} used in ${n} (${marks[k] === 'o' ? 'public repository' : 'résumé'})"></span>` : ''}</td>`).join('')}</tr>`));
   });
   mt.appendChild(tb);
   mt.addEventListener('pointerover', (e) => { const c = e.target.closest('[data-col]')?.dataset.col; mt.querySelectorAll('[data-col]').forEach((x) => x.classList.toggle('hl', !!c && x.dataset.col === c)); });

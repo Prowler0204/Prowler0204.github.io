@@ -2,7 +2,7 @@
 
 Source for **https://prowler0204.github.io/** (not yet deployed): a single-page research portfolio combining editorial design with interactive spatial visualisation (point clouds, Gaussian splats, procedural scenes).
 
-**Status (2026-11-28):** design phase. Direction D "Depth of Field" is awaiting the owner's approval; the production Astro site has not been scaffolded yet. See `DEVELOPMENT_PLAN.md`.
+**Status (2026-12-10):** design phase. Direction D "Depth of Field" is accepted in principle and being refined, and is awaiting the owner's final visual approval. The production Astro site is not built yet. GitHub Pages is configured but **nothing is deployed**. See `DEVELOPMENT_PLAN.md`.
 
 ## View the design prototypes
 
